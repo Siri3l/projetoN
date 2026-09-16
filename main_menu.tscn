@@ -1,0 +1,396 @@
+[gd_scene format=3 uid="uid://d3fackxfrwfdj"]
+
+[ext_resource type="Script" uid="uid://bjbvvws01yr3p" path="res://video.gd" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://hfhho2ufcojc" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="Script" uid="uid://wiw5yxymycw4" path="res://aúdio.gd" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://language.gd" id="3_jix8l"]
+
+[node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("menu", "main_settings", "video_settings", "audio_settings", "controls_settings", "language_settings", "back_button", "settings_button", "video_button", "audio_button", "controls_button", "language_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jix8l")
+menu = NodePath("Menu")
+main_settings = NodePath("Settings")
+video_settings = NodePath("Video")
+audio_settings = NodePath("Aúdio")
+controls_settings = NodePath("Controles")
+language_settings = NodePath("Language")
+back_button = NodePath("Back")
+settings_button = NodePath("Menu/Control3/Configurações")
+video_button = NodePath("Settings/Control/Vídeo")
+audio_button = NodePath("Settings/Control2/Aúdio")
+controls_button = NodePath("Settings/Control3/Controles")
+language_button = NodePath("Settings/Control4/Idioma")
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1775602508]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7447917
+anchor_top = 0.18209876
+anchor_right = 0.875
+anchor_bottom = 0.81790125
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="Menu" unique_id=60946331]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 7
+
+[node name="Começar" type="Button" parent="Menu/Control" unique_id=279114098]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Começar"
+
+[node name="Control2" type="Control" parent="Menu" unique_id=662003386]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 7
+
+[node name="Customizar" type="Button" parent="Menu/Control2" unique_id=58213215]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Customizar"
+
+[node name="Control3" type="Control" parent="Menu" unique_id=1707551399]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 7
+
+[node name="Configurações" type="Button" parent="Menu/Control3" unique_id=410877623]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Configurações"
+
+[node name="Control4" type="Control" parent="Menu" unique_id=1130543993]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 7
+
+[node name="Sair" type="Button" parent="Menu/Control4" unique_id=375051041]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Sair"
+
+[node name="Settings" type="VBoxContainer" parent="." unique_id=670103835]
+visible = false
+custom_minimum_size = Vector2(100, 130)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Settings" unique_id=631753120]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Vídeo" type="Button" parent="Settings/Control" unique_id=289815900]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Vídeo"
+
+[node name="Control2" type="Control" parent="Settings" unique_id=699062237]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Aúdio" type="Button" parent="Settings/Control2" unique_id=1926433322]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Aúdio"
+
+[node name="Control3" type="Control" parent="Settings" unique_id=1841655942]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Controles" type="Button" parent="Settings/Control3" unique_id=86444825]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Controles"
+
+[node name="Control4" type="Control" parent="Settings" unique_id=326326251]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Idioma" type="Button" parent="Settings/Control4" unique_id=1568615291]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(50, 15.5)
+text = "Idioma"
+
+[node name="Video" type="VBoxContainer" parent="." unique_id=1775002722 node_paths=PackedStringArray("resolution_option", "fullscreen_check", "borderless_check", "vsync_check")]
+visible = false
+custom_minimum_size = Vector2(165, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+resolution_option = NodePath("HBoxContainer/Resolução")
+fullscreen_check = NodePath("HBoxContainer2/TelaCheia")
+borderless_check = NodePath("HBoxContainer3/Borda")
+vsync_check = NodePath("HBoxContainer4/VSync")
+
+[node name="Label" type="Label" parent="Video" unique_id=757163536]
+layout_mode = 2
+text = "Vídeo"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Video" unique_id=1525343779]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Video/HBoxContainer" unique_id=98210201]
+layout_mode = 2
+text = "Resolução"
+
+[node name="Resolução" type="OptionButton" parent="Video/HBoxContainer" unique_id=1109378728]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Video" unique_id=965664305]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Video/HBoxContainer2" unique_id=1501886172]
+layout_mode = 2
+text = "Tela Cheia"
+
+[node name="TelaCheia" type="CheckBox" parent="Video/HBoxContainer2" unique_id=1559660360]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Video" unique_id=395724252]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Video/HBoxContainer3" unique_id=314911747]
+layout_mode = 2
+text = "Borda"
+
+[node name="Borda" type="CheckBox" parent="Video/HBoxContainer3" unique_id=1072432247]
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Video" unique_id=132416992]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Video/HBoxContainer4" unique_id=101275476]
+layout_mode = 2
+text = "VSync"
+
+[node name="VSync" type="CheckBox" parent="Video/HBoxContainer4" unique_id=406811454]
+layout_mode = 2
+
+[node name="Aúdio" type="VBoxContainer" parent="." unique_id=1805524257 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.5
+offset_top = -52.0
+offset_right = 96.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fu7sn")
+master_slider = NodePath("HBoxContainer/Master")
+music_slider = NodePath("HBoxContainer2/Music")
+sfx_slider = NodePath("HBoxContainer3/SFX")
+
+[node name="Label" type="Label" parent="Aúdio" unique_id=748861024]
+layout_mode = 2
+text = "Aúdio"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Aúdio" unique_id=926406569]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer" unique_id=313652938]
+layout_mode = 2
+text = "Principal"
+
+[node name="Master" type="HSlider" parent="Aúdio/HBoxContainer" unique_id=1245228848]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Aúdio" unique_id=1526123249]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer2" unique_id=850168728]
+layout_mode = 2
+text = "Música"
+
+[node name="Music" type="HSlider" parent="Aúdio/HBoxContainer2" unique_id=648385299]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Aúdio" unique_id=1270010997]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer3" unique_id=1720063767]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="Aúdio/HBoxContainer3" unique_id=497634348]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Controles" type="VBoxContainer" parent="." unique_id=1440868187]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Language" type="VBoxContainer" parent="." unique_id=87378469 node_paths=PackedStringArray("language_option")]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -27.0
+offset_right = 27.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("3_jix8l")
+language_option = NodePath("HBoxContainer/OptionButton")
+
+[node name="Label" type="Label" parent="Language" unique_id=1437736599]
+layout_mode = 2
+text = "Idioma"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Language" unique_id=658379273]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Language/HBoxContainer" unique_id=502623206]
+layout_mode = 2
+text = "Idioma"
+
+[node name="OptionButton" type="OptionButton" parent="Language/HBoxContainer" unique_id=567502992]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="." unique_id=1079883964]
+visible = false
+layout_mode = 0
+offset_top = 498.0
+offset_right = 45.0
+offset_bottom = 529.0
+text = "Back"
