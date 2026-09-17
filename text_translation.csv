@@ -1,0 +1,19 @@
+﻿keys,en,es,fr,pt_BR
+KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
+KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
+KEY_TEXT,This is a text,Esto es un texto,Ceci est un texte,Isto é um texto
+KEY_START,Start,Inicio,Démarrer,Iniciar
+KEY_SETTINGS,Settings,Ajustes,Paramètres,Configurações
+KEY_QUIT,Quit,Salir,Quitter,Sair
+KEY_VIDEO,Video,Video,Vidéo,Vídeo
+KEY_AUDIO,Audio,Audio,Audio,Áudio
+KEY_CONTROLS,Controls,Controles,Contrôles,Controles
+KEY_LANGUAGE,Language,Idioma,Langue,Idioma
+KEY_BACK,Back,Atrás,Retour,Voltar
+KEY_RESOLUTION,Resolution,Resolución,Résolution,Resolução
+KEY_FULLSCREEN,Fullscreen,Pantalla completa,Plein écran,Tela cheia
+KEY_BORDERLESS,Borderless,Sin bordes,Sans bordures,Sem bordas
+KEY_VSYNC,VSync,VSync,VSync,VSync
+KEY_MASTER,Master,Principal,Principal,Principal
+KEY_MUSIC,Music,Música,Musique,Música
+KEY_VFX,VFX,Efectos,Effets,Efeitos sonoros

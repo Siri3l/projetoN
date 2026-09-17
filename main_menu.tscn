@@ -58,7 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Começar"
+text = "KEY_START"
 
 [node name="Control2" type="Control" parent="Menu" unique_id=662003386]
 custom_minimum_size = Vector2(100, 100)
@@ -79,7 +79,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Customizar"
+text = "KEY_CUSTOMIZE"
 
 [node name="Control3" type="Control" parent="Menu" unique_id=1707551399]
 custom_minimum_size = Vector2(100, 100)
@@ -100,7 +100,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Configurações"
+text = "KEY_SETTINGS"
 
 [node name="Control4" type="Control" parent="Menu" unique_id=1130543993]
 custom_minimum_size = Vector2(100, 100)
@@ -121,7 +121,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Sair"
+text = "KEY_QUIT"
 
 [node name="Settings" type="VBoxContainer" parent="." unique_id=670103835]
 visible = false
@@ -156,7 +156,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Vídeo"
+text = "KEY_VIDEO"
 
 [node name="Control2" type="Control" parent="Settings" unique_id=699062237]
 custom_minimum_size = Vector2(100, 100)
@@ -175,7 +175,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Aúdio"
+text = "KEY_AUDIO"
 
 [node name="Control3" type="Control" parent="Settings" unique_id=1841655942]
 custom_minimum_size = Vector2(100, 100)
@@ -194,7 +194,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Controles"
+text = "KEY_CONTROLS"
 
 [node name="Control4" type="Control" parent="Settings" unique_id=326326251]
 custom_minimum_size = Vector2(100, 100)
@@ -213,7 +213,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
-text = "Idioma"
+text = "KEY_LANGUAGE"
 
 [node name="Video" type="VBoxContainer" parent="." unique_id=1775002722 node_paths=PackedStringArray("resolution_option", "fullscreen_check", "borderless_check", "vsync_check")]
 visible = false
@@ -238,7 +238,7 @@ vsync_check = NodePath("HBoxContainer4/VSync")
 
 [node name="Label" type="Label" parent="Video" unique_id=757163536]
 layout_mode = 2
-text = "Vídeo"
+text = "KEY_VIDEO"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Video" unique_id=1525343779]
@@ -248,7 +248,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Video/HBoxContainer" unique_id=98210201]
 layout_mode = 2
-text = "Resolução"
+text = "KEY_RESOLUTION"
 
 [node name="Resolução" type="OptionButton" parent="Video/HBoxContainer" unique_id=1109378728]
 layout_mode = 2
@@ -260,7 +260,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Video/HBoxContainer2" unique_id=1501886172]
 layout_mode = 2
-text = "Tela Cheia"
+text = "KEY_FULLSCREEN"
 
 [node name="TelaCheia" type="CheckBox" parent="Video/HBoxContainer2" unique_id=1559660360]
 layout_mode = 2
@@ -272,7 +272,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Video/HBoxContainer3" unique_id=314911747]
 layout_mode = 2
-text = "Borda"
+text = "KEY_BORDERLESS"
 
 [node name="Borda" type="CheckBox" parent="Video/HBoxContainer3" unique_id=1072432247]
 layout_mode = 2
@@ -284,7 +284,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Video/HBoxContainer4" unique_id=101275476]
 layout_mode = 2
-text = "VSync"
+text = "KEY_VSYNC"
 
 [node name="VSync" type="CheckBox" parent="Video/HBoxContainer4" unique_id=406811454]
 layout_mode = 2
@@ -310,7 +310,7 @@ sfx_slider = NodePath("HBoxContainer3/SFX")
 
 [node name="Label" type="Label" parent="Aúdio" unique_id=748861024]
 layout_mode = 2
-text = "Aúdio"
+text = "KEY_AUDIO"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Aúdio" unique_id=926406569]
@@ -320,7 +320,7 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer" unique_id=313652938]
 layout_mode = 2
-text = "Principal"
+text = "KEY_MASTER"
 
 [node name="Master" type="HSlider" parent="Aúdio/HBoxContainer" unique_id=1245228848]
 custom_minimum_size = Vector2(100, 0)
@@ -333,7 +333,7 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer2" unique_id=850168728]
 layout_mode = 2
-text = "Música"
+text = "KEY_MUSIC"
 
 [node name="Music" type="HSlider" parent="Aúdio/HBoxContainer2" unique_id=648385299]
 custom_minimum_size = Vector2(100, 0)
@@ -346,7 +346,7 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer3" unique_id=1720063767]
 layout_mode = 2
-text = "SFX"
+text = "KEY_SFX"
 
 [node name="SFX" type="HSlider" parent="Aúdio/HBoxContainer3" unique_id=497634348]
 custom_minimum_size = Vector2(100, 0)
@@ -373,7 +373,7 @@ language_option = NodePath("HBoxContainer/OptionButton")
 
 [node name="Label" type="Label" parent="Language" unique_id=1437736599]
 layout_mode = 2
-text = "Idioma"
+text = "KEY_LANGUAGE"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Language" unique_id=658379273]
@@ -382,7 +382,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Language/HBoxContainer" unique_id=502623206]
 layout_mode = 2
-text = "Idioma"
+text = "KEY_LANGUAGE"
 
 [node name="OptionButton" type="OptionButton" parent="Language/HBoxContainer" unique_id=567502992]
 layout_mode = 2
