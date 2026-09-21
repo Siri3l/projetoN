@@ -14,6 +14,10 @@ config/name="projetoN"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+CharacterData="*uid://cfli3by031mu1"
+
 [display]
 
 window/stretch/mode="canvas_items"

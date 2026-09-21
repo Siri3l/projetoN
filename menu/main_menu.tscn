@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://d3fackxfrwfdj"]
 
 [ext_resource type="Script" uid="uid://bjbvvws01yr3p" path="res://video.gd" id="1_06t4h"]
-[ext_resource type="Script" uid="uid://hfhho2ufcojc" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="Script" uid="uid://hfhho2ufcojc" path="res://menu/main_menu.gd" id="1_jix8l"]
 [ext_resource type="Script" uid="uid://wiw5yxymycw4" path="res://aúdio.gd" id="2_fu7sn"]
 [ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://language.gd" id="3_jix8l"]
+[ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="5_jc45y"]
 
-[node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("menu", "main_settings", "video_settings", "audio_settings", "controls_settings", "language_settings", "back_button", "settings_button", "video_button", "audio_button", "controls_button", "language_button")]
+[node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("menu", "main_settings", "video_settings", "audio_settings", "controls_settings", "language_settings", "back_button", "settings_button", "video_button", "audio_button", "controls_button", "language_button", "player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,6 +26,16 @@ video_button = NodePath("Settings/Control/Vídeo")
 audio_button = NodePath("Settings/Control2/Aúdio")
 controls_button = NodePath("Settings/Control3/Controles")
 language_button = NodePath("Settings/Control4/Idioma")
+player = NodePath("Character/Player")
+
+[node name="Character" type="Control" parent="." unique_id=214741111]
+anchors_preset = 0
+offset_left = 211.0
+offset_top = 217.0
+offset_right = 251.0
+offset_bottom = 257.0
+
+[node name="Player" parent="Character" unique_id=456309838 instance=ExtResource("5_jc45y")]
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=1775602508]
 visible = false

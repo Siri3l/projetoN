@@ -15,9 +15,15 @@ func _ready():
 	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
  
 func _sync_sliders():
-	master_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Master")))
-	music_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")))
-	sfx_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")))
+	var master_idx = AudioServer.get_bus_index("Master")
+	if master_idx != -1 and master_slider:
+		master_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(master_idx))
+	var music_idx = AudioServer.get_bus_index("Music")
+	if music_idx != -1 and music_slider:
+		music_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(music_idx))
+	var sfx_idx = AudioServer.get_bus_index("SFX")
+	if sfx_idx != -1 and sfx_slider:
+		sfx_slider.value = _db_to_slider(AudioServer.get_bus_volume_db(sfx_idx))
  
 func _slider_to_db(value: float) -> float:
 	if value <= 0.0:
@@ -34,8 +40,10 @@ func _db_to_slider(db: float) -> float:
 	return clamp(linear * 100.0, 0.0, 100.0)
  
 func _set_volume(bus_name: String, value: float):
-	var db = _slider_to_db(value)
 	var bus_index = AudioServer.get_bus_index(bus_name)
+	if bus_index == -1:
+		return
+	var db = _slider_to_db(value)
 	AudioServer.set_bus_volume_db(bus_index, db)
 	AudioServer.set_bus_mute(bus_index, db <= MIN_DB)
  
