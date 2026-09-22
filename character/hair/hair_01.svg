@@ -2,16 +2,18 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="141.39386mm"
-   height="114.42699mm"
-   viewBox="0 0 141.39386 114.42699"
+   width="532.35504"
+   height="300.63257"
+   viewBox="0 0 140.85227 79.542366"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   sodipodi:docname="cabeça.svg"
-   inkscape:export-filename="cabeça.svg"
+   inkscape:export-filename="body\BodySkin.svg"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="character_template.svg"
+   inkscape:export-batch-name=""
+   inkscape:export-batch-path="C:\Users\gabri\Pictures\Nova pasta"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -25,24 +27,93 @@
      inkscape:pageopacity="0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="mm"
+     inkscape:document-units="px"
      inkscape:zoom="0.72604517"
-     inkscape:cx="397.3582"
-     inkscape:cy="561.25984"
+     inkscape:cx="660.42723"
+     inkscape:cy="453.82851"
      inkscape:window-width="1920"
      inkscape:window-height="1017"
      inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1">
-    <inkscape:page
-       x="0"
-       y="0"
-       width="141.39386"
-       height="114.42699"
-       id="page2"
-       margin="0"
-       bleed="0" />
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="-68.096688"
+       originy="-7.8469537"
+       spacingx="0.26458333"
+       spacingy="0.26458333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <inkscape:grid
+       type="axonomgrid"
+       id="grid2"
+       units="px"
+       originx="-68.096688"
+       originy="-7.8469537"
+       spacingx="0.99999999"
+       spacingy="0.99999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       enabled="false"
+       visible="true" />
+    <inkscape:grid
+       type="modular"
+       id="grid3"
+       units="px"
+       originx="-68.096688"
+       originy="-7.8469537"
+       spacingx="40"
+       spacingy="40"
+       empcolor="#0047cb"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="0"
+       marginx="0"
+       marginy="0"
+       gapx="9.9999999"
+       gapy="9.9999999"
+       enabled="false"
+       visible="true" />
+    <inkscape:grid
+       id="grid4"
+       units="px"
+       originx="-68.096688"
+       originy="-7.8469537"
+       spacingx="0.26458333"
+       spacingy="0.26458333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="false"
+       visible="true" />
+    <sodipodi:guide
+       position="45.798692,158.95822"
+       orientation="0,-1"
+       id="guide4"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="75.174422,159.98895"
+       orientation="1,0"
+       id="guide5"
+       inkscape:locked="false" />
   </sodipodi:namedview>
   <defs
      id="defs1" />
@@ -50,11 +121,11 @@
      inkscape:label="Camada 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(-43.001224,-4.0085892)">
+     transform="translate(-68.096688,-7.8469537)">
     <path
-       style="fill:#974e32;stroke-width:0.264999;paint-order:stroke fill markers"
-       d="M 82.722698,74.341103 C 51.747239,63.773007 43.001226,73.247852 43.001226,73.247852 c 0,0 26.238038,-18.585275 25.87362,-26.96687 C 68.51043,37.899387 47.738651,16.76319 47.738651,16.76319 c 0,0 35.348465,19.678528 44.823311,13.483437 9.474848,-6.195093 22.958278,-26.2380379 22.958278,-26.2380379 0,0 -1.45767,29.5177909 11.29694,30.9754599 12.7546,1.457669 39.72147,-20.771779 39.72147,-20.771779 0,0 -18.22086,36.0773 -11.66135,41.179142 6.55951,5.101838 29.51779,-0.728835 29.51779,-0.728835 0,0 -25.87362,17.492025 -20.40736,22.229448 5.46626,4.737422 -27.33129,6.195091 -27.33129,6.195091 z"
-       id="path2"
-       inkscape:label="cabelo" />
+       style="display:inline;fill:#974e32;stroke-width:0.264999;paint-order:stroke fill markers"
+       d="m 111.49759,82.377525 c -32.229805,-5.692326 -39.419175,5.011797 -39.419175,5.011797 0,0 23.077156,-22.389532 21.431576,-30.616072 -1.645607,-8.226538 -25.413303,-25.926883 -25.413303,-25.926883 0,0 37.948352,14.024283 46.360942,6.449324 8.41261,-7.574962 18.66251,-29.4487373 18.66251,-29.4487373 0,0 3.08674,29.3921223 15.91401,28.8763603 12.82727,-0.515761 36.06574,-26.618135 36.06574,-26.618135 0,0 -12.47209,38.445006 -5.20771,42.48045 7.26437,4.035438 29.05677,-5.24738 29.05677,-5.24738 0,0 -22.88474,21.253328 -16.75656,25.096344 6.12817,3.843005 -26.05779,10.313615 -26.05779,10.313615 z"
+       id="path2-1"
+       inkscape:label="hair_01" />
   </g>
 </svg>

@@ -2,16 +2,18 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="54.335159mm"
-   height="40.275864mm"
-   viewBox="0 0 54.33516 40.275863"
+   width="136.37425"
+   height="25.347893"
+   viewBox="0 0 36.082354 6.7066299"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   sodipodi:docname="eyes.svg"
-   inkscape:export-filename="eyes.svg"
+   inkscape:export-filename="body\BodySkin.svg"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="character_template.svg"
+   inkscape:export-batch-name=""
+   inkscape:export-batch-path="C:\Users\gabri\Pictures\Nova pasta"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -25,24 +27,93 @@
      inkscape:pageopacity="0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="mm"
-     inkscape:zoom="2.0535659"
-     inkscape:cx="199.16576"
-     inkscape:cy="196.97445"
+     inkscape:document-units="px"
+     inkscape:zoom="0.72604517"
+     inkscape:cx="660.42723"
+     inkscape:cy="453.82851"
      inkscape:window-width="1920"
-     inkscape:window-height="1009"
+     inkscape:window-height="1017"
      inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1">
-    <inkscape:page
-       x="0"
-       y="0"
-       width="54.335159"
-       height="40.275864"
-       id="page1"
-       margin="0"
-       bleed="0" />
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="-118.87854"
+       originy="-118.6273"
+       spacingx="0.26458333"
+       spacingy="0.26458333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <inkscape:grid
+       type="axonomgrid"
+       id="grid2"
+       units="px"
+       originx="-118.87854"
+       originy="-118.6273"
+       spacingx="0.99999999"
+       spacingy="0.99999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       enabled="false"
+       visible="true" />
+    <inkscape:grid
+       type="modular"
+       id="grid3"
+       units="px"
+       originx="-118.87854"
+       originy="-118.6273"
+       spacingx="40"
+       spacingy="40"
+       empcolor="#0047cb"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="0"
+       marginx="0"
+       marginy="0"
+       gapx="9.9999999"
+       gapy="9.9999999"
+       enabled="false"
+       visible="true" />
+    <inkscape:grid
+       id="grid4"
+       units="px"
+       originx="-118.87854"
+       originy="-118.6273"
+       spacingx="0.26458333"
+       spacingy="0.26458333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="false"
+       visible="true" />
+    <sodipodi:guide
+       position="-4.9831622,269.73857"
+       orientation="0,-1"
+       id="guide4"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="24.392568,270.7693"
+       orientation="1,0"
+       id="guide5"
+       inkscape:locked="false" />
   </sodipodi:namedview>
   <defs
      id="defs1" />
@@ -50,14 +121,15 @@
      inkscape:label="Camada 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(-75.399166,-69.28399)">
+     transform="translate(-118.87854,-118.6273)">
     <rect
-       style="fill:#d40000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
+       style="display:inline;fill:#d40000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
        id="rect2"
        width="35.817772"
        height="6.4420471"
-       x="85.881844"
-       y="102.98551"
-       ry="3.2210236" />
+       x="119.01083"
+       y="118.75959"
+       ry="3.2210236"
+       inkscape:label="mouth_01" />
   </g>
 </svg>
