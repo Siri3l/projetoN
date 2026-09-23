@@ -78,7 +78,7 @@ var shoe_index := 1
 var hair_index := 1
 var eyes_index := 1
 var mouth_index := 1
-
+var hair_color := Color("#3b2418")
 
 # =========================================================
 # INICIALIZAÇÃO
@@ -93,7 +93,7 @@ func _ready():
 	change_hair(hair_index)
 	change_eyes(eyes_index)
 	change_mouth(mouth_index)
-
+	set_hair_color(hair_color)
 
 # =========================================================
 # VERIFICAR ARQUIVO
@@ -110,7 +110,9 @@ func load_texture_if_exists(path: String) -> Texture2D:
 # =========================================================
 # PELE
 # =========================================================
+func set_hair_color(color: Color):
 
+	hair.modulate = color
 func change_skin(index: int):
 
 	if index < 0 or index >= skin_colors.size():

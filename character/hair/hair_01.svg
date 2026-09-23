@@ -11,7 +11,7 @@
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
    inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   sodipodi:docname="character_template.svg"
+   sodipodi:docname="hair_01.svg"
    inkscape:export-batch-name=""
    inkscape:export-batch-path="C:\Users\gabri\Pictures\Nova pasta"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -29,7 +29,7 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      inkscape:zoom="0.72604517"
-     inkscape:cx="660.42723"
+     inkscape:cx="661.80455"
      inkscape:cy="453.82851"
      inkscape:window-width="1920"
      inkscape:window-height="1017"
@@ -123,7 +123,7 @@
      id="layer1"
      transform="translate(-68.096688,-7.8469537)">
     <path
-       style="display:inline;fill:#974e32;stroke-width:0.264999;paint-order:stroke fill markers"
+       style="display:inline;fill:#ffffff;stroke-width:0.264999;paint-order:stroke fill markers"
        d="m 111.49759,82.377525 c -32.229805,-5.692326 -39.419175,5.011797 -39.419175,5.011797 0,0 23.077156,-22.389532 21.431576,-30.616072 -1.645607,-8.226538 -25.413303,-25.926883 -25.413303,-25.926883 0,0 37.948352,14.024283 46.360942,6.449324 8.41261,-7.574962 18.66251,-29.4487373 18.66251,-29.4487373 0,0 3.08674,29.3921223 15.91401,28.8763603 12.82727,-0.515761 36.06574,-26.618135 36.06574,-26.618135 0,0 -12.47209,38.445006 -5.20771,42.48045 7.26437,4.035438 29.05677,-5.24738 29.05677,-5.24738 0,0 -22.88474,21.253328 -16.75656,25.096344 6.12817,3.843005 -26.05779,10.313615 -26.05779,10.313615 z"
        id="path2-1"
        inkscape:label="hair_01" />
