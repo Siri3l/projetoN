@@ -12,11 +12,15 @@
 [ext_resource type="Texture2D" uid="uid://dn5exp8vw31pr" path="res://character/body/LegSkin_L.svg" id="10_a1kp2"]
 [ext_resource type="Texture2D" uid="uid://cxe5h1ui2dt51" path="res://character/body/LegSkin_R.svg" id="11_aw5rd"]
 
+[sub_resource type="Animation" id="Animation_hn1kw"]
+resource_name = "idle"
+
 [sub_resource type="Animation" id="Animation_i6sb3"]
 resource_name = "new_animation"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hn1kw"]
 _data = {
+&"idle": SubResource("Animation_hn1kw"),
 &"new_animation": SubResource("Animation_i6sb3")
 }
 
@@ -94,7 +98,7 @@ position = Vector2(-115, 24)
 rest = Transform2D(1, 0, 0, 1, -115, 24)
 auto_calculate_length_and_angle = false
 length = 79.096
-bone_angle = -202.10498
+bone_angle = -202.10497
 
 [node name="ArmSkin_L" type="Sprite2D" parent="Skeleton2D/Body/Arm_L/Bone2D" unique_id=151008577]
 position = Vector2(15, -8)
@@ -115,7 +119,7 @@ rotation = 0.53775936
 rest = Transform2D(0.8588585, 0.5122129, -0.5122129, 0.8588585, 160, 47)
 auto_calculate_length_and_angle = false
 length = 51.895
-bone_angle = -6.3159995
+bone_angle = -6.315999
 
 [node name="ArmSkin_R" type="Sprite2D" parent="Skeleton2D/Body/Arm_R/Bone2D" unique_id=1603759857]
 position = Vector2(-50.113914, 13.58663)
