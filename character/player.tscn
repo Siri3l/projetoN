@@ -90,7 +90,7 @@ texture = ExtResource("3_i3pqv")
 
 [node name="Arm_L" type="Bone2D" parent="Skeleton2D/Body" unique_id=589318084]
 position = Vector2(-104, 0)
-rotation = -0.62865156
+rotation = 0.86114687
 rest = Transform2D(0.8088212, -0.58805466, 0.58805466, 0.8088212, -104, 0)
 
 [node name="Bone2D" type="Bone2D" parent="Skeleton2D/Body/Arm_L" unique_id=262732290]
@@ -119,7 +119,7 @@ rotation = 0.53775936
 rest = Transform2D(0.8588585, 0.5122129, -0.5122129, 0.8588585, 160, 47)
 auto_calculate_length_and_angle = false
 length = 51.895
-bone_angle = -6.315999
+bone_angle = -6.3159986
 
 [node name="ArmSkin_R" type="Sprite2D" parent="Skeleton2D/Body/Arm_R/Bone2D" unique_id=1603759857]
 position = Vector2(-50.113914, 13.58663)
@@ -134,6 +134,7 @@ rest = Transform2D(1, 0, 0, 1, 6, 230)
 
 [node name="Leg_L" type="Bone2D" parent="Skeleton2D/Body/quadril" unique_id=1528128956]
 position = Vector2(-84, 28)
+rotation = 0.48848042
 rest = Transform2D(1, 0, 0, 1, -84, 28)
 auto_calculate_length_and_angle = false
 length = 168.553
@@ -149,6 +150,7 @@ texture = ExtResource("10_a1kp2")
 
 [node name="Leg_R" type="Bone2D" parent="Skeleton2D/Body/quadril" unique_id=888130679]
 position = Vector2(77, 16)
+rotation = -0.18294284
 rest = Transform2D(1, 0, 0, 1, 77, 16)
 auto_calculate_length_and_angle = false
 length = 177.527

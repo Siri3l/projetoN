@@ -25,10 +25,10 @@ grow_vertical = 2
 [node name="CustomizationPanel" type="PanelContainer" parent="." unique_id=1787603884]
 custom_minimum_size = Vector2(100, 160)
 layout_mode = 0
-offset_left = 651.0
-offset_top = 76.0
-offset_right = 921.0
-offset_bottom = 236.0
+offset_left = 720.0
+offset_top = 7.0
+offset_right = 990.0
+offset_bottom = 205.0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qlvcf")
 
@@ -70,7 +70,7 @@ layout_mode = 2
 
 [node name="HairPrevious" type="Button" parent="CustomizationPanel/CustomizationMargin/SkinGrid/HairSection/HairSelector" unique_id=1767836508]
 layout_mode = 2
-text = "HairPrevious"
+text = "<"
 
 [node name="HairIndex" type="Label" parent="CustomizationPanel/CustomizationMargin/SkinGrid/HairSection/HairSelector" unique_id=2123252589]
 layout_mode = 2
@@ -79,7 +79,7 @@ text = "HairIndex"
 
 [node name="HairNext" type="Button" parent="CustomizationPanel/CustomizationMargin/SkinGrid/HairSection/HairSelector" unique_id=881631551]
 layout_mode = 2
-text = "HairNext"
+text = ">"
 
 [node name="HairColorGrid" type="GridContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/HairSection" unique_id=1270351441]
 layout_mode = 2
@@ -88,11 +88,26 @@ columns = 4
 [node name="FaceSection" type="VBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid" unique_id=704551820]
 layout_mode = 2
 
+[node name="EyesTitle" type="Label" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=130810631]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "KEY_EYES"
+
 [node name="EyesRow" type="HBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=1468893493]
 layout_mode = 2
 
+[node name="NoseTitle" type="Label" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=1962323142]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "KEY_NOSE"
+
 [node name="NoseRow" type="HBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=225741785]
 layout_mode = 2
+
+[node name="MouthTitle" type="Label" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=1703585245]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "KEY_MOUTH"
 
 [node name="MouthRow" type="HBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=353309745]
 layout_mode = 2
