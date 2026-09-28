@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://2gy035bfd00"]
+
+[ext_resource type="Script" uid="uid://dlfanoyejjr03" path="res://card.gd" id="1_kikvd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1grgb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enau7"]
+
+[node name="Card" type="Control" unique_id=1443834812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kikvd")
+
+[node name="Shadow" type="TextureRect" parent="." unique_id=1417705462]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardTexture" type="TextureRect" parent="." unique_id=222744852]
+material = SubResource("ShaderMaterial_1grgb")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Area2D" type="Area2D" parent="CardTexture" unique_id=963074874]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardTexture/Area2D" unique_id=1304056636]
+shape = SubResource("RectangleShape2D_enau7")
