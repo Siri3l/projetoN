@@ -1,4 +1,3 @@
-
 extends Control
 
 
@@ -20,6 +19,7 @@ extends Control
 # =========================================================
 
 @export var settings_button: Button
+@onready var custom_button: Button = $Menu/Control2/Custom
 @export var video_button: Button
 @export var audio_button: Button
 @export var controls_button: Button
@@ -63,6 +63,8 @@ func _ready():
 
 	back_button.pressed.connect(_on_back_pressed)
 
+	custom_button.pressed.connect(_on_custom_pressed)
+
 	settings_button.pressed.connect(
 		_navigate_to.bind(main_settings)
 	)
@@ -84,11 +86,11 @@ func _ready():
 	)
 
 
-	# -------------------------
-	# PERSONAGEM
-	# -------------------------
+# -------------------------
+# PERSONAGEM
+# -------------------------
 
-	randomize_character()
+	CharacterData.apply_to_player(player)
 
 
 # =========================================================
@@ -96,6 +98,7 @@ func _ready():
 # =========================================================
 
 func _show_panel(panel: Control):
+
 	panel.visible = true
 
 
@@ -104,22 +107,27 @@ func _show_panel(panel: Control):
 # =========================================================
 
 func _update_back_button():
+
 	back_button.visible = nav_stack.size() > 0
 
 
 # =========================================================
-# NAVEGAR
+# NAVEGAR ENTRE PAINÉIS
 # =========================================================
 
 func _navigate_to(panel: Control):
 
 	if current_panel:
+
 		nav_stack.append(current_panel)
+
 		current_panel.visible = false
+
 
 	current_panel = panel
 
 	_show_panel(current_panel)
+
 	_update_back_button()
 
 
@@ -132,6 +140,7 @@ func _on_back_pressed():
 	if nav_stack.is_empty():
 		return
 
+
 	current_panel.visible = false
 
 	current_panel = nav_stack.pop_back()
@@ -142,13 +151,28 @@ func _on_back_pressed():
 
 
 # =========================================================
+# CUSTOMIZAR
+# =========================================================
+
+func _on_custom_pressed():
+
+	get_tree().change_scene_to_file(
+		"res://character/character_creator.tscn"
+	)
+
+
+# =========================================================
 # RANDOMIZAR PERSONAGEM
 # =========================================================
 
 func randomize_character():
 
 	if player == null:
-		push_warning("Player não foi definido no MainMenu.")
+
+		push_warning(
+			"Player não foi definido no MainMenu."
+		)
+
 		return
 
 
@@ -168,54 +192,138 @@ func randomize_character():
 	# CABELO
 	# -------------------------
 
-	var hair_index: int = randi_range(1, 5)
+	var hair_files := []
 
-	player.change_hair(hair_index)
+	for i in range(1, 100):
+
+		var path := "res://character/hair/hair_%02d.svg" % i
+
+		if ResourceLoader.exists(path):
+			hair_files.append(i)
+
+
+	if not hair_files.is_empty():
+
+		var hair_index: int = hair_files[
+			randi_range(0, hair_files.size() - 1)
+		]
+
+		player.change_hair(hair_index)
 
 
 	# -------------------------
 	# OLHOS
 	# -------------------------
 
-	var eyes_index: int = randi_range(1, 5)
+	var eyes_files := []
 
-	player.change_eyes(eyes_index)
+	for i in range(1, 100):
+
+		var path := "res://character/face/eyes/eyes_%02d.svg" % i
+
+		if ResourceLoader.exists(path):
+			eyes_files.append(i)
+
+
+	if not eyes_files.is_empty():
+
+		var eyes_index: int = eyes_files[
+			randi_range(0, eyes_files.size() - 1)
+		]
+
+		player.change_eyes(eyes_index)
 
 
 	# -------------------------
 	# BOCA
 	# -------------------------
 
-	var mouth_index: int = randi_range(1, 5)
+	var mouth_files := []
 
-	player.change_mouth(mouth_index)
+	for i in range(1, 100):
+
+		var path := "res://character/face/mouth/mouth_%02d.svg" % i
+
+		if ResourceLoader.exists(path):
+			mouth_files.append(i)
+
+
+	if not mouth_files.is_empty():
+
+		var mouth_index: int = mouth_files[
+			randi_range(0, mouth_files.size() - 1)
+		]
+
+		player.change_mouth(mouth_index)
 
 
 	# -------------------------
 	# CAMISA
 	# -------------------------
 
-	var shirt_index: int = randi_range(1, 4)
+	var shirt_files := []
 
-	player.change_shirt(shirt_index)
+	for i in range(1, 100):
+
+		var path := "res://character/clothes/shirt/shirt_%02d_body.svg" % i
+
+		if ResourceLoader.exists(path):
+			shirt_files.append(i)
+
+
+	if not shirt_files.is_empty():
+
+		var shirt_index: int = shirt_files[
+			randi_range(0, shirt_files.size() - 1)
+		]
+
+		player.change_shirt(shirt_index)
 
 
 	# -------------------------
 	# CALÇA
 	# -------------------------
 
-	var pants_index: int = randi_range(1, 4)
+	var pants_files := []
 
-	player.change_pants(pants_index)
+	for i in range(1, 100):
+
+		var path := "res://character/clothes/pants/pants_%02d_l.svg" % i
+
+		if ResourceLoader.exists(path):
+			pants_files.append(i)
+
+
+	if not pants_files.is_empty():
+
+		var pants_index: int = pants_files[
+			randi_range(0, pants_files.size() - 1)
+		]
+
+		player.change_pants(pants_index)
 
 
 	# -------------------------
 	# SAPATO
 	# -------------------------
 
-	var shoe_index: int = randi_range(1, 4)
+	var shoe_files := []
 
-	player.change_shoe(shoe_index)
+	for i in range(1, 100):
+
+		var path := "res://character/clothes/shoes/shoe_%02d_l.svg" % i
+
+		if ResourceLoader.exists(path):
+			shoe_files.append(i)
+
+
+	if not shoe_files.is_empty():
+
+		var shoe_index: int = shoe_files[
+			randi_range(0, shoe_files.size() - 1)
+		]
+
+		player.change_shoe(shoe_index)
 
 
 # =========================================================
@@ -234,7 +342,5 @@ func _on_quit_pressed():
 func _on_start_pressed():
 
 	# Coloque aqui a cena do jogo posteriormente.
-	# Exemplo:
-	# get_tree().change_scene_to_file("res://game/game.tscn")
 
 	pass

@@ -1,6 +1,7 @@
-﻿keys,en,es,fr,pt_BR
+keys,en,es,fr,pt_BR
 KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
 KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
+KEY_PERSONALIZE,Personalize,Personalizar,Personnaliser,Personalizar
 KEY_TEXT,This is a text,Esto es un texto,Ceci est un texte,Isto é um texto
 KEY_START,Start,Inicio,Démarrer,Iniciar
 KEY_SETTINGS,Settings,Ajustes,Paramètres,Configurações
@@ -17,3 +18,8 @@ KEY_VSYNC,VSync,VSync,VSync,VSync
 KEY_MASTER,Master,Principal,Principal,Principal
 KEY_MUSIC,Music,Música,Musique,Música
 KEY_SFX,SFX,Efectos,Effets,Efeitos sonoros
+KEY_SKIN,Skin,Piel,Peau,Pele
+KEY_HAIR,Hair,Cabello,Cheveux,Cabelo
+KEY_EYES,Eyes,Ojos,Yeux,Olhos
+KEY_NOSE,Nose,Nariz,Nez,Nariz
+KEY_MOUTH,Mouth,Boca,Bouche,Boca
