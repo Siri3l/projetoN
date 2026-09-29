@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://7pr2sifb861k" path="res://scenes/shared/shaders/fake_3D.gdshader" id="1_7h7yf"]
 [ext_resource type="Shader" uid="uid://cqhn7pf8a7fl6" path="res://scenes/shared/shaders/dissolve.gdshader" id="1_8jfk0"]
 [ext_resource type="Script" uid="uid://qkok8cd0ve2l" path="res://scenes/balatro/scripts/card.gd" id="1_borcn"]
-[ext_resource type="Texture2D" uid="uid://emcavwrhn3xl" path="res://scenes/balatro/visuals/ESPIRAL.png" id="3_u77eh"]
+[ext_resource type="Texture2D" uid="uid://c8fd3epno2umx" path="res://scenes/balatro/visuals/Tiles_A_white.svg" id="3_u77eh"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_kntej"]
 seed = -15
