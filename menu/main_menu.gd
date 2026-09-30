@@ -19,6 +19,7 @@ extends Control
 # =========================================================
 
 @export var settings_button: Button
+@onready var start_button: Button = $Menu/Control/Start
 @onready var custom_button: Button = $Menu/Control2/Custom
 @export var video_button: Button
 @export var audio_button: Button
@@ -62,7 +63,7 @@ func _ready():
 	# -------------------------
 
 	back_button.pressed.connect(_on_back_pressed)
-
+	start_button.pressed.connect(_on_start_pressed)
 	custom_button.pressed.connect(_on_custom_pressed)
 
 	settings_button.pressed.connect(
@@ -341,6 +342,8 @@ func _on_quit_pressed():
 
 func _on_start_pressed():
 
-	# Coloque aqui a cena do jogo posteriormente.
+	get_tree().change_scene_to_file(
+	"res://scenes/balatro/GinasticaMinigame.tscn"
+	)
 
 	pass

@@ -22,7 +22,11 @@ var mouse_velocity: Vector2
 var following_mouse: bool = false
 var last_pos: Vector2
 var velocity: Vector2
-
+var movement_id: String = ""
+var original_position: Vector2
+var original_rotation: float
+var original_scale: Vector2
+var current_slot = null
 @onready var card_texture: TextureRect = $CardTexture
 @onready var shadow = $Shadow
 @onready var collision_shape = $DestroyArea/CollisionShape2D
@@ -33,6 +37,11 @@ func _ready() -> void:
 	angle_y_max = deg_to_rad(angle_y_max)
 	collision_shape.set_deferred("disabled", true)
 
+	original_position = position
+	original_rotation = rotation
+	original_scale = scale
+
+	collision_shape.set_deferred("disabled", true)
 func _process(delta: float) -> void:
 	rotate_velocity(delta)
 	follow_mouse(delta)
