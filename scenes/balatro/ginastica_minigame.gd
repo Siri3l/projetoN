@@ -108,22 +108,27 @@ func organize_hand():
 	print("[Hand] Cartas organizadas:", available_cards.size())
 func check_sequence():
 	var slots = $Timeline/HBoxContainer.get_children()
+	var all_correct := true
 
 	for i in sequence.size():
 		var slot = slots[i]
 
 		if not slot.occupied:
-			print("[Sequência] Slot", i + 1, "está vazio.")
-			return false
+			return
 
-		if slot.card.movement_id != sequence[i]:
-			print("[Sequência] Errada no Slot", i + 1)
-			print("[Sequência] Esperado:", sequence[i])
-			print("[Sequência] Recebido:", slot.card.movement_id)
-			return false
+		var correct: bool = slot.card.movement_id == sequence[i]
 
-	print("[Sequência] CORRETA!")
-	return true
+		slot.show_feedback(correct)
+
+		if not correct:
+			all_correct = false
+
+	if all_correct:
+		print("[Sequência] CORRETA!")
+		$Professora/DialogPanel/DialogLabel.text = "Muito bem! Você conseguiu!"
+	else:
+		print("[Sequência] ERRADA!")
+		$Professora/DialogPanel/DialogLabel.text = "Quase! Tente novamente."
 
 func _on_verificar_pressed() -> void:
 	check_sequence()
