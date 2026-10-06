@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dc7bjwwbqm37" path="res://scenes/balatro/ginastica_minigame.gd" id="1_ns4jy"]
 [ext_resource type="Shader" uid="uid://bldt8hbqgnvta" path="res://scenes/balatro/shaders/noise_move.gdshader" id="2_33c86"]
+[ext_resource type="Script" uid="uid://y3ky5b5ciymo" path="res://scenes/balatro/moviment_slot.gd" id="3_33c86"]
 [ext_resource type="Script" uid="uid://viar1wm85yua" path="res://scenes/balatro/scripts/destroy_area.gd" id="3_i5pyq"]
 [ext_resource type="PackedScene" uid="uid://ccpeukrdsfbkm" path="res://scenes/balatro/card.tscn" id="4_4q1t2"]
 [ext_resource type="Shader" uid="uid://cqhn7pf8a7fl6" path="res://scenes/shared/shaders/dissolve.gdshader" id="5_y43b3"]
@@ -54,22 +55,6 @@ fractal_octaves = 4
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bboy4"]
 noise = SubResource("FastNoiseLite_kntej")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ns4jy"]
-resource_local_to_scene = true
-shader = ExtResource("5_y43b3")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/burn_size = 0.1
-shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_33c86"]
-resource_local_to_scene = true
-shader = ExtResource("5_y43b3")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/burn_size = 0.1
-shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i5pyq"]
 resource_local_to_scene = true
 shader = ExtResource("5_y43b3")
@@ -87,6 +72,22 @@ shader_parameter/burn_size = 0.1
 shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y43b3"]
+resource_local_to_scene = true
+shader = ExtResource("5_y43b3")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.1
+shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2glvg"]
+resource_local_to_scene = true
+shader = ExtResource("5_y43b3")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.1
+shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nhhv"]
 resource_local_to_scene = true
 shader = ExtResource("5_y43b3")
 shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
@@ -144,17 +145,87 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DestroyArea" type="Panel" parent="Parallax" unique_id=2057380751]
+[node name="Professora" type="Node2D" parent="." unique_id=174204337]
+
+[node name="Sprite2D" type="Sprite2D" parent="Professora" unique_id=2101871695]
+
+[node name="DialogPanel" type="Label" parent="Professora" unique_id=1074935727]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DialogLabel" type="Label" parent="Professora/DialogPanel" unique_id=2115932226]
 layout_mode = 0
-offset_left = 156.0
-offset_top = 130.0
-offset_right = 347.0
-offset_bottom = 385.0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timeline" type="Control" parent="." unique_id=50428576]
+anchors_preset = 0
+offset_left = 208.0
+offset_top = 202.0
+offset_right = 248.0
+offset_bottom = 242.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Timeline" unique_id=905566967]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Slot1" type="Panel" parent="Timeline/HBoxContainer" unique_id=2135396398 groups=["movement_slots"]]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 2
+script = ExtResource("3_33c86")
+
+[node name="Label" type="Label" parent="Timeline/HBoxContainer/Slot1" unique_id=402367108]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "1"
+
+[node name="Slot2" type="Panel" parent="Timeline/HBoxContainer" unique_id=586694629 groups=["movement_slots"]]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 2
+script = ExtResource("3_33c86")
+
+[node name="Label" type="Label" parent="Timeline/HBoxContainer/Slot2" unique_id=958715105]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "2"
+
+[node name="Slot3" type="Panel" parent="Timeline/HBoxContainer" unique_id=712508998 groups=["movement_slots"]]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 2
+script = ExtResource("3_33c86")
+
+[node name="Label" type="Label" parent="Timeline/HBoxContainer/Slot3" unique_id=1961069090]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "3"
+
+[node name="Slot4" type="Panel" parent="Timeline/HBoxContainer" unique_id=1898147618 groups=["movement_slots"]]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 2
+script = ExtResource("3_33c86")
+
+[node name="Label" type="Label" parent="Timeline/HBoxContainer/Slot4" unique_id=1421947436]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "4"
+
+[node name="DestroyArea" type="Panel" parent="." unique_id=2057380751]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 13.0
+offset_right = 198.0
+offset_bottom = 268.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jx6xw")
 script = ExtResource("3_i5pyq")
 metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="Parallax/DestroyArea" unique_id=2081829775]
+[node name="Label" type="Label" parent="DestroyArea" unique_id=2081829775]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -171,59 +242,72 @@ theme_override_font_sizes/font_size = 22
 text = "DESTROY HERE"
 horizontal_alignment = 1
 
-[node name="Area2D" type="Area2D" parent="Parallax/DestroyArea" unique_id=2066376614]
+[node name="Area2D" type="Area2D" parent="DestroyArea" unique_id=2066376614]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Parallax/DestroyArea/Area2D" unique_id=1097801511]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DestroyArea/Area2D" unique_id=1097801511]
 position = Vector2(95, 128.5)
 shape = SubResource("RectangleShape2D_4miks")
 
-[node name="Hand" type="Control" parent="Parallax" unique_id=478487300]
+[node name="Hand" type="Control" parent="." unique_id=478487300]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -523.0
-offset_top = -20.0
-offset_right = 523.0
-offset_bottom = 20.0
+offset_left = -552.0
+offset_top = 146.0
+offset_right = 494.0
+offset_bottom = 186.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Parallax/Hand" unique_id=510370842]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 177.0
-offset_bottom = 347.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 30
-alignment = 1
-
-[node name="Card" parent="Parallax/Hand/HBoxContainer" unique_id=1393705903 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_ns4jy")
-layout_mode = 2
-
-[node name="Card2" parent="Parallax/Hand/HBoxContainer" unique_id=1655084758 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_33c86")
-layout_mode = 2
-
-[node name="Card3" parent="Parallax/Hand/HBoxContainer" unique_id=149824083 instance=ExtResource("4_4q1t2")]
+[node name="Card" parent="Hand" unique_id=1393705903 instance=ExtResource("4_4q1t2")]
 material = SubResource("ShaderMaterial_i5pyq")
-layout_mode = 2
+layout_mode = 0
+offset_left = 83.0
+offset_top = 177.0
+offset_right = 235.0
+offset_bottom = 387.0
+movement_id = "cambalhota"
 
-[node name="Card4" parent="Parallax/Hand/HBoxContainer" unique_id=770122044 instance=ExtResource("4_4q1t2")]
+[node name="Card2" parent="Hand" unique_id=1655084758 instance=ExtResource("4_4q1t2")]
 material = SubResource("ShaderMaterial_4q1t2")
-layout_mode = 2
+layout_mode = 0
+offset_left = 265.0
+offset_top = 177.0
+offset_right = 417.0
+offset_bottom = 387.0
+movement_id = "estrela"
 
-[node name="Card5" parent="Parallax/Hand/HBoxContainer" unique_id=669179584 instance=ExtResource("4_4q1t2")]
+[node name="Card3" parent="Hand" unique_id=149824083 instance=ExtResource("4_4q1t2")]
 material = SubResource("ShaderMaterial_y43b3")
-layout_mode = 2
+layout_mode = 0
+offset_left = 447.0
+offset_top = 177.0
+offset_right = 599.0
+offset_bottom = 387.0
+movement_id = "equilibrio"
 
-[node name="DrawnCards" type="Control" parent="Parallax" unique_id=1438798231 node_paths=PackedStringArray("from")]
+[node name="Card4" parent="Hand" unique_id=770122044 instance=ExtResource("4_4q1t2")]
+material = SubResource("ShaderMaterial_2glvg")
+layout_mode = 0
+offset_left = 629.0
+offset_top = 177.0
+offset_right = 781.0
+offset_bottom = 387.0
+movement_id = "giro"
+
+[node name="Card5" parent="Hand" unique_id=669179584 instance=ExtResource("4_4q1t2")]
+material = SubResource("ShaderMaterial_1nhhv")
+layout_mode = 0
+offset_left = 811.0
+offset_top = 177.0
+offset_right = 963.0
+offset_bottom = 387.0
+movement_id = "salto_dois_pes"
+
+[node name="DrawnCards" type="Control" parent="." unique_id=1438798231 node_paths=PackedStringArray("from")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -239,7 +323,7 @@ from = NodePath("../Pile")
 card_scene = ExtResource("4_4q1t2")
 card_offset_x = 100.0
 
-[node name="DrawBtn" type="Button" parent="Parallax" unique_id=856963425]
+[node name="DrawBtn" type="Button" parent="." unique_id=856963425]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -255,7 +339,8 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "DRAW/UNDRAW"
 
-[node name="Pile" type="Control" parent="Parallax" unique_id=889750691]
+[node name="Pile" type="Control" parent="." unique_id=889750691]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -269,7 +354,7 @@ offset_bottom = -176.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="CardTexture2" type="TextureRect" parent="Parallax/Pile" unique_id=1541006041]
+[node name="CardTexture2" type="TextureRect" parent="Pile" unique_id=1541006041]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_cho03")
 layout_mode = 1
@@ -285,7 +370,7 @@ grow_vertical = 2
 texture = ExtResource("8_ctg38")
 expand_mode = 1
 
-[node name="CardTexture3" type="TextureRect" parent="Parallax/Pile" unique_id=770868771]
+[node name="CardTexture3" type="TextureRect" parent="Pile" unique_id=770868771]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_cho03")
 layout_mode = 1
@@ -301,7 +386,7 @@ grow_vertical = 2
 texture = ExtResource("8_ctg38")
 expand_mode = 1
 
-[node name="CardTexture4" type="TextureRect" parent="Parallax/Pile" unique_id=338018217]
+[node name="CardTexture4" type="TextureRect" parent="Pile" unique_id=338018217]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_cho03")
 layout_mode = 1
@@ -316,18 +401,14 @@ expand_mode = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2015363859]
 environment = SubResource("Environment_46hvu")
 
-[node name="Professora" type="Node2D" parent="." unique_id=174204337]
-
-[node name="Sprite2D" type="Sprite2D" parent="Professora" unique_id=2101871695]
-
-[node name="DialogPanel" type="Label" parent="Professora" unique_id=1074935727]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="DialogLabel" type="Label" parent="Professora/DialogPanel" unique_id=2115932226]
+[node name="Verificar" type="Button" parent="." unique_id=1161040747]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 902.0
+offset_top = 167.0
+offset_right = 910.0
+offset_bottom = 175.0
+text = "Verificar"
 
-[connection signal="area_entered" from="Parallax/DestroyArea/Area2D" to="Parallax/DestroyArea" method="_on_area_2d_area_entered"]
-[connection signal="pressed" from="Parallax/DrawBtn" to="Parallax/DrawnCards" method="_on_draw_btn_pressed"]
+[connection signal="area_entered" from="DestroyArea/Area2D" to="DestroyArea" method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="DrawBtn" to="DrawnCards" method="_on_draw_btn_pressed"]
+[connection signal="pressed" from="Verificar" to="." method="_on_verificar_pressed"]
