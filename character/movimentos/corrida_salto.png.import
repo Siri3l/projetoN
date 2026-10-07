@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://emcavwrhn3xl"
-path="res://.godot/imported/ESPIRAL.png-1a596a17a9d7c7d032bf6b0a65bd9ad7.ctex"
+uid="uid://cmlpkmmq6y8tp"
+path="res://.godot/imported/corrida_salto.png-f0832ebc7c52f39376e8219569d96947.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/balatro/visuals/ESPIRAL.png"
-dest_files=["res://.godot/imported/ESPIRAL.png-1a596a17a9d7c7d032bf6b0a65bd9ad7.ctex"]
+source_file="res://character/movimentos/corrida_salto.png"
+dest_files=["res://.godot/imported/corrida_salto.png-f0832ebc7c52f39376e8219569d96947.ctex"]
 
 [params]
 

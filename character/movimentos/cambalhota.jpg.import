@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cskh758f74ngv"
-path="res://.godot/imported/Tiles_A_white.png-a4c679dd8eec8fab84564efbce8fb2e7.ctex"
+uid="uid://2ia2tciu5xei"
+path="res://.godot/imported/cambalhota.jpg-b100f467972a5a362f688062242ea12c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/balatro/visuals/Tiles_A_white.png"
-dest_files=["res://.godot/imported/Tiles_A_white.png-a4c679dd8eec8fab84564efbce8fb2e7.ctex"]
+source_file="res://character/movimentos/cambalhota.jpg"
+dest_files=["res://.godot/imported/cambalhota.jpg-b100f467972a5a362f688062242ea12c.ctex"]
 
 [params]
 
