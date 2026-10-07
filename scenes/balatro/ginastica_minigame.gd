@@ -38,14 +38,14 @@ var movements := {
 		"name": "Giro",
 		"emoji": "🔄",
 		"audio": "res://audio/professora/giro.ogg",
-		"image": "res://character/movimentos/giro.jpg"
+		"image": "res://character/movimentos/giro.png"
 	},
 
 	"salto_dois_pes": {
 		"name": "Salto com os dois pés",
 		"emoji": "🦘",
 		"audio": "res://audio/professora/salto_dois_pes.ogg",
-		"image": "res://character/movimentos/doispe.jpg"
+		"image": "res://character/movimentos/doispe.jpeg"
 	},
 
 	"salto_um_pe": {
@@ -197,7 +197,7 @@ func _process(delta):
 
 
 func organize_hand():
-	var cards = $Hand.get_children()
+	var cards = $Timeline/Hand.get_children()
 	var available_cards = []
 
 	for card in cards:
@@ -208,7 +208,7 @@ func organize_hand():
 		return
 
 	var card_width: float = available_cards[0].size.x
-	var hand_width: float = $Hand.size.x
+	var hand_width: float = $Timeline/Hand.size.x
 	var overlap: float = 35.0
 
 	var total_width: float = card_width
@@ -217,7 +217,7 @@ func organize_hand():
 		total_width += (card_width - overlap) * (available_cards.size() - 1)
 
 	var start_x: float = (hand_width - total_width) / 2.0
-	var y: float = ($Hand.size.y - available_cards[0].size.y) / 2.0
+	var y: float = ($Timeline/Hand.size.y - available_cards[0].size.y) / 2.0
 
 	for i in available_cards.size():
 		var card = available_cards[i]
@@ -269,7 +269,6 @@ func check_sequence():
 		print("[Sequência] ERRADA!")
 func select_card(card):
 	if not can_play:
-		print("[Minigame] Jogador não pode jogar.")
 		return
 
 	var slots = $Timeline/HBoxContainer.get_children()
@@ -293,16 +292,38 @@ func place_card_in_slot(card, slot):
 	card.current_slot = slot
 	card.locked = true
 
-	card.reparent(slot, false)
+	var target_position: Vector2 = slot.global_position
+	var target_size: Vector2 = slot.size
 
-	card.position = Vector2.ZERO
-	card.size = slot.size
-	card.custom_minimum_size = slot.size
+	var card_layer = $CardLayer
+
+	card.reparent(card_layer, true)
+
+	card.size = target_size
+	card.custom_minimum_size = target_size
 	card.scale = Vector2.ONE
 	card.rotation = 0.0
-	card.z_index = 1
+	card.z_index = 10
 
-	print("[Card] ", card.name, "encaixada em", slot.name)
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BACK)
+
+	tween.tween_property(
+		card,
+		"global_position",
+		target_position,
+		0.25
+	)
+
+	print(
+		"[CardLayer] Carta:",
+		card.name,
+		"| Slot:",
+		slot.name,
+		"| Destino:",
+		target_position
+	)
 
 func _on_verificar_pressed() -> void:
 	check_sequence()
@@ -360,7 +381,7 @@ func add_movement_display(movement_id: String):
 
 	await get_tree().create_timer(0.5).timeout
 func setup_hand():
-	for card in $Hand.get_children():
+	for card in $Timeline/Hand.get_children():
 		card.queue_free()
 
 	await get_tree().process_frame
@@ -368,13 +389,13 @@ func setup_hand():
 	for movement_id in sequence:
 		var new_card = card_scene.instantiate()
 		new_card.movement_id = movement_id
-		$Hand.add_child(new_card)
+		$Timeline/Hand.add_child(new_card)
 
 	organize_hand()
 
 	print("[Hand] Cartas do desafio criadas:", sequence)
 func reveal_hand():
-	var cards = $Hand.get_children()
+	var cards = $Timeline/Hand.get_children()
 
 	print("[Hand] Revelando cartas...")
 

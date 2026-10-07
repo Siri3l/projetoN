@@ -68,7 +68,6 @@ shader_parameter/x_rot = 0.0
 shader_parameter/inset = 0.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1nhhv"]
-load_path = "res://.godot/imported/Tiles_A_white.png-a4c679dd8eec8fab84564efbce8fb2e7.ctex"
 
 [sub_resource type="Environment" id="Environment_46hvu"]
 background_mode = 3
@@ -177,66 +176,57 @@ custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot1" unique_id=1965501947]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
-
 [node name="Slot2" type="Panel" parent="Timeline/HBoxContainer" unique_id=586694629 groups=["movement_slots"]]
 custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
-
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot2" unique_id=356067091]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
 
 [node name="Slot3" type="Panel" parent="Timeline/HBoxContainer" unique_id=712508998 groups=["movement_slots"]]
 custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot3" unique_id=1936373588]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
-
 [node name="Slot4" type="Panel" parent="Timeline/HBoxContainer" unique_id=1898147618 groups=["movement_slots"]]
 custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
-
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot4" unique_id=1400799381]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
 
 [node name="Slot5" type="Panel" parent="Timeline/HBoxContainer" unique_id=137941555 groups=["movement_slots"]]
 custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot5" unique_id=951109262]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
-
 [node name="Slot6" type="Panel" parent="Timeline/HBoxContainer" unique_id=1294625103 groups=["movement_slots"]]
 custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
-[node name="CenterContainer" type="CenterContainer" parent="Timeline/HBoxContainer/Slot6" unique_id=832972757]
-custom_minimum_size = Vector2(150, 200)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 200.0
+[node name="Hand" type="Control" parent="Timeline" unique_id=478487300]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = 248.0
+offset_right = 950.0
+offset_bottom = 288.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardLayer" type="Control" parent="." unique_id=1043750268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 202.0
+offset_right = 100.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="DestroyArea" type="Panel" parent="." unique_id=2057380751]
 visible = false
@@ -271,20 +261,6 @@ horizontal_alignment = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DestroyArea/Area2D" unique_id=1097801511]
 position = Vector2(95, 128.5)
 shape = SubResource("RectangleShape2D_4miks")
-
-[node name="Hand" type="Control" parent="." unique_id=478487300]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -552.0
-offset_top = 146.0
-offset_right = 494.0
-offset_bottom = 186.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="DrawnCards" type="Control" parent="." unique_id=1438798231 node_paths=PackedStringArray("from")]
 layout_mode = 1

@@ -13,12 +13,8 @@ var original_position: Vector2
 var original_parent: Node
 var current_slot = null
 var locked := false
-
-
-
-
-
-
+var original_shadow_position: Vector2
+var original_shadow_size: Vector2
 
 var tween_rot: Tween
 var tween_hover: Tween
@@ -28,12 +24,7 @@ var tween_handle: Tween
 var last_mouse_pos: Vector2
 var mouse_velocity: Vector2
 
-
-
 @export var movement_id: String = ""
-
-
-
 
 @onready var card_texture: TextureRect = $CardTexture
 @onready var shadow = $Shadow
@@ -46,12 +37,35 @@ func _ready() -> void:
 
 	original_position = position
 	original_size = size
-
+	original_shadow_position = shadow.position
+	original_shadow_size = shadow.size
 	collision_shape.set_deferred("disabled", true)
 
 	setup_movement()
-
+	setup_card_contents()
 	print("[Card] Pronta:", name, "| Movimento:", movement_id)
+func setup_card_contents():
+	card_texture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	movement_image.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	movement_image.position = Vector2(10, 10)
+	movement_image.size = Vector2(
+		size.x - 20,
+		size.y - 60
+	)
+
+	movement_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	movement_name.position = Vector2(
+		10,
+		size.y - 45
+	)
+	movement_name.size = Vector2(
+		size.x - 20,
+		35
+	)
+func reset_shadow():
+	shadow.position = original_shadow_position
+	shadow.size = original_shadow_size
 func setup_movement():
 	var game = get_tree().current_scene
 
@@ -69,12 +83,10 @@ func setup_movement():
 		movement_image.texture = load(image_path)
 		movement_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		movement_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		movement_image.size = Vector2(160, 110)
 
 		print("[Card] Imagem carregada:", image_path)
 func _process(delta: float) -> void:
 	handle_shadow(delta)
-	
 func destroy() -> void:
 	card_texture.use_parent_material = true
 	if tween_destroy and tween_destroy.is_running():
@@ -85,12 +97,18 @@ func destroy() -> void:
 
 
 func handle_shadow(_delta: float) -> void:
-	# Y position is enver changed.
-	# Only x changes depending on how far we are from the center of the screen
+	if locked:
+		shadow.position = original_shadow_position
+		return
+
 	var center: Vector2 = get_viewport_rect().size / 2.0
 	var distance: float = global_position.x - center.x
 	
-	shadow.position.x = lerp(0.0, -sign(distance) * max_offset_shadow, abs(distance/(center.x)))
+	shadow.position.x = lerp(
+		0.0,
+		-sign(distance) * max_offset_shadow,
+		abs(distance / center.x)
+	)
 
 func handle_mouse_click(event: InputEventMouseButton):
 	if event.button_index != MOUSE_BUTTON_LEFT:
@@ -130,30 +148,30 @@ func return_to_hand():
 
 	print("[Card] Voltou para a mão:", name)
 func _on_gui_input(event: InputEvent) -> void:
-	
 	if event is InputEventMouseButton:
 		handle_mouse_click(event)
-	
-	# Don't compute rotation when moving the card
-	if not event is InputEventMouseMotion: return
-	
-	# Handles rotation
-	# Get local mouse pos
+		return
+
+	if locked:
+		return
+
+	if not event is InputEventMouseMotion:
+		return
+
 	var mouse_pos: Vector2 = get_local_mouse_position()
-	#print("Mouse: ", mouse_pos)
-	#print("Card: ", position + size)
 	var _diff: Vector2 = (position + size) - mouse_pos
 
 	var lerp_val_x: float = remap(mouse_pos.x, 0.0, size.x, 0, 1)
 	var lerp_val_y: float = remap(mouse_pos.y, 0.0, size.y, 0, 1)
-	#print("Lerp val x: ", lerp_val_x)
-	#print("lerp val y: ", lerp_val_y)
 
-	var rot_x: float = rad_to_deg(lerp_angle(-angle_x_max, angle_x_max, lerp_val_x))
-	var rot_y: float = rad_to_deg(lerp_angle(angle_y_max, -angle_y_max, lerp_val_y))
-	#print("Rot x: ", rot_x)
-	#print("Rot y: ", rot_y)
-	
+	var rot_x: float = rad_to_deg(
+		lerp_angle(-angle_x_max, angle_x_max, lerp_val_x)
+	)
+
+	var rot_y: float = rad_to_deg(
+		lerp_angle(angle_y_max, -angle_y_max, lerp_val_y)
+	)
+
 	card_texture.material.set_shader_parameter("x_rot", rot_y)
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
@@ -169,22 +187,14 @@ func _on_mouse_entered() -> void:
 	tween_hover.set_trans(Tween.TRANS_ELASTIC)
 	tween_hover.set_parallel(true)
 
-	tween_hover.tween_property(
-		self,
-		"scale",
-		Vector2(1.2, 1.2),
-		0.4
-	)
-
-	tween_hover.tween_property(
-		self,
-		"position:y",
-		position.y - 60.0,
-		0.4
-	)
+	tween_hover.tween_property(self, "scale", Vector2(1.2, 1.2), 0.4)
+	tween_hover.tween_property(self, "position:y", hand_position.y - 60.0, 0.4)
 
 	z_index = 100
 func _on_mouse_exited() -> void:
+	if locked:
+		return
+
 	if tween_rot and tween_rot.is_running():
 		tween_rot.kill()
 
@@ -193,19 +203,8 @@ func _on_mouse_exited() -> void:
 	tween_rot.set_trans(Tween.TRANS_BACK)
 	tween_rot.set_parallel(true)
 
-	tween_rot.tween_property(
-		card_texture.material,
-		"shader_parameter/x_rot",
-		0.0,
-		0.5
-	)
-
-	tween_rot.tween_property(
-		card_texture.material,
-		"shader_parameter/y_rot",
-		0.0,
-		0.5
-	)
+	tween_rot.tween_property(card_texture.material, "shader_parameter/x_rot", 0.0, 0.5)
+	tween_rot.tween_property(card_texture.material, "shader_parameter/y_rot", 0.0, 0.5)
 
 	if tween_hover and tween_hover.is_running():
 		tween_hover.kill()
@@ -215,44 +214,57 @@ func _on_mouse_exited() -> void:
 	tween_hover.set_trans(Tween.TRANS_ELASTIC)
 	tween_hover.set_parallel(true)
 
-	tween_hover.tween_property(
-		self,
-		"scale",
-		Vector2.ONE,
-		0.4
-	)
+	tween_hover.tween_property(self, "scale", Vector2.ONE, 0.4)
+	tween_hover.tween_property(self, "position", hand_position, 0.4)
 
-	tween_hover.tween_property(
-		self,
-		"position",
-		hand_position,
-		0.4
-	)
-
-	if not locked:
-		z_index = 0
-
-func place_in_slot(slot):
-	if not slot.receive_card(self):
-		return_to_hand()
+	z_index = 0
+func place_card_in_slot(card, slot):
+	if slot.occupied:
 		return
 
-	current_slot = slot
-	locked = true
+	if not slot.receive_card(card):
+		return
 
-	var container = slot.get_node("CenterContainer")
+	if card.tween_hover and card.tween_hover.is_running():
+		card.tween_hover.kill()
 
-	reparent(container, false)
+	if card.tween_rot and card.tween_rot.is_running():
+		card.tween_rot.kill()
 
-	position = Vector2.ZERO
-	size = container.size
-	custom_minimum_size = container.size
+	card.current_slot = slot
+	card.locked = true
 
-	scale = Vector2.ONE
-	rotation = 0.0
-	z_index = 1
+	card.reparent($Timeline/CardLayer, true)
 
-	print("[Card]", name, "encaixada em", slot.name)
+	card.size = slot.size
+	card.custom_minimum_size = slot.size
+	card.setup_card_contents()
+	
+	card.scale = Vector2.ONE
+	card.rotation = 0.0
+	card.z_index = 10
+
+	var target_position: Vector2 = slot.global_position
+
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BACK)
+
+	tween.tween_property(
+		card,
+		"global_position",
+		target_position,
+		0.25
+	)
+
+	await tween.finished
+
+	if card.current_slot == slot and card.locked:
+		card.global_position = target_position
+		card.rotation = 0.0
+		card.scale = Vector2.ONE
+
+	print("[CardLayer] Carta fixada:", card.name, "->", slot.name)
 func is_mouse_over_hand() -> bool:
 	var hand = get_tree().current_scene.get_node("Hand")
 	var rect = Rect2(hand.global_position, hand.size)
@@ -267,12 +279,15 @@ func remove_from_slot():
 	current_slot = null
 	locked = false
 
-	var hand = get_tree().current_scene.get_node("Hand")
+	var hand = get_tree().current_scene.get_node("Timeline/Hand")
 
 	reparent(hand, false)
 
 	size = original_size
 	custom_minimum_size = original_size
+	setup_card_contents()
+	reset_shadow()
+	resize_contents_to_card()
 	scale = Vector2.ONE
 	rotation = 0.0
 	z_index = 0
@@ -280,3 +295,24 @@ func remove_from_slot():
 	get_tree().current_scene.organize_hand()
 
 	print("[Card] Voltou para a mão:", name)
+func resize_contents_to_card():
+	card_texture.position = Vector2.ZERO
+	card_texture.size = size
+
+	movement_image.position = Vector2(10, 10)
+	movement_image.size = Vector2(
+		size.x - 20,
+		size.y - 60
+	)
+
+	movement_name.position = Vector2(
+		10,
+		size.y - 45
+	)
+
+	movement_name.size = Vector2(
+		size.x - 20,
+		35
+	)
+
+	shadow.position.y = size.y - 5
