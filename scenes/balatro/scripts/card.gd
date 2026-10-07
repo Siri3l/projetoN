@@ -89,7 +89,11 @@ func follow_mouse(_delta: float) -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	global_position = mouse_pos - (size / 2.0)
 
-func handle_mouse_click(event: InputEventMouseButton) -> void:
+func handle_mouse_click(event: InputEventMouseButton):
+	if not get_tree().current_scene.can_play:
+		print("[Card] Aguarde a professora.")
+		return
+
 	if locked:
 		if event.is_pressed():
 			remove_from_slot()

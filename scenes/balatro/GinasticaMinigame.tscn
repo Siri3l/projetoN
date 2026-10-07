@@ -55,6 +55,14 @@ fractal_octaves = 4
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bboy4"]
 noise = SubResource("FastNoiseLite_kntej")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33c86"]
+resource_local_to_scene = true
+shader = ExtResource("5_y43b3")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.1
+shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i5pyq"]
 resource_local_to_scene = true
 shader = ExtResource("5_y43b3")
@@ -80,14 +88,6 @@ shader_parameter/burn_size = 0.1
 shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2glvg"]
-resource_local_to_scene = true
-shader = ExtResource("5_y43b3")
-shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
-shader_parameter/dissolve_value = 1.0
-shader_parameter/burn_size = 0.1
-shader_parameter/burn_color = Color(1, 0.615686, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nhhv"]
 resource_local_to_scene = true
 shader = ExtResource("5_y43b3")
 shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_bboy4")
@@ -157,6 +157,17 @@ offset_bottom = 23.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="CharacterPanel" type="Panel" parent="Professora" unique_id=1009281706]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Professora/CharacterPanel" unique_id=510851628]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VoicePlayer" type="AudioStreamPlayer2D" parent="Professora" unique_id=36732618]
 
 [node name="Timeline" type="Control" parent="." unique_id=50428576]
 anchors_preset = 0
@@ -263,7 +274,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Card" parent="Hand" unique_id=1393705903 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_i5pyq")
+material = SubResource("ShaderMaterial_33c86")
 layout_mode = 0
 offset_left = 83.0
 offset_top = 177.0
@@ -272,7 +283,7 @@ offset_bottom = 387.0
 movement_id = "cambalhota"
 
 [node name="Card2" parent="Hand" unique_id=1655084758 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_4q1t2")
+material = SubResource("ShaderMaterial_i5pyq")
 layout_mode = 0
 offset_left = 265.0
 offset_top = 177.0
@@ -281,7 +292,7 @@ offset_bottom = 387.0
 movement_id = "estrela"
 
 [node name="Card3" parent="Hand" unique_id=149824083 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_y43b3")
+material = SubResource("ShaderMaterial_4q1t2")
 layout_mode = 0
 offset_left = 447.0
 offset_top = 177.0
@@ -290,7 +301,7 @@ offset_bottom = 387.0
 movement_id = "equilibrio"
 
 [node name="Card4" parent="Hand" unique_id=770122044 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_2glvg")
+material = SubResource("ShaderMaterial_y43b3")
 layout_mode = 0
 offset_left = 629.0
 offset_top = 177.0
@@ -299,7 +310,7 @@ offset_bottom = 387.0
 movement_id = "giro"
 
 [node name="Card5" parent="Hand" unique_id=669179584 instance=ExtResource("4_4q1t2")]
-material = SubResource("ShaderMaterial_1nhhv")
+material = SubResource("ShaderMaterial_2glvg")
 layout_mode = 0
 offset_left = 811.0
 offset_top = 177.0

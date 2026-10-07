@@ -1,60 +1,175 @@
 extends Control
-var sequence := [
-	"estrela",
-	"cambalhota",
-	"salto_dois_pes",
-	"giro"
+
+var sequence: Array[String] = []
+
+var challenge_levels := [
+	3,
+	4,
+	5,
+	6
 ]
+
+var current_level := 0
+var can_play := false
+
 var movements := {
 	"cambalhota": {
 		"name": "Cambalhota para frente",
-		"emoji": "🤸"
+		"emoji": "🤸",
+		"audio": "res://audio/professora/cambalhota.ogg"
 	},
+
 	"estrela": {
 		"name": "Estrela",
-		"emoji": "⭐"
+		"emoji": "⭐",
+		"audio": "res://audio/professora/estrela.ogg"
 	},
+
 	"equilibrio": {
 		"name": "Equilíbrio em um pé",
-		"emoji": "🧍"
+		"emoji": "🧍",
+		"audio": "res://audio/professora/equilibrio.ogg"
 	},
+
 	"giro": {
 		"name": "Giro",
-		"emoji": "🔄"
+		"emoji": "🔄",
+		"audio": "res://audio/professora/giro.ogg"
 	},
+
 	"salto_dois_pes": {
 		"name": "Salto com os dois pés",
-		"emoji": "🦘"
+		"emoji": "🦘",
+		"audio": "res://audio/professora/salto_dois_pes.ogg"
 	},
+
 	"salto_um_pe": {
 		"name": "Salto com um pé",
-		"emoji": "🦶"
+		"emoji": "🦶",
+		"audio": "res://audio/professora/salto_um_pe.ogg"
 	},
+
 	"ponte": {
 		"name": "Ponte",
-		"emoji": "🌉"
+		"emoji": "🌉",
+		"audio": "res://audio/professora/ponte.ogg"
 	},
+
 	"parada_tres_apoios": {
 		"name": "Parada de três apoios",
-		"emoji": "🙃"
+		"emoji": "🙃",
+		"audio": "res://audio/professora/parada_tres_apoios.ogg"
 	},
+
 	"rolamento_lateral": {
 		"name": "Rolamento lateral",
-		"emoji": "🌀"
+		"emoji": "🌀",
+		"audio": "res://audio/professora/rolamento_lateral.ogg"
 	},
+
 	"corrida_salto": {
 		"name": "Corrida com salto",
-		"emoji": "🏃"
+		"emoji": "🏃",
+		"audio": "res://audio/professora/corrida_salto.ogg"
 	}
 }
+
 @export var max_offset: Vector2
 @export var smoothing: float = 2.0
 
 @onready var parallax = $Parallax
 
 var card_scene = preload("res://scenes/balatro/card.tscn")
+
+
 func _ready():
 	organize_hand()
+	generate_new_sequence()
+
+
+func generate_new_sequence():
+	can_play = false
+
+	sequence.clear()
+
+	var sequence_size: int = challenge_levels[current_level]
+	var movement_ids = movements.keys()
+
+	while sequence.size() < sequence_size:
+		var movement_id = movement_ids.pick_random()
+
+		if not sequence.has(movement_id):
+			sequence.append(movement_id)
+
+	print("[Desafio] Nível:", current_level + 1)
+	print("[Desafio] Movimentos:", sequence)
+
+	await show_sequence()
+
+	can_play = true
+
+	print("[Desafio] Jogador pode jogar.")
+
+
+func show_sequence():
+	var label = $Professora/DialogPanel/DialogLabel
+
+	label.text = "Observe e faça nesta ordem:"
+	await get_tree().create_timer(0.8).timeout
+
+	var sequence_text := ""
+
+	for i in sequence.size():
+		var movement_id = sequence[i]
+		var movement = movements[movement_id]
+
+		if i > 0:
+			sequence_text += "   →   "
+
+		sequence_text += movement["emoji"] + " " + movement["name"]
+
+		label.text = sequence_text
+
+		print("[Professora] Falando:", movement["name"])
+
+		await play_movement_audio(movement["audio"])
+
+		await get_tree().create_timer(0.5).timeout
+
+	label.text = sequence_text
+
+	print("[Professora] Terminou de falar.")
+
+
+func type_movement(label: Label, text: String):
+	label.text = ""
+
+	for character in text:
+		label.text += character
+		await get_tree().create_timer(0.04).timeout
+
+
+func play_movement_audio(audio_path: String):
+	if not ResourceLoader.exists(audio_path):
+		print("[Áudio] NÃO ENCONTRADO:", audio_path)
+		return
+
+	var audio = load(audio_path)
+
+	if audio == null:
+		print("[Áudio] ERRO AO CARREGAR:", audio_path)
+		return
+
+	var player: AudioStreamPlayer2D = $Professora/VoicePlayer
+
+	player.stream = audio
+	player.play()
+
+	print("[Áudio] Tocando:", audio_path)
+
+	await player.finished
+
+
 func replenish_card(movement_id: String):
 	var new_card = card_scene.instantiate()
 
@@ -65,18 +180,31 @@ func replenish_card(movement_id: String):
 	organize_hand()
 
 	print("[Minigame] Nova carta criada:", movement_id)
+
+
 func _process(delta):
 	var center: Vector2 = get_viewport_rect().size / 2.0
 	var dist: Vector2 = get_global_mouse_position() - center
 	var offset: Vector2 = dist / center
-	
+
 	var new_pos: Vector2
-	
+
 	new_pos.x = lerp(max_offset.x, -max_offset.x, offset.x)
 	new_pos.y = lerp(max_offset.y, -max_offset.y, offset.y)
-	
-	parallax.position.x = lerp(parallax.position.x, new_pos.x, smoothing * delta)
-	parallax.position.y = lerp(parallax.position.y, new_pos.y, smoothing * delta)
+
+	parallax.position.x = lerp(
+		parallax.position.x,
+		new_pos.x,
+		smoothing * delta
+	)
+
+	parallax.position.y = lerp(
+		parallax.position.y,
+		new_pos.y,
+		smoothing * delta
+	)
+
+
 func organize_hand():
 	var cards = $Hand.get_children()
 	var available_cards = []
@@ -106,6 +234,8 @@ func organize_hand():
 		start_x += card.size.x + spacing
 
 	print("[Hand] Cartas organizadas:", available_cards.size())
+
+
 func check_sequence():
 	var slots = $Timeline/HBoxContainer.get_children()
 	var all_correct := true
@@ -125,10 +255,38 @@ func check_sequence():
 
 	if all_correct:
 		print("[Sequência] CORRETA!")
+
 		$Professora/DialogPanel/DialogLabel.text = "Muito bem! Você conseguiu!"
-	else:
-		print("[Sequência] ERRADA!")
-		$Professora/DialogPanel/DialogLabel.text = "Quase! Tente novamente."
+
+		await get_tree().create_timer(2.0).timeout
+
+		clear_slots()
+
+		if current_level < challenge_levels.size() - 1:
+			current_level += 1
+			generate_new_sequence()
+		else:
+			print("[Desafio] TODOS OS NÍVEIS CONCLUÍDOS!")
+
+			$Professora/DialogPanel/DialogLabel.text = "Parabéns! Você completou todos os desafios!"
+
 
 func _on_verificar_pressed() -> void:
 	check_sequence()
+
+
+func clear_slots():
+	print("[Sequência] Limpando slots...")
+
+	var slots = $Timeline/HBoxContainer.get_children()
+
+	for slot in slots:
+		if slot.occupied:
+			if slot.card != null:
+				slot.card.queue_free()
+
+			slot.remove_card()
+
+		slot.clear_feedback()
+
+	print("[Sequência] Slots limpos.")
