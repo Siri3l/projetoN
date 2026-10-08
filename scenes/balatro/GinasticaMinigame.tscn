@@ -364,6 +364,45 @@ offset_right = 910.0
 offset_bottom = 175.0
 text = "Verificar"
 
+[node name="VictoryAnimation" type="Control" parent="." unique_id=931689162]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VictoryText" type="Label" parent="VictoryAnimation" unique_id=1641418861]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.5
+offset_top = -11.5
+offset_right = 53.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "🎉 PARABÉNS!"
+
+[node name="ContinueText" type="Label" parent="VictoryAnimation" unique_id=1694049046]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.5
+offset_top = 20.0
+offset_right = 133.5
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Você completou todos os desafios!"
+
 [connection signal="area_entered" from="DestroyArea/Area2D" to="DestroyArea" method="_on_area_2d_area_entered"]
 [connection signal="pressed" from="DrawBtn" to="DrawnCards" method="_on_draw_btn_pressed"]
 [connection signal="pressed" from="Verificar" to="." method="_on_verificar_pressed"]

@@ -1,7 +1,7 @@
 extends Control
 
 var sequence: Array[String] = []
-
+var endless_mode := false
 var challenge_levels := [
 	3,
 	4,
@@ -90,11 +90,16 @@ var movements := {
 @onready var parallax = $Parallax
 
 var card_scene = preload("res://scenes/balatro/card.tscn")
-
+static var start_endless := false
 
 func _ready():
-	generate_new_sequence()
+	endless_mode = GameData.endless_mode
+	GameData.endless_mode = false
 
+	if endless_mode:
+		print("[Endless] Modo infinito iniciado.")
+
+	generate_new_sequence()
 
 func generate_new_sequence():
 	can_play = false
@@ -262,9 +267,15 @@ func check_sequence():
 		if current_level < challenge_levels.size() - 1:
 			current_level += 1
 			await generate_new_sequence()
+
+		elif endless_mode:
+			print("[Endless] Novo desafio.")
+			await generate_new_sequence()
+
 		else:
 			print("[Desafio] TODOS OS NÍVEIS CONCLUÍDOS!")
-			$Professora/DialogPanel/TitleLabel.text = "Parabéns! Você completou todos os desafios!"
+			can_play = false
+			get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 	else:
 		print("[Sequência] ERRADA!")
 func select_card(card):
@@ -429,3 +440,52 @@ func setup_slots():
 			slot.visible = false
 
 	print("[Slots] Nível:", current_level + 1, "| Slots visíveis:", amount)
+func show_victory():
+	can_play = false
+
+	print("[Vitória] Iniciando animação.")
+
+	var victory = $VictoryAnimation
+	var title = $VictoryAnimation/VictoryText
+	var message = $VictoryAnimation/ContinueText
+
+	victory.visible = true
+
+	title.modulate.a = 0.0
+	message.modulate.a = 0.0
+
+	title.scale = Vector2(0.5, 0.5)
+	message.scale = Vector2(0.8, 0.8)
+
+	var tween := create_tween()
+
+	tween.set_parallel(true)
+
+	tween.tween_property(title, "modulate:a", 1.0, 0.4)
+	tween.tween_property(title, "scale", Vector2.ONE, 0.5)
+
+	await tween.finished
+
+	await get_tree().create_timer(0.4).timeout
+
+	var tween_message := create_tween()
+
+	tween_message.set_parallel(true)
+
+	tween_message.tween_property(message, "modulate:a", 1.0, 0.4)
+	tween_message.tween_property(message, "scale", Vector2.ONE, 0.4)
+
+	await tween_message.finished
+
+	print("[Vitória] Animação concluída.")
+
+	await get_tree().create_timer(2.0).timeout
+
+	print("[Vitória] Abrindo tela final.")
+
+	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+func _on_endless_button_pressed():
+	print("[Vitória] Entrando no Endless Run.")
+func _on_menu_button_pressed():
+	print("[Vitória] Voltando ao menu.")
+	get_tree().change_scene_to_file("res://menu/main_menu.tscn")
