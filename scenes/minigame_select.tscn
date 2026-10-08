@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bwqm46lctj5m5"]
+
+[ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
+
+[node name="MinigameSelect" type="Control" unique_id=919400678]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hpxve")
+
+[node name="Title" type="Label" parent="." unique_id=717862819]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=706855703]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GinasticaButton" type="Button" parent="HBoxContainer" unique_id=1904813321]
+layout_mode = 2
+text = "🤸 GINÁSTICA"
+
+[node name="CombateButton" type="Button" parent="HBoxContainer" unique_id=378466483]
+layout_mode = 2
+text = "🥋 COMBATE"
+
+[node name="BackButton" type="Button" parent="." unique_id=381084523]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 391.0
+offset_right = 427.0
+offset_bottom = 399.0
+text = "VOLTAR"
+
+[connection signal="pressed" from="HBoxContainer/GinasticaButton" to="." method="_on_ginastica_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/CombateButton" to="." method="_on_combate_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
