@@ -263,6 +263,7 @@ position = Vector2(95, 128.5)
 shape = SubResource("RectangleShape2D_4miks")
 
 [node name="DrawnCards" type="Control" parent="." unique_id=1438798231 node_paths=PackedStringArray("from")]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -279,6 +280,7 @@ card_scene = ExtResource("4_4q1t2")
 card_offset_x = 100.0
 
 [node name="DrawBtn" type="Button" parent="." unique_id=856963425]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -362,7 +364,7 @@ offset_left = 902.0
 offset_top = 167.0
 offset_right = 910.0
 offset_bottom = 175.0
-text = "Verificar"
+text = "KEY_CHECK"
 
 [node name="VictoryAnimation" type="Control" parent="." unique_id=931689162]
 visible = false
@@ -386,7 +388,7 @@ offset_right = 53.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "🎉 PARABÉNS!"
+text = "KEY_VICTORY_TEXT"
 
 [node name="ContinueText" type="Label" parent="VictoryAnimation" unique_id=1694049046]
 layout_mode = 1
@@ -401,13 +403,15 @@ offset_right = 133.5
 offset_bottom = 43.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Você completou todos os desafios!"
+text = "KEY_CONTINUE"
 
 [node name="BackButton" type="Button" parent="." unique_id=502216673]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Voltar ao menu"
+offset_left = 5.0
+offset_top = 550.0
+offset_right = 174.0
+offset_bottom = 581.0
+text = "KEY_BACK_TO_MENU"
 
 [connection signal="area_entered" from="DestroyArea/Area2D" to="DestroyArea" method="_on_area_2d_area_entered"]
 [connection signal="pressed" from="DrawBtn" to="DrawnCards" method="_on_draw_btn_pressed"]

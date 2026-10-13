@@ -13,17 +13,19 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=706855703]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_left = 328.0
+offset_top = 205.0
+offset_right = 561.0
+offset_bottom = 236.0
 
 [node name="GinasticaButton" type="Button" parent="HBoxContainer" unique_id=1904813321]
 layout_mode = 2
-text = "🤸 GINÁSTICA"
+text = "KEY_GYMNASTICS"
 
 [node name="CombateButton" type="Button" parent="HBoxContainer" unique_id=378466483]
 layout_mode = 2
-text = "🥋 COMBATE"
+text = "KEY_COMBAT"
 
 [node name="BackButton" type="Button" parent="." unique_id=381084523]
 layout_mode = 0
@@ -31,7 +33,12 @@ offset_left = 419.0
 offset_top = 391.0
 offset_right = 427.0
 offset_bottom = 399.0
-text = "VOLTAR"
+text = "KEY_BACK"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=34180948]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="HBoxContainer/GinasticaButton" to="." method="_on_ginastica_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/CombateButton" to="." method="_on_combate_button_pressed"]

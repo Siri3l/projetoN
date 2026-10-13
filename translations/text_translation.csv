@@ -23,3 +23,23 @@ KEY_HAIR,Hair,Cabello,Cheveux,Cabelo
 KEY_EYES,Eyes,Ojos,Yeux,Olhos
 KEY_NOSE,Nose,Nariz,Nez,Nariz
 KEY_MOUTH,Mouth,Boca,Bouche,Boca
+KEY_BACK,Back,Volver,Retour,Voltar
+KEY_GYMNASTICS,Gymnastics,Gimnasia,Gymnastique,Ginástica
+KEY_COMBAT,Combat,Combate,Combat,Combate
+KEY_BACK_TO_MENU,Back to menu,Volver al menú,Retour au menu,Voltar ao menu
+KEY_VICTORY_TEXT,Congratulations! You won!,¡Felicidades! ¡Ganaste!,Félicitations ! Tu as gagné !,Parabéns! Você venceu!
+KEY_CONTINUE,You completed all the challenges!,¡Completaste todos los desafíos!,Tu as terminé tous les défis !,Você completou todos os desafios!
+KEY_CHECK,Check,Comprobar,Vérifier,Verificar
+MOVEMENT_CAMBALHOTA,Forward somersault,Voltereta hacia delante, roulade avant,Cambalhota para frente
+MOVEMENT_ESTRELA,Cartwheel,Rueda lateral,Roue latérale,Estrela
+MOVEMENT_EQUILIBRIO,One-foot balance,Equilibrio sobre un pie,Équilibre sur un pied,Equilíbrio em um pé
+MOVEMENT_GIRO,Spin,Giro,Rotation,Giro
+MOVEMENT_SALTO_DOIS_PES,Two-foot jump,Salto con los dos pies,Saut à deux pieds,Salto com os dois pés
+MOVEMENT_SALTO_UM_PE,One-foot jump,Salto con un pie,Saut sur un pied,Salto com um pé
+MOVEMENT_PONTE,Bridge,P uente,Pont,Ponte
+MOVEMENT_PARADA_TRES_APOIOS,Three-point headstand,Parada de tres apoyos,Équilibre sur trois appuis,Parada de três apoios
+MOVEMENT_ROLAMENTO_LATERAL,Side roll,Voltereta lateral,Roulade latérale,Rolamento lateral
+MOVEMENT_CORRIDA_SALTO,Running jump,Salto con carrera,Saut avec élan,Corrida com salto
+GYM_INTRO_COMBINATION,Let's do this combination!,¡Vamos a hacer esta combinación!,Faisons cette combinaison !,Vamos fazer essa combinação!
+GYM_SUCCESS_TITLE,Well done! You did it!,¡Muy bien! ¡Lo lograste!,Bravo ! Tu as réussi !,Muito bem! Você conseguiu!
+GYM_SEQUENCE_CORRECT,Very good! You did it!,¡Muy bien! ¡Lo lograste!,Très bien ! Tu as réussi !,Muito bem! Você conseguiu!

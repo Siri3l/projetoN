@@ -24,6 +24,7 @@ GameData="*uid://dkhgrjld41t0p"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://csog6h34i6a71"
 
 [internationalization]
 

@@ -14,55 +14,55 @@ var can_play := false
 
 var movements := {
 "cambalhota": {
-	"name": "Cambalhota para frente",
+	"name": "MOVEMENT_CAMBALHOTA",
 	"emoji": "🤸",
 	"audio": "res://audio/professora/cambalhota.ogg",
 	"image": "res://character/movimentos/cambalhota.jpg"
 },
 
 	"estrela": {
-		"name": "Estrela",
+		"name": "MOVEMENT_ESTRELA",
 		"emoji": "⭐",
 		"audio": "res://audio/professora/estrela.ogg",
 		"image": "res://character/movimentos/estrelinha.png"
 	},
 
 	"equilibrio": {
-		"name": "Equilíbrio em um pé",
+		"name": "MOVEMENT_EQUILIBRIO",
 		"emoji": "🧍",
 		"audio": "res://audio/professora/equilibrio.ogg",
 		"image": "res://character/movimentos/equilibrio.png"
 	},
 
 	"giro": {
-		"name": "Giro",
+		"name": "MOVEMENT_GIRO",
 		"emoji": "🔄",
 		"audio": "res://audio/professora/giro.ogg",
 		"image": "res://character/movimentos/giro.png"
 	},
 
 	"salto_dois_pes": {
-		"name": "Salto com os dois pés",
+		"name": "MOVEMENT_SALTO_DOIS_PES",
 		"emoji": "🦘",
 		"audio": "res://audio/professora/salto_dois_pes.ogg",
 		"image": "res://character/movimentos/doispe.jpeg"
 	},
 
 	"salto_um_pe": {
-		"name": "Salto com um pé",
+		"name": "MOVEMENT_SALTO_UM_PE",
 		"emoji": "🦶",
 		"audio": "res://audio/professora/salto_um_pe.ogg",
 		"image": "res://character/movimentos/saltoumpe.jpg"
 	},
 
 	"ponte": {
-		"name": "Ponte",
+		"name": "MOVEMENT_PONTE",
 		"emoji": "🌉",
 		"audio": "res://audio/professora/ponte.ogg",
 		"image": "res://character/movimentos/ponte.png"
 	},
 
-	"parada_tres_apoios": {
+	"MOVEMENT_PARADA_TRES_APOIOS": {
 		"name": "Parada de três apoios",
 		"emoji": "🙃",
 		"audio": "res://audio/professora/parada_tres_apoios.ogg",
@@ -70,14 +70,14 @@ var movements := {
 	},
 
 	"rolamento_lateral": {
-		"name": "Rolamento lateral",
+		"name": "MOVEMENT_ROLAMENTO_LATERAL",
 		"emoji": "🌀",
 		"audio": "res://audio/professora/rolamento_lateral.ogg",
 		"image": "res://character/movimentos/rolamentolateral.png"
 	},
 
 	"corrida_salto": {
-		"name": "Corrida com salto",
+		"name": "MOVEMENT_CORRIDA_SALTO",
 		"emoji": "🏃",
 		"audio": "res://audio/professora/corrida_salto.ogg",
 		"image": "res://character/movimentos/corrida_salto.png"
@@ -137,7 +137,7 @@ func show_sequence():
 
 	title.text = ""
 
-	var intro_text := "Vamos fazer essa combinação!"
+	var intro_text := tr("GYM_INTRO_COMBINATION")
 
 	for character in intro_text:
 		title.text += character
@@ -258,7 +258,7 @@ func check_sequence():
 	if all_correct:
 		print("[Sequência] CORRETA!")
 
-		$Professora/DialogPanel/TitleLabel.text = "Muito bem! Você conseguiu!"
+		$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_CORRECT")
 
 		await get_tree().create_timer(2.0).timeout
 
