@@ -25,19 +25,19 @@ layout_mode = 2
 
 [node name="VictoryTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=345520248]
 layout_mode = 2
-text = "Parabéns!"
+text = "KEY_VICTORY_SCREEN"
 
 [node name="VictoryMessage" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1186674552]
 layout_mode = 2
-text = "Você completou todos os desafios!"
+text = "KEY_CONTINUE"
 
 [node name="EndlessButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1386447576]
 layout_mode = 2
-text = "MODO INFINITO"
+text = "KEY_ENDLESS"
 
 [node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1224708306]
 layout_mode = 2
-text = "VOLTAR AO MENU"
+text = "KEY_BACK_TO_MENU"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=775439127]
 
