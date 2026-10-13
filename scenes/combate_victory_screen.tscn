@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bq136lwo47vj6"]
+
+[ext_resource type="Script" uid="uid://63u8v83i3vtt" path="res://scenes/combate_victory_screen.gd" id="1_r2ocm"]
+
+[node name="CombateVictoryScreen" type="Control" unique_id=790221169]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_r2ocm")
+
+[node name="Title" type="Label" parent="." unique_id=1952777430]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 54.0
+offset_right = 347.0
+offset_bottom = 77.0
+text = "Parabéns! Você venceu todos os adversários!"
+
+[node name="MenuButton" type="Button" parent="." unique_id=1361024539]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

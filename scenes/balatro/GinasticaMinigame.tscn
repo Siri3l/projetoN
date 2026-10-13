@@ -403,6 +403,13 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Você completou todos os desafios!"
 
+[node name="BackButton" type="Button" parent="." unique_id=502216673]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Voltar ao menu"
+
 [connection signal="area_entered" from="DestroyArea/Area2D" to="DestroyArea" method="_on_area_2d_area_entered"]
 [connection signal="pressed" from="DrawBtn" to="DrawnCards" method="_on_draw_btn_pressed"]
 [connection signal="pressed" from="Verificar" to="." method="_on_verificar_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

@@ -17,18 +17,18 @@ text = "MODO COMBATE"
 
 [node name="EnemyName" type="Label" parent="." unique_id=888193437]
 layout_mode = 0
-offset_left = 61.0
-offset_top = 87.0
-offset_right = 136.0
-offset_bottom = 110.0
+offset_left = 372.0
+offset_top = 51.0
+offset_right = 447.0
+offset_bottom = 74.0
 text = "Água-viva"
 
 [node name="EnemyAction" type="Label" parent="." unique_id=933356855]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 118.0
-offset_right = 192.0
-offset_bottom = 141.0
+offset_left = 368.0
+offset_top = 84.0
+offset_right = 532.0
+offset_bottom = 107.0
 text = "Ação do adversário: ?"
 
 [node name="ResultLabel" type="Label" parent="." unique_id=1074794368]
@@ -39,55 +39,72 @@ offset_right = 170.0
 offset_bottom = 172.0
 text = "Escolha uma ação!"
 
-[node name="Actions" type="Label" parent="." unique_id=614852490]
+[node name="Actions" type="HBoxContainer" parent="." unique_id=330054244]
 layout_mode = 0
 offset_left = 159.0
 offset_top = 116.0
-offset_right = 199.0
-offset_bottom = 139.0
+offset_right = 502.0
+offset_bottom = 147.0
 
 [node name="SocoButton" type="Button" parent="Actions" unique_id=483494432]
-layout_mode = 0
-offset_left = -9.0
-offset_top = 56.0
-offset_right = 44.0
-offset_bottom = 87.0
+layout_mode = 2
 text = "SOCO"
 
 [node name="ChuteButton" type="Button" parent="Actions" unique_id=1763060213]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 76.0
-offset_right = 164.0
-offset_bottom = 107.0
+layout_mode = 2
 text = "CHUTE"
 
 [node name="DefesaButton" type="Button" parent="Actions" unique_id=323611110]
-layout_mode = 0
-offset_left = 246.0
-offset_top = 96.0
-offset_right = 312.0
-offset_bottom = 127.0
+layout_mode = 2
 text = "DEFESA"
 
 [node name="EsquivaButton" type="Button" parent="Actions" unique_id=1120028702]
-layout_mode = 0
-offset_left = 357.0
-offset_top = 96.0
-offset_right = 433.0
-offset_bottom = 127.0
+layout_mode = 2
 text = "ESQUIVA"
 
 [node name="AgarreButton" type="Button" parent="Actions" unique_id=1504357477]
-layout_mode = 0
-offset_left = 459.0
-offset_top = 90.0
-offset_right = 530.0
-offset_bottom = 121.0
+layout_mode = 2
 text = "AGARRE"
+
+[node name="PlayerHealthLabel" type="Label" parent="." unique_id=1199683511]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Sua vida: 3/3"
+
+[node name="PlayerHealth" type="ProgressBar" parent="." unique_id=1002221574]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 20.0
+offset_right = 43.0
+offset_bottom = 47.0
+max_value = 3.0
+
+[node name="EnemyHealthLabel" type="Label" parent="." unique_id=1932438095]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 10.0
+offset_right = 547.0
+offset_bottom = 33.0
+text = "Vida do adversário: 3/3"
+
+[node name="EnemyHealth" type="ProgressBar" parent="." unique_id=923936681]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 27.0
+offset_right = 411.0
+offset_bottom = 54.0
+max_value = 3.0
+
+[node name="BackButton" type="Button" parent="." unique_id=465076933]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Sair do combate"
 
 [connection signal="pressed" from="Actions/SocoButton" to="." method="_on_soco_button_pressed"]
 [connection signal="pressed" from="Actions/ChuteButton" to="." method="_on_chute_button_pressed"]
 [connection signal="pressed" from="Actions/DefesaButton" to="." method="_on_defesa_button_pressed"]
 [connection signal="pressed" from="Actions/EsquivaButton" to="." method="_on_esquiva_button_pressed"]
 [connection signal="pressed" from="Actions/AgarreButton" to="." method="_on_agarre_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

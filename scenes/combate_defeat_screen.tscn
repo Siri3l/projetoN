@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ch5qotk530hsv"]
+
+[ext_resource type="Script" uid="uid://du3ksq14qyanf" path="res://scenes/combate_defeat_screen.gd" id="1_bgphu"]
+
+[node name="CombateDefeatScreen" type="Control" unique_id=790221169]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bgphu")
+
+[node name="Title" type="Label" parent="." unique_id=1952777430]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Você foi derrotado!"
+
+[node name="RetryButton" type="Button" parent="." unique_id=2102776801]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Tentar novamente"
+
+[node name="MenuButton" type="Button" parent="." unique_id=1361024539]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
