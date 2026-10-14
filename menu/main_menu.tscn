@@ -404,6 +404,6 @@ layout_mode = 0
 offset_top = 498.0
 offset_right = 45.0
 offset_bottom = 529.0
-text = "Back"
+text = "KEY_BACK"
 
 [connection signal="pressed" from="Menu/Control4/Quit" to="." method="_on_quit_pressed"]

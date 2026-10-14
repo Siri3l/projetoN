@@ -45,3 +45,34 @@ GYM_SUCCESS_TITLE,Well done! You did it!,¡Muy bien! ¡Lo lograste!,Bravo ! Tu a
 GYM_SEQUENCE_CORRECT,Very good! You did it!,¡Muy bien! ¡Lo lograste!,Très bien ! Tu as réussi !,Muito bem! Você conseguiu!
 KEY_VICTORY_SCREEN,Congratulations!,¡Felicidades!,Félicitations !,Parabéns!
 KEY_ENDLESS,ENDLESS MODE,MODO INFINITO,MODE INFINI,MODO INFINITO
+KEY_MODE_COMBAT,COMBAT MODE,MODO COMBATE,MODE COMBAT,MODO COMBATE
+COMBAT_ENEMY_NAME,JELLYFISH,MEDUSA,MÉDUSE,ÁGUA-VIVA
+COMBAT_ENEMY_ACTION,Opponent's action: ?,Acción del oponente: ?,Action de l'adversaire : ?,Ação do adversário: ?
+COMBAT_RESULT,Choose an action!,¡Elige una acción!,Choisis une action !,Escolha uma ação!
+COMBAT_SOCO,Punch,Golpe de puño,Coup de poing,Soco
+COMBAT_CHUTE,Kick,Patada,Coup de pied,Chute
+COMBAT_DEFESA,Block,Bloqueo,Défense,Defesa
+COMBAT_ESQUIVA,Dodge,Esquivar,Esquive,Esquiva
+COMBAT_AGARRE,Grab,Agarre,Saisie,Agarre
+COMBAT_PLAYER_HEALTH,Your health: %d/%d,Tu vida: %d/%d,Ta vie : %d/%d,Sua vida: %d/%d
+COMBAT_ENEMY_HEALTH,Opponent's health: %d/%d,Vida del oponente: %d/%d,Vie de l'adversaire : %d/%d,Vida do adversário: %d/%d
+KEY_COMBAT_QUIT,Leave combat,Salir del combate,Quitter le combat,Sair do combate
+COMBAT_WIN,You won!,¡Ganaste!,Tu as gagné !,Você venceu!
+COMBAT_LOSE,You lost!,¡Perdiste!,Tu as perdu !,Você perdeu!
+COMBAT_DRAW,Draw!,¡Empate!,Égalité !,Empate!
+COMBAT_BUTTON_ROCK,Rock,Piedra,Pierre,Pedra
+COMBAT_BUTTON_PAPER,Paper,Papel,Feuille,Papel
+COMBAT_BUTTON_SCISSORS,Scissors,Tijeras,Ciseaux,Tesoura
+COMBAT_ROUND_DRAW,Draw! Nobody lost health.,¡Empate! Nadie perdió vida.,Égalité ! Personne n'a perdu de vie.,Empate! Ninguém perdeu vida.
+COMBAT_ROUND_LOSE,You lost the round!,¡Perdiste la ronda!,Tu as perdu la manche !,Você perdeu a rodada!
+COMBAT_ROUND_WIN,You won the round!,¡Ganaste la ronda!,Tu as gagné la manche !,Você venceu a rodada!
+COMBAT_ALL_ENEMIES_DEFEATED,Congratulations! You defeated all opponents!,¡Felicidades! ¡Derrotaste a todos los oponentes!,Félicitations ! Tu as vaincu tous les adversaires !,Parabéns! Você derrotou todos os adversários!
+COMBAT_ENEMY_DEFEATED,%s was defeated!,¡%s fue derrotado!,%s a été vaincu !,%s foi derrotado!
+COMBAT_PLAYER_DEFEATED,You were defeated!,¡Has sido derrotado!,Tu as été vaincu !,Você foi derrotado!
+COMBAT_OPPONENT_ACTION,Opponent: ,Oponente: ,Adversaire : ,Adversário: 
+COMBAT_ENEMY_JELLYFISH,Jellyfish,Medusa,Méduse,Água-viva
+COMBAT_ENEMY_SNAKE,Snake,Serpiente,Serpent,Cobra
+COMBAT_ENEMY_DINOSAUR,Dinosaur,Dinosaurio,Dinosaure,Dinossauro
+COMBAT_ENEMY_BAT,Bat,Murciélago,Chauve-souris,Morcego
+COMBAT_ENEMY_MUFASA,Mufasa,Mufasa,Mufasa,Mufasa
+COMBAT_DEFEAT_RETRY,Try Again,Intentar de nuevo,Réessayer,Tentar novamente

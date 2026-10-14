@@ -16,7 +16,7 @@ offset_left = 444.0
 offset_right = 577.0
 offset_bottom = 23.0
 grow_horizontal = 2
-text = "MODO COMBATE"
+text = "KEY_MODE_COMBAT"
 
 [node name="EnemyName" type="Label" parent="." unique_id=888193437]
 layout_mode = 0
@@ -24,7 +24,7 @@ offset_left = 741.0
 offset_top = 63.0
 offset_right = 816.0
 offset_bottom = 86.0
-text = "Água-viva"
+text = "COMBAT_ENEMY_NAME"
 
 [node name="EnemyAction" type="Label" parent="." unique_id=933356855]
 layout_mode = 0
@@ -32,7 +32,7 @@ offset_left = 743.0
 offset_top = 84.0
 offset_right = 907.0
 offset_bottom = 107.0
-text = "Ação do adversário: ?"
+text = "COMBAT_ENEMY_ACTION"
 
 [node name="ResultLabel" type="Label" parent="." unique_id=1074794368]
 layout_mode = 0
@@ -40,7 +40,7 @@ offset_left = 437.0
 offset_top = 149.0
 offset_right = 580.0
 offset_bottom = 172.0
-text = "Escolha uma ação!"
+text = "COMBAT_RESULT"
 
 [node name="Actions" type="HBoxContainer" parent="." unique_id=330054244]
 layout_mode = 0
@@ -51,23 +51,23 @@ offset_bottom = 406.0
 
 [node name="SocoButton" type="Button" parent="Actions" unique_id=483494432]
 layout_mode = 2
-text = "SOCO"
+text = "COMBAT_SOCO"
 
 [node name="ChuteButton" type="Button" parent="Actions" unique_id=1763060213]
 layout_mode = 2
-text = "CHUTE"
+text = "COMBAT_CHUTE"
 
 [node name="DefesaButton" type="Button" parent="Actions" unique_id=323611110]
 layout_mode = 2
-text = "DEFESA"
+text = "COMBAT_DEFESA"
 
 [node name="EsquivaButton" type="Button" parent="Actions" unique_id=1120028702]
 layout_mode = 2
-text = "ESQUIVA"
+text = "COMBAT_ESQUIVA"
 
 [node name="AgarreButton" type="Button" parent="Actions" unique_id=1504357477]
 layout_mode = 2
-text = "AGARRE"
+text = "COMBAT_AGARRE"
 
 [node name="PlayerHealthLabel" type="Label" parent="." unique_id=1199683511]
 layout_mode = 0
@@ -75,7 +75,7 @@ offset_left = 67.0
 offset_top = 72.0
 offset_right = 165.0
 offset_bottom = 95.0
-text = "Sua vida: 3/3"
+text = "COMBAT_PLAYER_HEALTH"
 
 [node name="PlayerHealth" type="ProgressBar" parent="." unique_id=1002221574]
 layout_mode = 0
@@ -91,7 +91,7 @@ offset_left = 727.0
 offset_top = 11.0
 offset_right = 904.0
 offset_bottom = 34.0
-text = "Vida do adversário: 3/3"
+text = "COMBAT_ENEMY_HEALTH"
 
 [node name="EnemyHealth" type="ProgressBar" parent="." unique_id=923936681]
 layout_mode = 0
@@ -106,7 +106,7 @@ layout_mode = 0
 offset_top = 489.0
 offset_right = 134.0
 offset_bottom = 520.0
-text = "Sair do combate"
+text = "KEY_COMBAT_QUIT"
 
 [connection signal="pressed" from="Actions/SocoButton" to="." method="_on_soco_button_pressed"]
 [connection signal="pressed" from="Actions/ChuteButton" to="." method="_on_chute_button_pressed"]

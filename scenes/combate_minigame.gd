@@ -26,14 +26,14 @@ var actions := [
 ]
 
 var action_names := {
-	"soco": "Soco",
-	"chute": "Chute",
-	"defesa": "Defesa",
-	"esquiva": "Esquiva",
-	"agarre": "Agarre",
-	"pedra": "Pedra",
-	"papel": "Papel",
-	"tesoura": "Tesoura",
+	"soco": "COMBAT_SOCO",
+	"chute": "COMBAT_CHUTE",
+	"defesa": "COMBAT_DEFESA",
+	"esquiva": "COMBAT_ESQUIVA",
+	"agarre": "COMBAT_AGARRE",
+	"pedra": "COMBAT_BUTTON_ROCK",
+	"papel": "COMBAT_BUTTON_PAPER",
+	"tesoura": "COMBAT_BUTTON_SCISSORS"
 }
 
 var victories := {
@@ -43,12 +43,12 @@ var victories := {
 	"esquiva": ["chute", "defesa"],
 	"agarre": ["chute", "esquiva"]
 }
-var enemies := [
-	"Água-viva",
-	"Cobra",
-	"Dinossauro",
-	"Morcego",
-	"Mufasa"
+var enemy_name_keys := [
+	"COMBAT_ENEMY_JELLYFISH",
+	"COMBAT_ENEMY_SNAKE",
+	"COMBAT_ENEMY_DINOSAUR",
+	"COMBAT_ENEMY_BAT",
+	"COMBAT_ENEMY_MUFASA"
 ]
 
 
@@ -56,7 +56,7 @@ func _ready():
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
 		0,
-		enemies.size() - 1
+		enemy_name_keys.size() - 1
 	)
 
 	player_health = max_health
@@ -65,7 +65,7 @@ func _ready():
 	enemy_max_health = get_enemy_max_health()
 	enemy_health = enemy_max_health
 
-	$EnemyName.text = enemies[current_enemy_index]
+	$EnemyName.text = tr(enemy_name_keys[current_enemy_index])
 
 	# Atualiza os limites das barras antes de atualizar seus valores.
 	$PlayerHealth.max_value = max_health
@@ -77,7 +77,7 @@ func _ready():
 	# Atualiza as barras e os textos.
 	update_health()
 
-	print("[Combate] Adversário:", enemies[current_enemy_index])
+	print("[Combate] Adversário:", enemy_name_keys[current_enemy_index])
 	print("[Combate] Vida do jogador:", player_health)
 	print("[Combate] Vida do adversário:", enemy_health, "/", enemy_max_health)
 
@@ -118,10 +118,9 @@ func choose_action(player_action: String):
 
 	rounds_against_enemy += 1
 
-	var enemy_name: String = enemies[current_enemy_index]
+	var enemy_name: String = enemy_name_keys[current_enemy_index]
 
-	$EnemyAction.text = "Adversário: " + action_names[enemy_action]
-
+	$EnemyAction.text = tr("COMBAT_OPPONENT_ACTION") + tr(action_names[enemy_action])
 	print("[Combate] Jogador:", action_names[player_action])
 	print("[Combate] Adversário:", action_names[enemy_action])
 
@@ -129,16 +128,16 @@ func choose_action(player_action: String):
 
 	if result == "vitoria":
 		enemy_health -= 1
-		$ResultLabel.text = "Você venceu a rodada!"
+		$ResultLabel.text = tr("COMBAT_ROUND_WIN")
 		print("[Combate] Rodada vencida.")
 
 	elif result == "derrota":
 		player_health -= 1
-		$ResultLabel.text = "Você perdeu a rodada!"
+		$ResultLabel.text = tr("COMBAT_ROUND_LOSE")
 		print("[Combate] Rodada perdida.")
 
 	else:
-		$ResultLabel.text = "Empate! Ninguém perdeu vida."
+		$ResultLabel.text = tr("COMBAT_ROUND_DRAW")
 		print("[Combate] Empate.")
 
 	update_health()
@@ -149,7 +148,7 @@ func choose_action(player_action: String):
 
 	if player_health <= 0:
 		combat_finished = true
-		$ResultLabel.text = "Você foi derrotado!"
+		$ResultLabel.text = tr("COMBAT_PLAYER_DEFEATED")
 		print("[Combate] Jogador derrotado.")
 
 		await get_tree().create_timer(1.0).timeout
@@ -162,7 +161,8 @@ func choose_action(player_action: String):
 	elif enemy_health <= 0:
 		print("[Combate] Adversário derrotado:", enemy_name)
 
-		$ResultLabel.text = enemy_name + " foi derrotado!"
+		var translated_enemy_name = tr(enemy_name_keys[current_enemy_index])
+		$ResultLabel.text = tr("COMBAT_ENEMY_DEFEATED") % [translated_enemy_name]
 
 		await get_tree().create_timer(1.0).timeout
 
@@ -171,9 +171,9 @@ func choose_action(player_action: String):
 	round_processing = false
 func advance_enemy(defeated_enemy: String):
 
-	if current_enemy_index >= enemies.size() - 1:
+	if current_enemy_index >= enemy_name_keys.size() - 1:
 		combat_finished = true
-		$ResultLabel.text = "Parabéns! Você derrotou todos os adversários!"
+		$ResultLabel.text = tr("COMBAT_ALL_ENEMIES_DEFEATED")
 		print("[Combate] TODOS OS ADVERSÁRIOS DERROTADOS!")
 
 		await get_tree().create_timer(1.0).timeout
@@ -196,9 +196,9 @@ func advance_enemy(defeated_enemy: String):
 	# Reinicia a contagem de rodadas.
 	rounds_against_enemy = 0
 
-	var next_enemy: String = enemies[current_enemy_index]
+	var next_enemy: String = enemy_name_keys[current_enemy_index]
 	$EnemyName.text = next_enemy
-	$EnemyAction.text = "Ação do adversário: ?"
+	$EnemyAction.text = tr("COMBAT_ENEMY_ACTION")
 
 	setup_enemy_controls()
 	update_health()
@@ -215,15 +215,8 @@ func update_health():
 	$EnemyHealth.max_value = enemy_max_health
 	$EnemyHealth.value = enemy_health
 
-	$PlayerHealthLabel.text = "Sua vida: %d/%d" % [
-		player_health,
-		max_health
-	]
-
-	$EnemyHealthLabel.text = "Vida do adversário: %d/%d" % [
-		enemy_health,
-		enemy_max_health
-	]
+	$PlayerHealthLabel.text = tr("COMBAT_PLAYER_HEALTH") % [player_health, max_health]
+	$EnemyHealthLabel.text = tr("COMBAT_ENEMY_HEALTH") % [enemy_health, enemy_max_health]
 
 func check_result(player_action: String, enemy_action: String) -> String:
 	if player_action == enemy_action:
@@ -258,18 +251,18 @@ func check_result(player_action: String, enemy_action: String) -> String:
 
 func setup_enemy_controls():
 	if current_enemy_index == 4:
-		$Actions/SocoButton.text = "Pedra"
-		$Actions/ChuteButton.text = "Papel"
-		$Actions/DefesaButton.text = "Tesoura"
+		$Actions/SocoButton.text = tr("COMBAT_BUTTON_ROCK")
+		$Actions/ChuteButton.text = tr("COMBAT_BUTTON_PAPER")
+		$Actions/DefesaButton.text = tr("COMBAT_BUTTON_SCISSORS")
 
 		$Actions/EsquivaButton.hide()
 		$Actions/AgarreButton.hide()
 	else:
-		$Actions/SocoButton.text = "Soco"
-		$Actions/ChuteButton.text = "Chute"
-		$Actions/DefesaButton.text = "Defesa"
-		$Actions/EsquivaButton.text = "Esquiva"
-		$Actions/AgarreButton.text = "Agarre"
+		$Actions/SocoButton.text = tr("COMBAT_SOCO")
+		$Actions/ChuteButton.text = tr("COMBAT_CHUTE")
+		$Actions/DefesaButton.text = tr("COMBAT_DEFESA")
+		$Actions/EsquivaButton.text = tr("COMBAT_ESQUIVA")
+		$Actions/AgarreButton.text = tr("COMBAT_AGARRE")
 
 		$Actions/EsquivaButton.show()
 		$Actions/AgarreButton.show()
@@ -282,13 +275,13 @@ func get_enemy_max_health() -> int:
 
 func show_result(result: String, player_action: String, enemy_action: String):
 	if result == "vitoria":
-		$ResultLabel.text = "Você venceu!"
+		$ResultLabel.text = tr("COMBAT_WIN")
 
 	elif result == "derrota":
-		$ResultLabel.text = "Você perdeu!"
+		$ResultLabel.text = tr("COMBAT_LOSE")
 
 	else:
-		$ResultLabel.text = "Empate!"
+		$ResultLabel.text = tr("COMBAT_DRAW")
 
 	print("[Combate] Resultado:", result)
 

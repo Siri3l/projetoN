@@ -9,21 +9,24 @@ script = ExtResource("1_bgphu")
 
 [node name="Title" type="Label" parent="." unique_id=1952777430]
 layout_mode = 0
-offset_right = 40.0
+offset_left = 335.0
+offset_right = 553.0
 offset_bottom = 23.0
-text = "Você foi derrotado!"
+text = "COMBAT_PLAYER_DEFEATED"
 
 [node name="RetryButton" type="Button" parent="." unique_id=2102776801]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Tentar novamente"
+offset_top = 107.0
+offset_right = 195.0
+offset_bottom = 138.0
+text = "COMBAT_DEFEAT_RETRY"
 
 [node name="MenuButton" type="Button" parent="." unique_id=1361024539]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Voltar ao menu"
+offset_top = 171.0
+offset_right = 169.0
+offset_bottom = 202.0
+text = "KEY_BACK_TO_MENU"
 
 [connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
