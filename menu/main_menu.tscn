@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://hfhho2ufcojc" path="res://menu/main_menu.gd" id="1_jix8l"]
 [ext_resource type="Script" uid="uid://wiw5yxymycw4" path="res://aúdio.gd" id="2_fu7sn"]
 [ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://language.gd" id="3_jix8l"]
+[ext_resource type="FontFile" uid="uid://g66ntf3jr5r1" path="res://Font/NDCFont.otf" id="3_s8mfa"]
 [ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="5_jc45y"]
 
 [node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("menu", "main_settings", "video_settings", "audio_settings", "controls_settings", "language_settings", "back_button", "settings_button", "video_button", "audio_button", "controls_button", "language_button", "player")]
@@ -57,6 +58,7 @@ size_flags_horizontal = 5
 size_flags_vertical = 7
 
 [node name="Start" type="Button" parent="Menu/Control" unique_id=279114098]
+texture_filter = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
 anchors_preset = 14
@@ -69,6 +71,8 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
+theme_override_fonts/font = ExtResource("3_s8mfa")
+theme_override_font_sizes/font_size = 30
 text = "KEY_START"
 
 [node name="Control2" type="Control" parent="Menu" unique_id=662003386]

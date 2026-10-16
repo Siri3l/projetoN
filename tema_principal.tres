@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://df1usxpmj0slp"]
+
+[ext_resource type="FontFile" uid="uid://g66ntf3jr5r1" path="res://Font/NDCFont.otf" id="1_afk8p"]
+
+[resource]
+default_font = ExtResource("1_afk8p")
+default_font_size = 20

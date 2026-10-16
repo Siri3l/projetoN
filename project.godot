@@ -26,6 +26,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://csog6h34i6a71"
 
+[gui]
+
+theme/custom="uid://df1usxpmj0slp"
+
 [internationalization]
 
 locale/translation_remaps={}
