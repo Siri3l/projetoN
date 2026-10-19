@@ -1,3 +1,73 @@
 [gd_scene format=3 uid="uid://c2074tivoixed"]
 
-[node name="AudioSettings" type="Node2D" unique_id=1109895800]
+[ext_resource type="Script" uid="uid://wiw5yxymycw4" path="res://aúdio.gd" id="1_gcruj"]
+
+[node name="AudioSettings" type="Control" unique_id=569649206]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Aúdio" type="VBoxContainer" parent="." unique_id=1240756982 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.5
+offset_top = -52.0
+offset_right = 96.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gcruj")
+master_slider = NodePath("HBoxContainer/Master")
+music_slider = NodePath("HBoxContainer2/Music")
+sfx_slider = NodePath("HBoxContainer3/SFX")
+
+[node name="Label" type="Label" parent="Aúdio" unique_id=1296627842]
+layout_mode = 2
+text = "KEY_AUDIO"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Aúdio" unique_id=1268288005]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer" unique_id=649868780]
+layout_mode = 2
+text = "KEY_MASTER"
+
+[node name="Master" type="HSlider" parent="Aúdio/HBoxContainer" unique_id=113639402]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Aúdio" unique_id=1798637081]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer2" unique_id=1249017355]
+layout_mode = 2
+text = "KEY_MUSIC"
+
+[node name="Music" type="HSlider" parent="Aúdio/HBoxContainer2" unique_id=1493544923]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Aúdio" unique_id=138331487]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Aúdio/HBoxContainer3" unique_id=1641861635]
+layout_mode = 2
+text = "KEY_SFX"
+
+[node name="SFX" type="HSlider" parent="Aúdio/HBoxContainer3" unique_id=1283066343]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2

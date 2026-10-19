@@ -1,3 +1,41 @@
 [gd_scene format=3 uid="uid://bs4sqr78psrd8"]
 
-[node name="LanguageSettings" type="Node2D" unique_id=38701784]
+[ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://language.gd" id="1_ls0ni"]
+
+[node name="LanguageSettings" type="Control" unique_id=959223084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Language" type="VBoxContainer" parent="." unique_id=701634681 node_paths=PackedStringArray("language_option")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -27.0
+offset_right = 27.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("1_ls0ni")
+language_option = NodePath("HBoxContainer/OptionButton")
+
+[node name="Label" type="Label" parent="Language" unique_id=946974630]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "KEY_LANGUAGE"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Language" unique_id=17742059]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Language/HBoxContainer" unique_id=233503865]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "KEY_LANGUAGE"
+
+[node name="OptionButton" type="OptionButton" parent="Language/HBoxContainer" unique_id=260265923]
+layout_mode = 2

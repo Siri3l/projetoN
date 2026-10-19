@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://tq05equo18p3"]
 
-[node name="ControlsSettings" type="Node2D" unique_id=1947275502]
+[node name="ControlsSettings" type="Control" unique_id=909204235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Controles" type="VBoxContainer" parent="." unique_id=2056400664]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

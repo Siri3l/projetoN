@@ -202,7 +202,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("menu", "main_settings", "video_settings", "audio_settings", "controls_settings", "language_settings", "back_button", "settings_button", "video_button", "audio_button", "controls_button", "language_button", "player")]
+[node name="MainMenu" type="Control" unique_id=1402015597 node_paths=PackedStringArray("settings_button", "player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -210,18 +210,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jix8l")
-menu = NodePath("CenterContainer/Menu")
-main_settings = NodePath("")
-video_settings = NodePath("")
-audio_settings = NodePath("")
-controls_settings = NodePath("")
-language_settings = NodePath("")
-back_button = NodePath("Back")
 settings_button = NodePath("CenterContainer/Menu/Control3/Settings")
-video_button = NodePath("")
-audio_button = NodePath("")
-controls_button = NodePath("")
-language_button = NodePath("")
 player = NodePath("Character/Player")
 metadata/_edit_horizontal_guides_ = [132.0, 587.0, 97.0]
 metadata/_edit_vertical_guides_ = [813.0]
@@ -298,7 +287,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=1775602508]
-visible = false
 custom_minimum_size = Vector2(240, 328)
 layout_mode = 2
 theme_override_constants/separation = 24
@@ -403,4 +391,6 @@ offset_bottom = 529.0
 text = "KEY_BACK"
 
 [connection signal="pressed" from="ButtonCustom" to="." method="_on_button_custom_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/Control/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/Control3/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/Control4/Quit" to="." method="_on_quit_pressed"]
