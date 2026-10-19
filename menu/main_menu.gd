@@ -347,3 +347,9 @@ func _on_start_pressed():
 	)
 
 	pass
+
+
+func _on_button_custom_pressed() -> void:
+		get_tree().change_scene_to_file(
+	"res://character/character_creator.tscn"
+	)
