@@ -7,11 +7,10 @@ extends VBoxContainer
 
 
 var resolutions := [
-	Vector2i(1920, 1080),
-	Vector2i(1600, 900),
+	Vector2i(1024, 576),
 	Vector2i(1280, 720),
-	Vector2i(640, 360),
-	Vector2i(320, 180)
+	Vector2i(1600, 900),
+	Vector2i(1920, 1080)
 ]
 
 
@@ -81,26 +80,31 @@ func _on_resolution_selected(index: int):
 		int(parts[1])
 	)
 
-	# Se estiver em fullscreen, muda a resolução da tela
-	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
 		DisplayServer.window_set_size(resolution)
+		print("[Vídeo] Resolução da janela: ", text)
 	else:
-		DisplayServer.window_set_size(resolution)
+		print("[Vídeo] A resolução selecionada será aplicada ao sair da tela cheia.")
 
 
 func _on_fullscreen_toggled(enabled: bool):
 	if enabled:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		DisplayServer.window_set_mode(
+			DisplayServer.WINDOW_MODE_FULLSCREEN
+		)
+		print("[Vídeo] Tela cheia ativada.")
 	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_mode(
+			DisplayServer.WINDOW_MODE_WINDOWED
+		)
 
-	# Atualiza a resolução depois de trocar o modo
-	await get_tree().process_frame
+		await get_tree().process_frame
 
-	if not enabled:
 		var index := resolution_option.selected
 		if index >= 0:
 			_on_resolution_selected(index)
+
+		print("[Vídeo] Modo janela ativado.")
 
 
 func _on_borderless_toggled(enabled: bool):

@@ -149,9 +149,12 @@ layout_mode = 2
 
 [node name="RandomButton" type="Button" parent="MainContainer/ActionBar" unique_id=287979401]
 layout_mode = 2
+text = "KEY_RANDOM"
 
 [node name="SaveButton" type="Button" parent="MainContainer/ActionBar" unique_id=1955277419]
 layout_mode = 2
+text = "KEY_SAVE"
 
 [node name="BackButton" type="Button" parent="MainContainer/ActionBar" unique_id=378438783]
 layout_mode = 2
+text = "KEY_BACK"

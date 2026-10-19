@@ -252,6 +252,11 @@ offset_bottom = 257.0
 
 [node name="Player" parent="Character" unique_id=456309838 instance=ExtResource("5_jc45y")]
 
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1763289170]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Menu" type="VBoxContainer" parent="." unique_id=1775602508]
 visible = false
 custom_minimum_size = Vector2(100, 100)
@@ -395,7 +400,6 @@ offset_top = -15.5
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
 text = "KEY_VIDEO"
 
@@ -414,7 +418,6 @@ offset_top = -15.5
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
 text = "KEY_AUDIO"
 
@@ -433,7 +436,6 @@ offset_top = -15.5
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
 text = "KEY_CONTROLS"
 
@@ -452,7 +454,6 @@ offset_top = -15.5
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 pivot_offset = Vector2(50, 15.5)
 text = "KEY_LANGUAGE"
 
@@ -614,6 +615,7 @@ language_option = NodePath("HBoxContainer/OptionButton")
 
 [node name="Label" type="Label" parent="Language" unique_id=1437736599]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "KEY_LANGUAGE"
 horizontal_alignment = 1
 
@@ -623,6 +625,7 @@ theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="Language/HBoxContainer" unique_id=502623206]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "KEY_LANGUAGE"
 
 [node name="OptionButton" type="OptionButton" parent="Language/HBoxContainer" unique_id=567502992]

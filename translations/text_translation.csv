@@ -2,6 +2,8 @@ keys,en,es,fr,pt_BR
 KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
 KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
 KEY_PERSONALIZE,Personalize,Personalizar,Personnaliser,PERSONALIZAR
+KEY_RANDOM, Random, Aleatório, Aleatório, Aleatório
+KEY_SAVE, Save, Salvar, Salvar, Salvar
 KEY_TEXT,This is a text,Esto es un texto,Ceci est un texte,Isto é um texto
 KEY_START,Start,Inicio,Démarrer,INICIAR
 KEY_SETTINGS,Settings,Ajustes,Paramètres,CONFIGURAÇÕES
