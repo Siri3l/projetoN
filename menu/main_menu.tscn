@@ -213,19 +213,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jix8l")
-menu = NodePath("Menu")
+menu = NodePath("CenterContainer/Menu")
 main_settings = NodePath("Settings")
 video_settings = NodePath("Video")
 audio_settings = NodePath("Aúdio")
 controls_settings = NodePath("Controles")
 language_settings = NodePath("Language")
 back_button = NodePath("Back")
-settings_button = NodePath("Menu/Control3/Settings")
+settings_button = NodePath("CenterContainer/Menu/Control3/Settings")
 video_button = NodePath("Settings/Control/Vídeo")
 audio_button = NodePath("Settings/Control2/Aúdio")
 controls_button = NodePath("Settings/Control3/Controles")
 language_button = NodePath("Settings/Control4/Idioma")
 player = NodePath("Character/Player")
+metadata/_edit_horizontal_guides_ = [132.0, 587.0, 97.0]
+metadata/_edit_vertical_guides_ = [813.0]
 
 [node name="Background" type="ColorRect" parent="." unique_id=1696696921]
 layout_mode = 1
@@ -254,69 +256,70 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -564.0
-offset_top = 180.0
-offset_right = -160.0
-offset_bottom = 253.0
+offset_left = -397.0
+offset_top = 127.0
+offset_right = 7.0
+offset_bottom = 200.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Clica em mim"
 horizontal_alignment = 1
+metadata/_edit_group_ = true
 
 [node name="ButtonCustom" type="Button" parent="." unique_id=2113072563]
 layout_mode = 0
-offset_left = 111.99997
-offset_top = 270.0
-offset_right = 119.99997
-offset_bottom = 278.0
+offset_left = 279.0
+offset_top = 217.0
+offset_right = 287.0
+offset_bottom = 225.0
 scale = Vector2(17.359999, 37.04)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_s8mfa")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_youj7")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_0tw43")
+metadata/_edit_group_ = true
 
 [node name="Character" type="Control" parent="." unique_id=214741111]
 anchors_preset = 0
-offset_left = 3.0
-offset_top = 218.0
-offset_right = 43.0
-offset_bottom = 258.0
+offset_left = 170.0
+offset_top = 165.0
+offset_right = 210.0
+offset_bottom = 205.0
+metadata/_edit_group_ = true
 
 [node name="Player" parent="Character" unique_id=456309838 instance=ExtResource("5_jc45y")]
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1763289170]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Menu" type="VBoxContainer" parent="." unique_id=1775602508]
-visible = false
-custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.7447917
-anchor_top = 0.18209876
-anchor_right = 0.875
-anchor_bottom = 0.81790125
+anchor_left = 0.708
+anchor_top = 0.15
+anchor_right = 0.975
+anchor_bottom = 0.9
+offset_right = -30.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=1775602508]
+visible = false
+custom_minimum_size = Vector2(240, 328)
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="Menu" unique_id=60946331]
-custom_minimum_size = Vector2(150, 100)
+[node name="Control" type="Control" parent="CenterContainer/Menu" unique_id=60946331]
+custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 7
 
-[node name="Start" type="Button" parent="Menu/Control" unique_id=279114098]
+[node name="Start" type="Button" parent="CenterContainer/Menu/Control" unique_id=279114098]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_bottom = 15.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 15.5)
@@ -329,23 +332,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_0tw43")
 theme_override_styles/hover = SubResource("StyleBoxFlat_youj7")
 text = "KEY_START"
 
-[node name="Control2" type="Control" parent="Menu" unique_id=662003386]
+[node name="Control2" type="Control" parent="CenterContainer/Menu" unique_id=662003386]
 visible = false
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 7
 
-[node name="Custom" type="Button" parent="Menu/Control2" unique_id=58213215]
+[node name="Custom" type="Button" parent="CenterContainer/Menu/Control2" unique_id=58213215]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_bottom = 15.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 15.5)
@@ -355,21 +355,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_k5y3h")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8qj3r")
 text = "KEY_PERSONALIZE"
 
-[node name="Control3" type="Control" parent="Menu" unique_id=1707551399]
-custom_minimum_size = Vector2(100, 100)
+[node name="Control3" type="Control" parent="CenterContainer/Menu" unique_id=1707551399]
+custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 7
 
-[node name="Settings" type="Button" parent="Menu/Control3" unique_id=410877623]
+[node name="Settings" type="Button" parent="CenterContainer/Menu/Control3" unique_id=410877623]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_bottom = 15.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 15.5)
@@ -379,21 +376,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_1vfm6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_23ste")
 text = "KEY_SETTINGS"
 
-[node name="Control4" type="Control" parent="Menu" unique_id=1130543993]
-custom_minimum_size = Vector2(100, 100)
+[node name="Control4" type="Control" parent="CenterContainer/Menu" unique_id=1130543993]
+custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 7
 
-[node name="Quit" type="Button" parent="Menu/Control4" unique_id=375051041]
+[node name="Quit" type="Button" parent="CenterContainer/Menu/Control4" unique_id=375051041]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_bottom = 15.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 15.5)
@@ -674,4 +668,4 @@ offset_bottom = 529.0
 text = "KEY_BACK"
 
 [connection signal="pressed" from="ButtonCustom" to="." method="_on_button_custom_pressed"]
-[connection signal="pressed" from="Menu/Control4/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/Control4/Quit" to="." method="_on_quit_pressed"]

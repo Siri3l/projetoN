@@ -19,8 +19,8 @@ extends Control
 # =========================================================
 
 @export var settings_button: Button
-@onready var start_button: Button = $Menu/Control/Start
-@onready var custom_button: Button = $Menu/Control2/Custom
+@onready var start_button: Button = $CenterContainer/Menu/Control/Start
+@onready var custom_button: Button = $CenterContainer/Menu/Control2/Custom
 @export var video_button: Button
 @export var audio_button: Button
 @export var controls_button: Button
