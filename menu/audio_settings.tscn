@@ -36,6 +36,8 @@ script = ExtResource("1_gcruj")
 
 [node name="Label" type="Label" parent="Aúdio" unique_id=1296627842]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
 text = "KEY_AUDIO"
 horizontal_alignment = 1
 
@@ -47,6 +49,8 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer" unique_id=649868780]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
 text = "KEY_MASTER"
 
 [node name="Master" type="HSlider" parent="Aúdio/HBoxContainer" unique_id=113639402]
@@ -60,6 +64,8 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer2" unique_id=1249017355]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
 text = "KEY_MUSIC"
 
 [node name="Music" type="HSlider" parent="Aúdio/HBoxContainer2" unique_id=1493544923]
@@ -73,6 +79,8 @@ theme_override_constants/separation = 25
 
 [node name="Label" type="Label" parent="Aúdio/HBoxContainer3" unique_id=1641861635]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
 text = "KEY_SFX"
 
 [node name="SFX" type="HSlider" parent="Aúdio/HBoxContainer3" unique_id=1283066343]

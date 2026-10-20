@@ -98,54 +98,6 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k17ts"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.24730161, 0.5501733, 0.78651774, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vfm6"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.12394581, 0.34601077, 0.5142611, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23ste"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.43407783, 0.69857496, 0.9188463, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b06p2"]
 content_margin_left = 16.0
 content_margin_top = 16.0
@@ -322,26 +274,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gqi7j")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ctk4e")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kun5g")
 text = "KEY_AUDIO"
-
-[node name="Control3" type="Control" parent="CenterContainer/Settings" unique_id=1520478931]
-custom_minimum_size = Vector2(280, 64)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Controls" type="Button" parent="CenterContainer/Settings/Control3" unique_id=1420744489]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(50, 15.5)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_k17ts")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_1vfm6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_23ste")
-text = "KEY_CONTROLS"
 
 [node name="Control4" type="Control" parent="CenterContainer/Settings" unique_id=1997787784]
 custom_minimum_size = Vector2(280, 64)

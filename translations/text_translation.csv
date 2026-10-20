@@ -1,4 +1,8 @@
 keys,en,es,fr,pt_BR
+KEY_PORTUGUESE,Portuguese,Portugués,Portugais,Português
+KEY_ENGLISH,English,Inglés,Anglais,Inglês
+KEY_ESPANOL,Spanish,Español,Espagnol,Espanhol
+KEY_FRANCE,French,Francés,Français,Francês
 KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
 KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
 KEY_PERSONALIZE,Personalize,Personalizar,Personnaliser,PERSONALIZAR

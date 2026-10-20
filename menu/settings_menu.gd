@@ -8,7 +8,6 @@ extends Control
 
 @onready var video_button: Button = $CenterContainer/Settings/Control/Video
 @onready var audio_button: Button = $CenterContainer/Settings/Control2/Audio
-@onready var controls_button: Button = $CenterContainer/Settings/Control3/Controls
 @onready var language_button: Button = $CenterContainer/Settings/Control4/Language
 @onready var back_button: Button = $CenterContainer/Settings/Control5/Back
 
@@ -21,7 +20,6 @@ func _ready() -> void:
 	UISounds.connect_buttons(self)
 	video_button.pressed.connect(_on_video_pressed)
 	audio_button.pressed.connect(_on_audio_pressed)
-	controls_button.pressed.connect(_on_controls_pressed)
 	language_button.pressed.connect(_on_language_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 
@@ -38,8 +36,6 @@ func _on_audio_pressed() -> void:
 	_open_settings_scene("res://menu/audio_settings.tscn")
 
 
-func _on_controls_pressed() -> void:
-	_open_settings_scene("res://menu/controls_settings.tscn")
 
 
 func _on_language_pressed() -> void:
