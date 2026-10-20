@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://tq05equo18p3"]
+
+[sub_resource type="GDScript" id="GDScript_yidn3"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	UISounds.connect_buttons(self)
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="ControlsSettings" type="Control" unique_id=909204235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_yidn3")
+
+[node name="Controles" type="VBoxContainer" parent="." unique_id=2056400664]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
