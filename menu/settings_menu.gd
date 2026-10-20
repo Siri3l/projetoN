@@ -18,6 +18,7 @@ extends Control
 # =========================================================
 
 func _ready() -> void:
+	UISounds.connect_buttons(self)
 	video_button.pressed.connect(_on_video_pressed)
 	audio_button.pressed.connect(_on_audio_pressed)
 	controls_button.pressed.connect(_on_controls_pressed)

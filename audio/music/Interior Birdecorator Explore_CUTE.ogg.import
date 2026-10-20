@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqsoy4p1do0ty"
+path="res://.godot/imported/Interior Birdecorator Explore_CUTE.ogg-789535bc34aa821eb00295b1b8ac63dc.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/Interior Birdecorator Explore_CUTE.ogg"
+dest_files=["res://.godot/imported/Interior Birdecorator Explore_CUTE.ogg-789535bc34aa821eb00295b1b8ac63dc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

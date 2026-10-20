@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bs4sqr78psrd8"]
 
-[ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://language.gd" id="1_ls0ni"]
+[ext_resource type="Script" uid="uid://dqlmru8t6bfkh" path="res://menu/language.gd" id="1_ls0ni"]
 
 [node name="LanguageSettings" type="Control" unique_id=959223084]
 layout_mode = 3

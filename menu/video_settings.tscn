@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6l68tcqtk1fd"]
 
-[ext_resource type="Script" uid="uid://bjbvvws01yr3p" path="res://video.gd" id="1_aijm0"]
+[ext_resource type="Script" uid="uid://bjbvvws01yr3p" path="res://menu/video_settings.gd" id="1_aijm0"]
 
 [node name="VideoSettings" type="Control" unique_id=1577785090]
 layout_mode = 3
@@ -10,7 +10,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Video" type="VBoxContainer" parent="." unique_id=1720810166 node_paths=PackedStringArray("resolution_option", "fullscreen_check", "borderless_check", "vsync_check")]
+[node name="Background" type="ColorRect" parent="." unique_id=751986738]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.64845675, 0.44863737, 0.26716915, 1)
+
+[node name="Settings" type="VBoxContainer" parent="." unique_id=1720810166]
 custom_minimum_size = Vector2(165, 150)
 layout_mode = 1
 anchors_preset = 8
@@ -24,61 +33,76 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 24
 script = ExtResource("1_aijm0")
-resolution_option = NodePath("HBoxContainer/Resolução")
-fullscreen_check = NodePath("HBoxContainer2/TelaCheia")
-borderless_check = NodePath("HBoxContainer3/Borda")
-vsync_check = NodePath("HBoxContainer4/VSync")
 
-[node name="Label" type="Label" parent="Video" unique_id=702505869]
+[node name="Label" type="Label" parent="Settings" unique_id=702505869]
 layout_mode = 2
+theme_override_font_sizes/font_size = 40
 text = "KEY_VIDEO"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Video" unique_id=710142493]
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings" unique_id=710142493]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 50
 
-[node name="Label" type="Label" parent="Video/HBoxContainer" unique_id=60340933]
+[node name="Label" type="Label" parent="Settings/HBoxContainer" unique_id=60340933]
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "KEY_RESOLUTION"
 
-[node name="Resolução" type="OptionButton" parent="Video/HBoxContainer" unique_id=261542967]
+[node name="Resolution" type="OptionButton" parent="Settings/HBoxContainer" unique_id=261542967]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Video" unique_id=823116890]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Settings" unique_id=823116890]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 50
 
-[node name="Label" type="Label" parent="Video/HBoxContainer2" unique_id=1231482842]
+[node name="Label" type="Label" parent="Settings/HBoxContainer2" unique_id=1231482842]
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "KEY_FULLSCREEN"
 
-[node name="TelaCheia" type="CheckBox" parent="Video/HBoxContainer2" unique_id=1752847169]
+[node name="FullScreen" type="CheckBox" parent="Settings/HBoxContainer2" unique_id=1752847169]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Video" unique_id=586825432]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Settings" unique_id=586825432]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 50
 
-[node name="Label" type="Label" parent="Video/HBoxContainer3" unique_id=458718561]
+[node name="Label" type="Label" parent="Settings/HBoxContainer3" unique_id=458718561]
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "KEY_BORDERLESS"
 
-[node name="Borda" type="CheckBox" parent="Video/HBoxContainer3" unique_id=1236325733]
+[node name="Border" type="CheckBox" parent="Settings/HBoxContainer3" unique_id=1236325733]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="Video" unique_id=405936768]
+[node name="HBoxContainer4" type="HBoxContainer" parent="Settings" unique_id=405936768]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 50
 
-[node name="Label" type="Label" parent="Video/HBoxContainer4" unique_id=513041643]
+[node name="Label" type="Label" parent="Settings/HBoxContainer4" unique_id=513041643]
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "KEY_VSYNC"
 
-[node name="VSync" type="CheckBox" parent="Video/HBoxContainer4" unique_id=2061525827]
+[node name="VSync" type="CheckBox" parent="Settings/HBoxContainer4" unique_id=2061525827]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Back" type="Button" parent="Settings" unique_id=1445653527]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "KEY_BACK"

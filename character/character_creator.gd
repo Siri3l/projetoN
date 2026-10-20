@@ -33,6 +33,7 @@ var hair_colors := [
 ]
 
 func _ready():
+	UISounds.connect_buttons(self)
 	print("[CharacterCreator] Iniciando...")
 
 	CharacterData.apply_to_player(player)

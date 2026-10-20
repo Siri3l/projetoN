@@ -17,10 +17,16 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://csm8ydpe01q5e"
+
 [autoload]
 
 CharacterData="*uid://b8kcstwqfm02n"
 GameData="*uid://dkhgrjld41t0p"
+UISounds="*uid://b2nan31f6j700"
+BackgroundMusic="*uid://iyaosk48kh55"
 
 [display]
 

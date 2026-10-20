@@ -1,0 +1,78 @@
+
+extends Node
+
+const CLICK_SOUND: AudioStream = preload("res://audio/ui/click.ogg")
+const SLIDER_SOUND: AudioStream = preload("res://audio/ui/slider.ogg")
+
+var click_player: AudioStreamPlayer
+var slider_player: AudioStreamPlayer
+
+
+func _ready() -> void:
+	# Som dos botões
+	click_player = AudioStreamPlayer.new()
+	click_player.name = "ClickPlayer"
+	click_player.stream = CLICK_SOUND
+	click_player.bus = "SFX"
+	add_child(click_player)
+
+	# Som dos sliders
+	slider_player = AudioStreamPlayer.new()
+	slider_player.name = "SliderPlayer"
+	slider_player.stream = SLIDER_SOUND
+	slider_player.bus = "SFX"
+	add_child(slider_player)
+
+
+# =========================================================
+# SOM DE CLIQUE
+# =========================================================
+
+func play_click() -> void:
+	if click_player.playing:
+		click_player.stop()
+
+	click_player.play()
+
+
+func connect_buttons(root: Node) -> void:
+	for node in root.find_children("*", "BaseButton", true, false):
+		var button := node as BaseButton
+
+		if button == null:
+			continue
+
+		if button.has_meta("click_sound_connected"):
+			continue
+
+		button.set_meta("click_sound_connected", true)
+		button.pressed.connect(play_click)
+
+
+# =========================================================
+# SOM DOS SLIDERS
+# =========================================================
+
+func play_slider() -> void:
+	if slider_player.playing:
+		slider_player.stop()
+
+	slider_player.play()
+
+
+func connect_sliders(root: Node) -> void:
+	for node in root.find_children("*", "HSlider", true, false):
+		var slider := node as HSlider
+
+		if slider == null:
+			continue
+
+		if slider.has_meta("slider_sound_connected"):
+			continue
+
+		slider.set_meta("slider_sound_connected", true)
+		slider.drag_ended.connect(_on_slider_drag_ended)
+
+
+func _on_slider_drag_ended(_changed: bool) -> void:
+	play_slider()

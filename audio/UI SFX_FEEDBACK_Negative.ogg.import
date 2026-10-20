@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vb1msculgmn0"
+path="res://.godot/imported/UI SFX_FEEDBACK_Negative.ogg-61f2cfffdbf954713edd4c52ba6d2799.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/UI SFX_FEEDBACK_Negative.ogg"
+dest_files=["res://.godot/imported/UI SFX_FEEDBACK_Negative.ogg-61f2cfffdbf954713edd4c52ba6d2799.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

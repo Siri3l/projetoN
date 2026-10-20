@@ -58,54 +58,6 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5uyn"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.33333334, 0.78039217, 0.6901961, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5y3h"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.19703463, 0.5267034, 0.46185774, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qj3r"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.43879595, 0.89098525, 0.79562795, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k17ts"]
 content_margin_left = 16.0
 content_margin_top = 16.0
@@ -253,12 +205,12 @@ text = "Clica em mim"
 horizontal_alignment = 1
 metadata/_edit_group_ = true
 
-[node name="ButtonCustom" type="Button" parent="." unique_id=2113072563]
+[node name="PlayerCustom" type="Button" parent="." unique_id=2113072563]
 layout_mode = 0
-offset_left = 279.0
-offset_top = 217.0
-offset_right = 287.0
-offset_bottom = 225.0
+offset_left = 285.99997
+offset_top = 214.99998
+offset_right = 293.99997
+offset_bottom = 222.99998
 scale = Vector2(17.359999, 37.04)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_s8mfa")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_youj7")
@@ -317,29 +269,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_0tw43")
 theme_override_styles/hover = SubResource("StyleBoxFlat_youj7")
 text = "KEY_START"
 
-[node name="Control2" type="Control" parent="CenterContainer/Menu" unique_id=662003386]
-visible = false
-custom_minimum_size = Vector2(240, 64)
-layout_mode = 2
-size_flags_horizontal = 5
-size_flags_vertical = 7
-
-[node name="Custom" type="Button" parent="CenterContainer/Menu/Control2" unique_id=58213215]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(50, 15.5)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_l5uyn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_k5y3h")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8qj3r")
-text = "KEY_PERSONALIZE"
-
 [node name="Control3" type="Control" parent="CenterContainer/Menu" unique_id=1707551399]
 custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
@@ -390,7 +319,7 @@ offset_right = 45.0
 offset_bottom = 529.0
 text = "KEY_BACK"
 
-[connection signal="pressed" from="ButtonCustom" to="." method="_on_button_custom_pressed"]
+[connection signal="pressed" from="PlayerCustom" to="." method="_on_player_custom_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/Control/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/Control3/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/Control4/Quit" to="." method="_on_quit_pressed"]

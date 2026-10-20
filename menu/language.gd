@@ -10,6 +10,7 @@ var languages: Dictionary[String, String] = {
 }
 
 func _ready():
+	UISounds.connect_buttons(self)
 	for lang_name in languages.keys():
 		language_option.add_item(lang_name)
 

@@ -7,7 +7,6 @@ extends Control
 # =========================================================
 
 @onready var start_button: Button = $CenterContainer/Menu/Control/Start
-@onready var custom_button: Button = $CenterContainer/Menu/Control2/Custom
 
 @export var settings_button: Button
 @export var player: Node2D
@@ -18,15 +17,8 @@ extends Control
 # =========================================================
 
 func _ready() -> void:
-	if start_button != null:
-		start_button.pressed.connect(_on_start_pressed)
-
-	if custom_button != null:
-		custom_button.pressed.connect(_on_custom_pressed)
-
-	if settings_button != null:
-		settings_button.pressed.connect(_on_settings_pressed)
-
+	BackgroundMusic.play_music()
+	UISounds.connect_buttons(self)
 	if player != null:
 		CharacterData.apply_to_player(player)
 	else:
@@ -52,10 +44,7 @@ func _on_settings_pressed() -> void:
 # PERSONALIZAR PERSONAGEM
 # =========================================================
 
-func _on_custom_pressed() -> void:
-	get_tree().change_scene_to_file(
-        "res://character/character_creator.tscn"
-	)
+
 
 
 # =========================================================
@@ -162,3 +151,9 @@ func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file(
         "res://scenes/minigame_select.tscn"
 	)
+
+
+func _on_player_custom_pressed() -> void:
+	get_tree().change_scene_to_file(
+        "res://character/character_creator.tscn"
+)
