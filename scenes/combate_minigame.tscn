@@ -1,89 +1,123 @@
 [gd_scene format=3 uid="uid://cvib7y725b6mj"]
 
 [ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combate_minigame.gd" id="1_5n2ay"]
+[ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="2_x0qw3"]
 
 [node name="CombateMinigame" type="Control" unique_id=753386513]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_5n2ay")
 
-[node name="Title" type="Label" parent="." unique_id=1081987472]
+[node name="Background" type="ColorRect" parent="." unique_id=428929118]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 444.0
-offset_right = 577.0
-offset_bottom = 23.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.9607843, 0.8745098, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=2115118987]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 88.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="TopBar" unique_id=1081987472]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
 text = "KEY_MODE_COMBAT"
 
-[node name="EnemyName" type="Label" parent="." unique_id=888193437]
+[node name="BackButton" type="Button" parent="TopBar" unique_id=465076933]
+layout_mode = 2
+text = "KEY_COMBAT_QUIT"
+
+[node name="Arena" type="Control" parent="." unique_id=1877563596]
+custom_minimum_size = Vector2(1152, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 88.0
+offset_right = 24.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerArea" type="Control" parent="Arena" unique_id=323038896]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 52.0
+offset_bottom = 49.0
+
+[node name="Player" parent="Arena/PlayerArea" unique_id=456309838 instance=ExtResource("2_x0qw3")]
+position = Vector2(113, 71.000015)
+
+[node name="PlayerHealthLabel" type="Label" parent="Arena/PlayerArea" unique_id=1199683511]
 layout_mode = 0
-offset_left = 741.0
-offset_top = 63.0
-offset_right = 816.0
-offset_bottom = 86.0
+offset_left = 48.0
+offset_top = -27.0
+offset_right = 344.0
+offset_bottom = 1.0
+text = "COMBAT_PLAYER_HEALTH"
+
+[node name="PlayerHealth" type="ProgressBar" parent="Arena/PlayerArea" unique_id=1002221574]
+layout_mode = 0
+offset_left = 53.0
+offset_top = -3.0
+offset_right = 93.0
+offset_bottom = 29.0
+max_value = 3.0
+
+[node name="EnemyArea" type="Control" parent="Arena" unique_id=2043903898]
+anchors_preset = 0
+offset_left = 674.0
+offset_top = 26.0
+offset_right = 714.0
+offset_bottom = 66.0
+
+[node name="EnemyName" type="Label" parent="Arena/EnemyArea" unique_id=888193437]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 49.0
+offset_right = 405.0
+offset_bottom = 77.0
 text = "COMBAT_ENEMY_NAME"
 
-[node name="EnemyAction" type="Label" parent="." unique_id=933356855]
+[node name="EnemyLives" type="HBoxContainer" parent="Arena/EnemyArea" unique_id=198508406]
+layout_mode = 0
+offset_left = 52.0
+offset_top = -5.0
+offset_right = 92.0
+offset_bottom = 35.0
+
+[node name="EnemyAction" type="Label" parent="Arena" unique_id=933356855]
 layout_mode = 0
 offset_left = 743.0
 offset_top = 84.0
-offset_right = 907.0
-offset_bottom = 107.0
+offset_right = 1039.0
+offset_bottom = 112.0
 text = "COMBAT_ENEMY_ACTION"
 
-[node name="ResultLabel" type="Label" parent="." unique_id=1074794368]
+[node name="ResultLabel" type="Label" parent="Arena" unique_id=1074794368]
 layout_mode = 0
 offset_left = 437.0
 offset_top = 149.0
-offset_right = 580.0
-offset_bottom = 172.0
+offset_right = 643.0
+offset_bottom = 177.0
 text = "COMBAT_RESULT"
-
-[node name="Actions" type="HBoxContainer" parent="." unique_id=330054244]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 375.0
-offset_right = 354.0
-offset_bottom = 406.0
-
-[node name="SocoButton" type="Button" parent="Actions" unique_id=483494432]
-layout_mode = 2
-text = "COMBAT_SOCO"
-
-[node name="ChuteButton" type="Button" parent="Actions" unique_id=1763060213]
-layout_mode = 2
-text = "COMBAT_CHUTE"
-
-[node name="DefesaButton" type="Button" parent="Actions" unique_id=323611110]
-layout_mode = 2
-text = "COMBAT_DEFESA"
-
-[node name="EsquivaButton" type="Button" parent="Actions" unique_id=1120028702]
-layout_mode = 2
-text = "COMBAT_ESQUIVA"
-
-[node name="AgarreButton" type="Button" parent="Actions" unique_id=1504357477]
-layout_mode = 2
-text = "COMBAT_AGARRE"
-
-[node name="PlayerHealthLabel" type="Label" parent="." unique_id=1199683511]
-layout_mode = 0
-offset_left = 67.0
-offset_top = 72.0
-offset_right = 165.0
-offset_bottom = 95.0
-text = "COMBAT_PLAYER_HEALTH"
-
-[node name="PlayerHealth" type="ProgressBar" parent="." unique_id=1002221574]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 96.0
-offset_right = 112.0
-offset_bottom = 123.0
-max_value = 3.0
 
 [node name="EnemyHealthLabel" type="Label" parent="." unique_id=1932438095]
 layout_mode = 0
@@ -101,16 +135,68 @@ offset_right = 767.0
 offset_bottom = 61.0
 max_value = 3.0
 
-[node name="BackButton" type="Button" parent="." unique_id=465076933]
-layout_mode = 0
-offset_top = 489.0
-offset_right = 134.0
-offset_bottom = 520.0
-text = "KEY_COMBAT_QUIT"
+[node name="CardArea" type="Control" parent="." unique_id=1879938524]
+custom_minimum_size = Vector2(1152, 180)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 408.0
+offset_right = 19.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[connection signal="pressed" from="Actions/SocoButton" to="." method="_on_soco_button_pressed"]
-[connection signal="pressed" from="Actions/ChuteButton" to="." method="_on_chute_button_pressed"]
-[connection signal="pressed" from="Actions/DefesaButton" to="." method="_on_defesa_button_pressed"]
-[connection signal="pressed" from="Actions/EsquivaButton" to="." method="_on_esquiva_button_pressed"]
-[connection signal="pressed" from="Actions/AgarreButton" to="." method="_on_agarre_button_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[node name="Instruction" type="Label" parent="CardArea" unique_id=356921903]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 56.0
+offset_right = 78.0
+offset_bottom = 84.0
+
+[node name="Actions" type="HBoxContainer" parent="CardArea" unique_id=330054244]
+layout_mode = 0
+offset_left = -18.0
+offset_top = 94.0
+offset_right = 1379.0
+offset_bottom = 170.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SocoButton" type="Button" parent="CardArea/Actions" unique_id=483494432]
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "COMBAT_SOCO"
+
+[node name="ChuteButton" type="Button" parent="CardArea/Actions" unique_id=1763060213]
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "COMBAT_CHUTE"
+
+[node name="DefesaButton" type="Button" parent="CardArea/Actions" unique_id=323611110]
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "COMBAT_DEFESA"
+
+[node name="EsquivaButton" type="Button" parent="CardArea/Actions" unique_id=1120028702]
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "COMBAT_ESQUIVA"
+
+[node name="AgarreButton" type="Button" parent="CardArea/Actions" unique_id=1504357477]
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "COMBAT_AGARRE"
+
+[connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="CardArea/Actions/SocoButton" to="." method="_on_soco_button_pressed"]
+[connection signal="pressed" from="CardArea/Actions/ChuteButton" to="." method="_on_chute_button_pressed"]
+[connection signal="pressed" from="CardArea/Actions/DefesaButton" to="." method="_on_defesa_button_pressed"]
+[connection signal="pressed" from="CardArea/Actions/EsquivaButton" to="." method="_on_esquiva_button_pressed"]
+[connection signal="pressed" from="CardArea/Actions/AgarreButton" to="." method="_on_agarre_button_pressed"]

@@ -36,6 +36,7 @@ KEY_BACK_TO_MENU,Back to menu,Volver al menú,Retour au menu,Voltar ao menu
 KEY_VICTORY_TEXT,Congratulations! You won!,¡Felicidades! ¡Ganaste!,Félicitations ! Tu as gagné !,Parabéns! Você venceu!
 KEY_CONTINUE,You completed all the challenges!,¡Completaste todos los desafíos!,Tu as terminé tous les défis !,Você completou todos os desafios!
 KEY_CHECK,Check,Comprobar,Vérifier,Verificar
+KEY_CHOOSE,Choose your game,Elige tu juego,Choisissez votre jeu,Escolha seu jogo
 MOVEMENT_CAMBALHOTA,Forward somersault,Voltereta hacia delante, roulade avant,Cambalhota para frente
 MOVEMENT_ESTRELA,Cartwheel,Rueda lateral,Roue latérale,Estrela
 MOVEMENT_EQUILIBRIO,One-foot balance,Equilibrio sobre un pie,Équilibre sur un pied,Equilíbrio em um pé

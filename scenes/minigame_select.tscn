@@ -1,45 +1,153 @@
 [gd_scene format=3 uid="uid://bwqm46lctj5m5"]
 
 [ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
+[ext_resource type="Texture2D" uid="uid://b7pq8kxqoc38e" path="res://assets/icons/GINASTICA.png" id="2_s2cye"]
+[ext_resource type="Texture2D" uid="uid://dv86uas528at" path="res://assets/icons/LUTA.png" id="3_7pgo1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncchc"]
+bg_color = Color(0.33333334, 0.78039217, 0.6901961, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6c5d"]
+bg_color = Color(0.6627451, 0.6039216, 0.96862745, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pgo1"]
+bg_color = Color(1, 0.5019608, 0.43137255, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="MinigameSelect" type="Control" unique_id=919400678]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_hpxve")
 
-[node name="Title" type="Label" parent="." unique_id=717862819]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=706855703]
+[node name="Background" type="ColorRect" parent="." unique_id=550898415]
 layout_mode = 1
-offset_left = 328.0
-offset_top = 205.0
-offset_right = 561.0
-offset_bottom = 236.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.9607843, 0.8745098, 1)
 
-[node name="GinasticaButton" type="Button" parent="HBoxContainer" unique_id=1904813321]
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=40055371]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Title" type="Label" parent="MainLayout" unique_id=717862819]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "KEY_CHOOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GamesContainer" type="HBoxContainer" parent="MainLayout" unique_id=706855703]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="GinasticaButton" type="Button" parent="MainLayout/GamesContainer" unique_id=1904813321]
+custom_minimum_size = Vector2(420, 320)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ncchc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/GamesContainer/GinasticaButton" unique_id=84512943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainLayout/GamesContainer/GinasticaButton/VBoxContainer" unique_id=385378730]
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_s2cye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MainLayout/GamesContainer/GinasticaButton/VBoxContainer" unique_id=1076535345]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
 text = "KEY_GYMNASTICS"
+horizontal_alignment = 1
 
-[node name="CombateButton" type="Button" parent="HBoxContainer" unique_id=378466483]
+[node name="CombateButton" type="Button" parent="MainLayout/GamesContainer" unique_id=378466483]
+custom_minimum_size = Vector2(420, 320)
 layout_mode = 2
-text = "KEY_COMBAT"
+theme_override_styles/normal = SubResource("StyleBoxFlat_l6c5d")
 
-[node name="BackButton" type="Button" parent="." unique_id=381084523]
-layout_mode = 0
-offset_left = 419.0
-offset_top = 391.0
-offset_right = 427.0
-offset_bottom = 399.0
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/GamesContainer/CombateButton" unique_id=1694196916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainLayout/GamesContainer/CombateButton/VBoxContainer" unique_id=998725624]
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_7pgo1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MainLayout/GamesContainer/CombateButton/VBoxContainer" unique_id=1002669579]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "KEY_COMBAT"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="MainLayout" unique_id=381084523]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7pgo1")
 text = "KEY_BACK"
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=34180948]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[connection signal="pressed" from="HBoxContainer/GinasticaButton" to="." method="_on_ginastica_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/CombateButton" to="." method="_on_combate_button_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MainLayout/GamesContainer/GinasticaButton" to="." method="_on_ginastica_button_pressed"]
+[connection signal="pressed" from="MainLayout/GamesContainer/CombateButton" to="." method="_on_combate_button_pressed"]
+[connection signal="pressed" from="MainLayout/BackButton" to="." method="_on_back_button_pressed"]
