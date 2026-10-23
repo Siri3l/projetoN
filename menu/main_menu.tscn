@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d3fackxfrwfdj"]
 
 [ext_resource type="Script" uid="uid://hfhho2ufcojc" path="res://menu/main_menu.gd" id="1_jix8l"]
+[ext_resource type="Texture2D" uid="uid://p8uy6vcnvwi0" path="res://assets/background/ana_laura_background.svg" id="2_1x3cv"]
 [ext_resource type="FontFile" uid="uid://g66ntf3jr5r1" path="res://Font/NDCFont.otf" id="3_s8mfa"]
 [ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="5_jc45y"]
 
@@ -167,14 +168,23 @@ player = NodePath("Character/Player")
 metadata/_edit_horizontal_guides_ = [132.0, 587.0, 97.0]
 metadata/_edit_vertical_guides_ = [813.0]
 
-[node name="Background" type="ColorRect" parent="." unique_id=1696696921]
+[node name="Background2" type="ColorRect" parent="." unique_id=1091507367]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 0.9607843, 0.8745098, 1)
+
+[node name="Background" type="TextureRect" parent="." unique_id=308609157]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1x3cv")
+expand_mode = 3
 
 [node name="GameTitle" type="Label" parent="." unique_id=475273098]
 layout_mode = 1
