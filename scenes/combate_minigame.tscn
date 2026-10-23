@@ -2,28 +2,8 @@
 
 [ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combate_minigame.gd" id="1_5n2ay"]
 [ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="2_x0qw3"]
-[ext_resource type="Texture2D" path="res://assets/enemys/aguaviva.png" id="3_a43qi"]
 [ext_resource type="Texture2D" uid="uid://bc7s2e2xn3f13" path="res://assets/icons/heart.svg" id="3_crt0y"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_crt0y"]
-atlas = ExtResource("3_a43qi")
-region = Rect2(0, 0, 207, 190)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_crt0y")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://dki74f41pwucs" path="res://assets/enemies/jellyfish.svg" id="4_crt0y"]
 
 [node name="CombateMinigame" type="Control" unique_id=753386513]
 layout_mode = 3
@@ -136,10 +116,10 @@ offset_top = 26.0
 offset_right = 1104.0
 offset_bottom = 366.0
 
-[node name="EnemyVisual" type="AnimatedSprite2D" parent="Arena/EnemyArea" unique_id=2039348526]
+[node name="EnemyVisual" type="Sprite2D" parent="Arena/EnemyArea" unique_id=14863328]
 texture_filter = 1
 position = Vector2(270, 205)
-sprite_frames = SubResource("SpriteFrames_fdm2o")
+texture = ExtResource("4_crt0y")
 
 [node name="EnemyName" type="Label" parent="Arena/EnemyArea" unique_id=888193437]
 custom_minimum_size = Vector2(240, 32)
@@ -197,6 +177,20 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Heart3" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=207199782]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_crt0y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=55567781]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_crt0y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=1895337766]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("3_crt0y")

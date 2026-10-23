@@ -52,13 +52,14 @@ var enemy_name_keys := [
 
 func _ready():
 	UISounds.connect_buttons(self)
-	update_enemy_visual()
+	
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
 		0,
 		enemy_name_keys.size() - 1
 	)
-
+	update_enemy_visual()
+	
 	player_health = max_health
 	enemy_max_health = get_enemy_max_health()
 	enemy_health = enemy_max_health
@@ -166,7 +167,7 @@ func update_enemy_visual():
 		preload("res://assets/enemies/mufasa.svg")
 	]
 
-	$Arena/EnemyArea/EnemyVisual/EnemySprite.texture = (
+	$Arena/EnemyArea/EnemyVisual.texture = (
 		enemy_textures[current_enemy_index]
 	)
 
@@ -183,7 +184,7 @@ func advance_enemy():
 
 	current_enemy_index += 1
 	GameData.combat_current_enemy_index = current_enemy_index
-
+	update_enemy_visual()
 	# Recupera a vida do jogador.
 	player_health = max_health
 
