@@ -65,3 +65,11 @@ func _pause_music() -> void:
 func _cancel_transition() -> void:
 	if music_tween and music_tween.is_running():
 		music_tween.kill()
+
+
+func _exit_tree() -> void:
+	_cancel_transition()
+	if is_instance_valid(music_player):
+		music_player.stream_paused = false
+		music_player.stop()
+		music_player.stream = null

@@ -6,8 +6,8 @@ KEY_FRANCE,French,Francés,Français,Francês
 KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
 KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
 KEY_PERSONALIZE,Personalize,Personalizar,Personnaliser,PERSONALIZAR
-KEY_RANDOM, Random, Aleatório, Aleatório, Aleatório
-KEY_SAVE, Save, Salvar, Salvar, Salvar
+KEY_RANDOM,Random,Aleatorio,Aléatoire,Aleatório
+KEY_SAVE,Save,Guardar,Enregistrer,Salvar
 KEY_TEXT,This is a text,Esto es un texto,Ceci est un texte,Isto é um texto
 KEY_START,Start,Inicio,Démarrer,INICIAR
 KEY_SETTINGS,Settings,Ajustes,Paramètres,CONFIGURAÇÕES
@@ -83,3 +83,50 @@ COMBAT_ENEMY_DINOSAUR,Dinosaur,Dinosaurio,Dinosaure,Dinossauro
 COMBAT_ENEMY_BAT,Bat,Murciélago,Chauve-souris,Morcego
 COMBAT_ENEMY_MUFASA,Mufasa,Mufasa,Mufasa,Mufasa
 COMBAT_DEFEAT_RETRY,Try Again,Intentar de nuevo,Réessayer,Tentar novamente
+
+KEY_JOGADOR,Player,Jugador,Joueur,Jogador
+KEY_CHOOSE_YOUR_MOVEMENT,Choose your movement,Elige tu movimiento,Choisis ton mouvement,Escolha seu movimento
+GYM_SEQUENCE_INCOMPLETE,Fill all spaces first,Completa todos los espacios primero,Remplis toutes les cases,Preencha todos os espaços
+GYM_SEQUENCE_RETRY,Try again! Click a card to change it,¡Inténtalo de nuevo! Pulsa una carta para cambiarla,Réessaie ! Clique sur une carte pour la changer,Tente de novo! Clique na carta para trocar
+CUSTOM_TITLE,Create your athlete,Crea tu atleta,Crée ton athlète,Monte seu atleta
+CUSTOM_BODY,Body,Cuerpo,Corps,Corpo
+CUSTOM_FACE,Face,Cara,Visage,Rosto
+CUSTOM_OUTFIT,Outfit,Ropa,Tenue,Roupa
+CUSTOM_SKIN_HINT,Choose your skin color,Elige tu color de piel,Choisis ta couleur de peau,Escolha a cor da pele
+CUSTOM_COLOR,Color,Color,Couleur,Cor
+CUSTOM_TOP,Top,Camiseta,Haut,Camisa
+CUSTOM_BOTTOM,Bottom,Pantalón,Bas,Calça
+CUSTOM_SHOES,Shoes,Zapatos,Chaussures,Tênis
+CUSTOM_SURPRISE,Surprise me!,¡Sorpresa!,Surprise !,Surpresa!
+CUSTOM_DONE,Ready!,¡Listo!,C'est prêt !,Pronto!
+GYM_PERFORMANCE_TITLE,Your floor routine,Tu presentación de suelo,Ta présentation au sol,Sua apresentação no solo
+GYM_JUDGE_BRAVO,Bravo!,¡Bravo!,Bravo !,Muito bem!
+GYM_JUDGE_GREAT,Great moves!,¡Qué movimientos!,Quels mouvements !,Que movimentos!
+GYM_JUDGE_STAR,You are a star!,¡Eres una estrella!,Tu es une star !,Você brilhou!
+CUSTOM_BAREFOOT,Barefoot,Descalzo,Pieds nus,Descalço
+COMBAT_READY_CUE,Get ready!,¡Prepárate!,Prépare-toi !,Prepare-se!
+COMBAT_CLASH_CUE,Clash!,¡Encuentro!,Face-à-face !,Embate!
+COMBAT_WATCH_OPPONENT,Watch your opponent,Observa al oponente,Observe ton adversaire,Observe o adversário
+COMBAT_YOU,You,Tú,Toi,Você
+COMBAT_OPPONENT,Opponent,Oponente,Adversaire,Adversário
+COMBAT_HINT_JELLY,Jellyfish always uses Punch,La medusa siempre usa Puño,La méduse utilise toujours Poing,A água-viva sempre usa Soco
+COMBAT_HINT_SNAKE,Snake copies three moves then uses Grab,La serpiente copia tres movimientos y luego usa Agarre,Le serpent copie trois mouvements puis utilise Saisie,A cobra copia três movimentos e depois usa Agarre
+COMBAT_HINT_DINO,Dinosaur uses Punch or Kick,El dinosaurio usa Puño o Patada,Le dinosaure utilise Poing ou Pied,O dinossauro usa Soco ou Chute
+COMBAT_HINT_BAT,Bat shuffles the cards and reverses the results,El murciélago mezcla las cartas e invierte los resultados,La chauve-souris mélange les cartes et inverse les résultats,O morcego mistura as cartas e inverte os resultados
+COMBAT_HINT_MUFASA,Rock paper or scissors: choose one!,Piedra papel o tijeras: ¡elige una!,Pierre feuille ou ciseaux : choisis !,Pedra papel ou tesoura: escolha uma!
+COMBAT_BAT_SHUFFLE,Card shuffle!,¡Mezcla de cartas!,Les cartes changent !,Troca de cartas!
+COMBAT_BAT_REMEMBER,Follow the symbols on the cards,Sigue los símbolos de las cartas,Suis les symboles sur les cartes,Observe os símbolos nas cartas
+COMBAT_MUFASA_ROAR,Mufasa is here!,¡Llegó Mufasa!,Mufasa est arrivé !,Mufasa chegou!
+COMBAT_MUFASA_BREAK,He is changing the fight!,¡Va a cambiar el combate!,Il transforme le combat !,Ele vai mudar o combate!
+COMBAT_THREE_CARDS,Three cards remain!,¡Quedan tres cartas!,Il reste trois cartes !,Agora são três!
+COMBAT_TRY_NEXT,Try the next move!,¡Prueba otro movimiento!,Essaie un autre mouvement !,Na próxima!
+COMBAT_PAIR_FEEDBACK,%s versus %s,%s contra %s,%s contre %s,%s contra %s
+COMBAT_DRAW_SAFE,Nobody lost a heart,Nadie perdió un corazón,Personne ne perd de cœur,Ninguém perdeu vida
+COMBAT_BAT_INVERTED,The bat reversed the moves!,¡El murciélago invirtió los golpes!,La chauve-souris inverse les coups !,O morcego inverteu os golpes!
+COMBAT_DEFEAT_ENCOURAGE,Watch your opponent and try another move,Observa al oponente y prueba otro movimiento,Observe ton adversaire et essaie un autre mouvement,Observe o adversário e tente outra ação
+COMBAT_NEXT_CHALLENGER,Get ready for the next opponent,Prepárate para el siguiente oponente,Prépare-toi pour le prochain adversaire,Prepare-se para o próximo adversário
+COMBAT_END_VICTORY,You won the combat!,¡Ganaste el combate!,Tu as gagné le combat !,Você venceu o combate!
+COMBAT_END_DEFEAT,Shall we try again?,¿Lo intentamos de nuevo?,On réessaie ?,Vamos tentar de novo?
+COMBAT_END_CELEBRATE,You beat all five opponents!,¡Superaste a los cinco oponentes!,Tu as vaincu les cinq adversaires !,Você superou os cinco adversários!
+COMBAT_PROGRESS_FEEDBACK,Opponents beaten: %d / 5,Oponentes vencidos: %d / 5,Adversaires vaincus : %d / 5,Adversários vencidos: %d / 5
+COMBAT_PLAY_AGAIN,Play again,Jugar de nuevo,Rejouer,Jogar de novo

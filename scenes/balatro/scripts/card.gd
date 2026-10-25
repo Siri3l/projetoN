@@ -51,21 +51,22 @@ func setup_card_contents():
 	movement_image.position = Vector2(10, 10)
 	movement_image.size = Vector2(
 		size.x - 20,
-		size.y - 60
+		size.y - 90
 	)
 
 	movement_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	movement_name.position = Vector2(
 		10,
-		size.y - 45
+		size.y - 75
 	)
 	movement_name.size = Vector2(
 		size.x - 20,
-		35
+		65
 	)
 func reset_shadow():
-	shadow.position = original_shadow_position
-	shadow.size = original_shadow_size
+	shadow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shadow.offset_top = 24
+	shadow.offset_bottom = 24
 func setup_movement():
 	var game = get_tree().current_scene
 
@@ -134,7 +135,7 @@ func return_to_hand():
 	locked = false
 	current_slot = null
 
-	var hand = get_tree().current_scene.get_node("Hand")
+	var hand = get_tree().current_scene.get_node("Timeline/Hand")
 
 	reparent(hand, false)
 
@@ -176,7 +177,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
 func _on_mouse_entered() -> void:
-	if locked:
+	if locked or not get_tree().current_scene.can_play:
 		return
 
 	if tween_hover and tween_hover.is_running():
@@ -266,11 +267,15 @@ func place_card_in_slot(card, slot):
 
 	print("[CardLayer] Carta fixada:", card.name, "->", slot.name)
 func is_mouse_over_hand() -> bool:
-	var hand = get_tree().current_scene.get_node("Hand")
+	var hand = get_tree().current_scene.get_node("Timeline/Hand")
 	var rect = Rect2(hand.global_position, hand.size)
 
 	return rect.has_point(get_global_mouse_position())
 func remove_from_slot():
+	if not get_tree().current_scene.can_play:
+		return
+	if tween_handle and tween_handle.is_running():
+		tween_handle.kill()
 	print("[Card] Removendo do slot:", name)
 
 	if current_slot != null:
@@ -295,6 +300,40 @@ func remove_from_slot():
 	get_tree().current_scene.organize_hand()
 
 	print("[Card] Voltou para a mão:", name)
+
+
+func show_feedback(correct: bool) -> void:
+	clear_feedback()
+	var border := Panel.new()
+	border.name = "FeedbackBorder"
+	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(border)
+	border.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color.TRANSPARENT
+	style.border_color = Color("#24945c") if correct else Color("#d84343")
+	style.set_border_width_all(6)
+	style.set_corner_radius_all(10)
+	border.add_theme_stylebox_override("panel", style)
+	var badge := Label.new()
+	border.add_child(badge)
+	badge.position = Vector2(size.x - 36, 4)
+	badge.size = Vector2(32, 32)
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	badge.text = "✓" if correct else "×"
+	badge.add_theme_font_size_override("font_size", 26)
+	badge.add_theme_color_override("font_color", Color.WHITE)
+	var badge_style := StyleBoxFlat.new()
+	badge_style.bg_color = style.border_color
+	badge_style.set_corner_radius_all(8)
+	badge.add_theme_stylebox_override("normal", badge_style)
+
+
+func clear_feedback() -> void:
+	var border := get_node_or_null("FeedbackBorder")
+	if border:
+		remove_child(border)
+		border.queue_free()
 func resize_contents_to_card():
 	card_texture.position = Vector2.ZERO
 	card_texture.size = size
@@ -302,17 +341,17 @@ func resize_contents_to_card():
 	movement_image.position = Vector2(10, 10)
 	movement_image.size = Vector2(
 		size.x - 20,
-		size.y - 60
+		size.y - 90
 	)
 
 	movement_name.position = Vector2(
 		10,
-		size.y - 45
+		size.y - 75
 	)
 
 	movement_name.size = Vector2(
 		size.x - 20,
-		35
+		65
 	)
 
 	shadow.position.y = size.y - 5

@@ -2,6 +2,7 @@ extends Control
 
 
 func _ready():
+	UISounds.connect_buttons(self)
 	print("[Vitória] Tela de vitória carregada.")
 
 

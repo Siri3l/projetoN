@@ -8,6 +8,12 @@ var enemy_max_health := 3
 
 var combat_finished := false
 var round_processing := false
+var presentation: Control
+var boss_intro_done := false
+var last_round: Dictionary = {}
+signal round_prepared(snapshot: Dictionary)
+signal round_resolved(result: String)
+signal enemy_ready(index: int)
 
 var current_enemy_index := 0
 var rounds_against_enemy := 0
@@ -51,7 +57,13 @@ var enemy_name_keys := [
 
 
 func _ready():
+	presentation = preload("res://scenes/combat/combat_presentation.gd").new()
+	presentation.name = "CombatPresentation"
+	add_child(presentation)
+	move_child(presentation, 1)
+	presentation.build(self)
 	UISounds.connect_buttons(self)
+	CharacterData.apply_to_player($Arena/PlayerArea/Player)
 	
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
@@ -72,13 +84,32 @@ func _ready():
 	update_health()
 
 	print("[Combate] Adversário: ", enemy_name_keys[current_enemy_index])
+	_start_enemy_entry()
+
+
+func _start_enemy_entry() -> void:
+	round_processing = true
+	var expected_index := current_enemy_index
+	await presentation.enemy_intro(current_enemy_index)
+	if current_enemy_index != expected_index:
+		return
+	if current_enemy_index == 4:
+		boss_intro_done = true
+		setup_enemy_controls()
+	round_processing = false
+	presentation.ready_for_choice()
+	enemy_ready.emit(current_enemy_index)
 
 
 func choose_action(player_action: String):
 	if combat_finished or round_processing:
 		return
+	var permitted: Array = rps_actions if current_enemy_index == 4 else actions
+	if not permitted.has(player_action):
+		return
 
 	round_processing = true
+	presentation.set_cards_locked(true, player_action)
 
 	var enemy_action: String
 
@@ -117,6 +148,10 @@ func choose_action(player_action: String):
 	print("[Combate] Adversário: ", enemy_action)
 
 	var result := check_result(player_action, enemy_action)
+	# Keep the existing rules: the result is fixed before the central clash.
+	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "applied": false}
+	round_prepared.emit(last_round.duplicate())
+	await presentation.play_contact(player_action, enemy_action)
 
 	match result:
 		"vitoria":
@@ -130,13 +165,16 @@ func choose_action(player_action: String):
 		_:
 			$Arena/ResultLabel.text = tr("COMBAT_ROUND_DRAW")
 
-	update_health()
+	last_round["applied"] = true
+	update_health(true)
+	round_resolved.emit(result)
+	await presentation.play_result(result, player_action, enemy_action)
 
 	if player_health <= 0:
 		combat_finished = true
 		$Arena/ResultLabel.text = tr("COMBAT_PLAYER_DEFEATED")
 
-		await get_tree().create_timer(1.0).timeout
+		await presentation.announce("COMBAT_TRY_NEXT", "COMBAT_DEFEAT_ENCOURAGE", presentation.LOSE)
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_defeat_screen.tscn"
 		)
@@ -151,11 +189,14 @@ func choose_action(player_action: String):
 			tr("COMBAT_ENEMY_DEFEATED") % [defeated_enemy]
 		)
 
-		await get_tree().create_timer(1.0).timeout
+		await presentation.announce(tr("COMBAT_ENEMY_DEFEATED") % defeated_enemy, "COMBAT_NEXT_CHALLENGER", presentation.WIN)
 		advance_enemy()
 		return
 
+	if current_enemy_index == 3:
+		await presentation.shuffle_cards()
 	round_processing = false
+	presentation.ready_for_choice()
 
 
 func update_enemy_visual():
@@ -170,19 +211,21 @@ func update_enemy_visual():
 	$Arena/EnemyArea/EnemyVisual.texture = (
 		enemy_textures[current_enemy_index]
 	)
+	presentation.set_enemy(current_enemy_index)
 
 func advance_enemy():
 	if current_enemy_index >= enemy_name_keys.size() - 1:
 		combat_finished = true
 		$Arena/ResultLabel.text = tr("COMBAT_ALL_ENEMIES_DEFEATED")
 
-		await get_tree().create_timer(1.0).timeout
+		await presentation.announce("COMBAT_WIN", "COMBAT_ALL_ENEMIES_DEFEATED", presentation.WIN)
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_victory_screen.tscn"
 		)
 		return
 
 	current_enemy_index += 1
+	boss_intro_done = false
 	GameData.combat_current_enemy_index = current_enemy_index
 	update_enemy_visual()
 	# Recupera a vida do jogador.
@@ -204,27 +247,36 @@ func advance_enemy():
 	setup_enemy_controls()
 	update_health()
 
-	round_processing = false
+	await _start_enemy_entry()
 
 	print("[Combate] Próximo adversário: ", enemy_name_keys[current_enemy_index])
 
 
-func update_health():
+func update_health(animated := false):
 	update_lives(
 		$Arena/PlayerArea/PlayerLives,
-		player_health
+		player_health,
+		animated
 	)
 
 	update_lives(
 		$Arena/EnemyArea/EnemyLives,
-		enemy_health
+		enemy_health,
+		animated
 	)
 
 
-func update_lives(container: HBoxContainer, health: int):
+func update_lives(container: HBoxContainer, health: int, animated := false):
 	for i in range(container.get_child_count()):
 		var heart = container.get_child(i)
-		heart.visible = i < health
+		if i < health:
+			heart.show()
+			heart.scale = Vector2.ONE
+			heart.modulate = Color.WHITE
+		elif animated and heart.visible:
+			presentation.animate_lost_heart(heart)
+		else:
+			heart.hide()
 
 
 func check_result(
@@ -278,6 +330,7 @@ func setup_enemy_controls():
 
 		$CardArea/Cards/BottomRow/EsquivaButton.show()
 		$CardArea/Cards/BottomRow/AgarreButton.show()
+	presentation.configure_actions()
 
 
 func get_enemy_max_health() -> int:
@@ -325,3 +378,13 @@ func _on_back_button_pressed():
 	get_tree().change_scene_to_file(
 		"res://menu/main_menu.tscn"
 	)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		var index: int = event.keycode - KEY_1
+		if index >= 0 and index < presentation.card_order.size():
+			var card = presentation.cards[presentation.card_order[index]]
+			if card.visible and not card.disabled:
+				choose_action(card.action_id)
+				get_viewport().set_input_as_handled()

@@ -17,10 +17,13 @@ func receive_card(new_card):
 	return true
 
 func remove_card():
+	clear_feedback()
 	card = null
 	occupied = false
 	print("[Slot]", name, "liberado.")
 func show_feedback(correct: bool):
+	if is_instance_valid(card):
+		card.show_feedback(correct)
 	if correct:
 		modulate = Color(0.6, 1.0, 0.6)
 		print("[Slot]", name, "CORRETO")
@@ -29,3 +32,5 @@ func show_feedback(correct: bool):
 		print("[Slot]", name, "ERRADO")
 func clear_feedback():
 	modulate = Color.WHITE
+	if is_instance_valid(card):
+		card.clear_feedback()

@@ -5,8 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bvahjm7cd57q2" path="res://assets/flags/es.svg" id="3_jtu7q"]
 [ext_resource type="Texture2D" uid="uid://dc2iffuimk7tt" path="res://assets/flags/fr.svg" id="4_hjxxa"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oto11"]
-load_path = "res://.godot/imported/us.svg-7d631c29f24de2a888d838239092beb0.ctex"
+[ext_resource type="Texture2D" path="res://assets/flags/us.svg" id="5_us"]
 
 [node name="LanguageSettings" type="Control" unique_id=959223084]
 layout_mode = 3
@@ -27,15 +26,19 @@ color = Color(0.7372549, 0.44705883, 0.6039216, 1)
 
 [node name="Settings" type="VBoxContainer" parent="." unique_id=701634681]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -27.0
-offset_right = 27.0
-offset_bottom = 40.0
+offset_left = -230.0
+offset_right = 230.0
+offset_bottom = 290.0
 grow_horizontal = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 18
 script = ExtResource("1_ls0ni")
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -290.0
+mouse_filter = 2
 
 [node name="Title" type="Label" parent="Settings" unique_id=946974630]
 layout_mode = 2
@@ -43,15 +46,26 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "KEY_LANGUAGE"
 horizontal_alignment = 1
+mouse_filter = 2
 
 [node name="Portuguese" type="Button" parent="Settings" unique_id=1617716912]
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Settings/Portuguese" unique_id=393762212]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_right = -16.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16.0
+offset_top = 0.0
+mouse_filter = 2
 
 [node name="Flag" type="TextureRect" parent="Settings/Portuguese/HBoxContainer" unique_id=1931635395]
 custom_minimum_size = Vector2(100, 80)
@@ -59,39 +73,63 @@ layout_mode = 2
 texture = ExtResource("2_acunb")
 expand_mode = 1
 stretch_mode = 5
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Settings/Portuguese/HBoxContainer" unique_id=25224794]
 layout_mode = 2
 text = "KEY_PORTUGUESE"
+mouse_filter = 2
 
 [node name="English" type="Button" parent="Settings" unique_id=1994144879]
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Settings/English" unique_id=972974635]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_right = -16.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16.0
+offset_top = 0.0
+mouse_filter = 2
 
 [node name="Flag" type="TextureRect" parent="Settings/English/HBoxContainer" unique_id=1322496060]
 custom_minimum_size = Vector2(100, 80)
 layout_mode = 2
-texture = SubResource("CompressedTexture2D_oto11")
+texture = ExtResource("5_us")
 expand_mode = 1
 stretch_mode = 5
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Settings/English/HBoxContainer" unique_id=1400127510]
 layout_mode = 2
 text = "KEY_ENGLISH"
+mouse_filter = 2
 
 [node name="Español" type="Button" parent="Settings" unique_id=1811578127]
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Settings/Español" unique_id=1985343417]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_right = -16.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16.0
+offset_top = 0.0
+mouse_filter = 2
 
 [node name="Flag" type="TextureRect" parent="Settings/Español/HBoxContainer" unique_id=1738030624]
 custom_minimum_size = Vector2(100, 80)
@@ -99,19 +137,31 @@ layout_mode = 2
 texture = ExtResource("3_jtu7q")
 expand_mode = 1
 stretch_mode = 5
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Settings/Español/HBoxContainer" unique_id=1561083857]
 layout_mode = 2
 text = "KEY_ESPANOL"
+mouse_filter = 2
 
 [node name="Français" type="Button" parent="Settings" unique_id=57336388]
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Settings/Français" unique_id=815287705]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_right = -16.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16.0
+offset_top = 0.0
+mouse_filter = 2
 
 [node name="Flag" type="TextureRect" parent="Settings/Français/HBoxContainer" unique_id=1919584153]
 custom_minimum_size = Vector2(100, 80)
@@ -119,11 +169,14 @@ layout_mode = 2
 texture = ExtResource("4_hjxxa")
 expand_mode = 1
 stretch_mode = 5
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Settings/Français/HBoxContainer" unique_id=676062244]
 layout_mode = 2
 text = "KEY_FRANCE"
+mouse_filter = 2
 
 [node name="Back" type="Button" parent="Settings" unique_id=1454922945]
 layout_mode = 2
 text = "KEY_BACK"
+custom_minimum_size = Vector2(0, 56)

@@ -71,11 +71,11 @@ shader_parameter/inset = 0.0
 
 [sub_resource type="Environment" id="Environment_46hvu"]
 background_mode = 3
-tonemap_mode = 3
-tonemap_exposure = 0.7
-glow_enabled = true
+tonemap_mode = 0
+tonemap_exposure = 1.0
+glow_enabled = false
 glow_hdr_threshold = 1.3
-adjustment_enabled = true
+adjustment_enabled = false
 adjustment_contrast = 1.2
 adjustment_saturation = 1.45
 
@@ -108,12 +108,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Professora" type="Node2D" parent="." unique_id=174204337]
 
 [node name="CharacterPanel" type="Panel" parent="Professora" unique_id=1009281706]
-offset_right = 180.0
-offset_bottom = 220.0
+offset_right = 204.0
+offset_bottom = 236.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 24.0
+offset_top = 16.0
 
 [node name="Panel" type="Panel" parent="Professora/CharacterPanel" unique_id=513704569]
 custom_minimum_size = Vector2(180, 220)
@@ -128,20 +137,31 @@ scale = Vector2(0.46551725, 0.46551725)
 texture = ExtResource("3_4q1t2")
 
 [node name="DialogPanel" type="Label" parent="Professora" unique_id=1074935727]
-offset_left = 200.0
-offset_top = 20.0
-offset_right = 900.0
-offset_bottom = 200.0
+offset_left = 224.0
+offset_top = 24.0
+offset_right = 1128.0
+offset_bottom = 224.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_i5pyq")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
 
 [node name="TitleLabel" type="Label" parent="Professora/DialogPanel" unique_id=2115932226]
-layout_mode = 0
-offset_left = 15.0
+layout_mode = 1
+offset_left = 16.0
 offset_top = 10.0
-offset_right = 685.0
-offset_bottom = 50.0
+offset_right = -16.0
+offset_bottom = 52.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 horizontal_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
 
 [node name="MovementContainer" type="HBoxContainer" parent="Professora/DialogPanel" unique_id=1656705848]
 layout_mode = 1
@@ -158,75 +178,92 @@ theme_override_constants/separation = 15
 alignment = 1
 
 [node name="VoicePlayer" type="AudioStreamPlayer2D" parent="Professora" unique_id=36732618]
+bus = &"SFX"
 
 [node name="Timeline" type="Control" parent="." unique_id=50428576]
-anchors_preset = 0
-offset_left = 100.0
-offset_top = 202.0
-offset_right = 140.0
-offset_bottom = 242.0
+anchors_preset = -1
+offset_left = 24.0
+offset_top = 252.0
+offset_right = -24.0
+offset_bottom = 672.0
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Timeline" unique_id=905566967]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 170.0
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 0.0
+alignment = 1
+theme_override_constants/separation = 16
 
 [node name="Slot1" type="Panel" parent="Timeline/HBoxContainer" unique_id=2135396398 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Slot2" type="Panel" parent="Timeline/HBoxContainer" unique_id=586694629 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Slot3" type="Panel" parent="Timeline/HBoxContainer" unique_id=712508998 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Slot4" type="Panel" parent="Timeline/HBoxContainer" unique_id=1898147618 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Slot5" type="Panel" parent="Timeline/HBoxContainer" unique_id=137941555 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Slot6" type="Panel" parent="Timeline/HBoxContainer" unique_id=1294625103 groups=["movement_slots"]]
-custom_minimum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(150, 170)
 layout_mode = 2
 script = ExtResource("3_33c86")
 
 [node name="Hand" type="Control" parent="Timeline" unique_id=478487300]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = 248.0
-offset_right = 950.0
-offset_bottom = 288.0
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 190.0
+offset_right = 0.0
+offset_bottom = 397.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CardLayer" type="Control" parent="." unique_id=1043750268]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 100.0
-offset_top = 202.0
-offset_right = 100.0
-offset_bottom = 202.0
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+anchor_left = 0
+anchor_top = 0
 
 [node name="DestroyArea" type="Panel" parent="." unique_id=2057380751]
 visible = false
@@ -358,14 +395,6 @@ expand_mode = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2015363859]
 environment = SubResource("Environment_46hvu")
 
-[node name="Verificar" type="Button" parent="." unique_id=1161040747]
-layout_mode = 0
-offset_left = 902.0
-offset_top = 167.0
-offset_right = 910.0
-offset_bottom = 175.0
-text = "KEY_CHECK"
-
 [node name="VictoryAnimation" type="Control" parent="." unique_id=931689162]
 visible = false
 layout_mode = 1
@@ -406,14 +435,18 @@ grow_vertical = 2
 text = "KEY_CONTINUE"
 
 [node name="BackButton" type="Button" parent="." unique_id=502216673]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 550.0
-offset_right = 174.0
-offset_bottom = 581.0
+layout_mode = 1
+offset_left = 24.0
+offset_top = -60.0
+offset_right = 264.0
+offset_bottom = -12.0
 text = "KEY_BACK_TO_MENU"
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
 
 [connection signal="area_entered" from="DestroyArea/Area2D" to="DestroyArea" method="_on_area_2d_area_entered"]
 [connection signal="pressed" from="DrawBtn" to="DrawnCards" method="_on_draw_btn_pressed"]
-[connection signal="pressed" from="Verificar" to="." method="_on_verificar_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

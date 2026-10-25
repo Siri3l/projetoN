@@ -92,7 +92,11 @@ func _load_current_settings() -> void:
 	)
 
 	var current_size := DisplayServer.window_get_size()
-	var selected_index := 0
+	var selected_index := resolutions.find(current_size)
+	if selected_index == -1:
+		resolutions.append(current_size)
+		resolution_option.add_item("%d x %d" % [current_size.x, current_size.y])
+		selected_index = resolutions.size() - 1
 
 	for i in range(resolutions.size()):
 		if resolutions[i] == current_size:
@@ -100,6 +104,7 @@ func _load_current_settings() -> void:
 			break
 
 	resolution_option.select(selected_index)
+	resolution_option.disabled = fullscreen_check.button_pressed
 
 
 # =========================================================
@@ -136,6 +141,7 @@ func _center_window() -> void:
 # =========================================================
 
 func _on_fullscreen_toggled(enabled: bool) -> void:
+	resolution_option.disabled = enabled
 	if enabled:
 		DisplayServer.window_set_mode(
 			DisplayServer.WINDOW_MODE_FULLSCREEN

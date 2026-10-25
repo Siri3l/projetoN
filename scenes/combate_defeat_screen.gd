@@ -2,6 +2,12 @@
 extends Control
 
 func _ready():
+	var ending := preload("res://scenes/combat/ending_presentation.gd").new()
+	ending.name = "EndingPresentation"
+	add_child(ending)
+	move_child(ending, 0)
+	ending.build(self, false)
+	UISounds.connect_buttons(self)
 	print("[Combate] Tela de derrota exibida.")
 
 func _on_retry_button_pressed():

@@ -37,6 +37,7 @@ func _ready():
 	print("[CharacterCreator] Iniciando...")
 
 	CharacterData.apply_to_player(player)
+	hair_index = player.hair_index
 	print("[CharacterCreator] Personagem salvo aplicado.")
 
 	create_skin_buttons()
@@ -52,6 +53,7 @@ func _ready():
 	hair_next.pressed.connect(next_hair)
 
 	update_hair_interface()
+	UISounds.connect_buttons(self)
 
 	print("[CharacterCreator] Interface pronta.")
 	print("[CharacterCreator] Pele:", player.skin_index)
@@ -62,6 +64,12 @@ func _ready():
 	print("[CharacterCreator] Camisa:", player.shirt_index)
 	print("[CharacterCreator] Calça:", player.pants_index)
 	print("[CharacterCreator] Sapato:", player.shoe_index)
+	# Preserve the original controls and node paths while presenting a simpler UI.
+	$MainContainer.hide()
+	$CustomizationPanel.hide()
+	var kids_ui := preload("res://character/kids_customization.gd").new()
+	kids_ui.name = "KidsCustomization"
+	add_child(kids_ui)
 
 func get_available_hair_styles() -> Array[int]:
 	var available: Array[int] = []
@@ -261,6 +269,10 @@ func randomize_character():
 
 	player.change_skin(skin_index)
 
+	var available := get_available_hair_styles()
+	if not available.is_empty():
+		change_hair(available.pick_random())
+	change_hair_color(randi_range(0, hair_colors.size() - 1))
 	print("[CharacterCreator] Pele aleatória:", skin_index)
 
 func _on_save_pressed():

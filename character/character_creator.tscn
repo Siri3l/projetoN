@@ -24,16 +24,25 @@ grow_vertical = 2
 
 [node name="CustomizationPanel" type="PanelContainer" parent="." unique_id=1787603884]
 custom_minimum_size = Vector2(100, 160)
-layout_mode = 0
-offset_left = 720.0
-offset_top = 7.0
-offset_right = 990.0
-offset_bottom = 205.0
+layout_mode = 1
+offset_left = 610.0
+offset_top = 24.0
+offset_right = 1110.0
+offset_bottom = 674.0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qlvcf")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
 
 [node name="CustomizationMargin" type="MarginContainer" parent="CustomizationPanel" unique_id=745267700]
 layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
 
 [node name="GridContainer" type="GridContainer" parent="CustomizationPanel/CustomizationMargin" unique_id=397447813]
 visible = false
@@ -83,10 +92,11 @@ text = ">"
 
 [node name="HairColorGrid" type="GridContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/HairSection" unique_id=1270351441]
 layout_mode = 2
-columns = 4
+columns = 7
 
 [node name="FaceSection" type="VBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid" unique_id=704551820]
 layout_mode = 2
+visible = false
 
 [node name="EyesTitle" type="Label" parent="CustomizationPanel/CustomizationMargin/SkinGrid/FaceSection" unique_id=130810631]
 layout_mode = 2
@@ -114,6 +124,7 @@ layout_mode = 2
 
 [node name="ClothesSection" type="VBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid" unique_id=576375944]
 layout_mode = 2
+visible = false
 
 [node name="ShirtRow" type="HBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/ClothesSection" unique_id=1408386676]
 layout_mode = 2
@@ -124,37 +135,56 @@ layout_mode = 2
 [node name="ShoesRow" type="HBoxContainer" parent="CustomizationPanel/CustomizationMargin/SkinGrid/ClothesSection" unique_id=1099161239]
 layout_mode = 2
 
-[node name="MainContainer" type="HBoxContainer" parent="." unique_id=1901886215]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1901886215]
+layout_mode = 1
+offset_right = 572.0
+offset_bottom = 674.0
 alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 32.0
+offset_top = 24.0
+theme_override_constants/separation = 12
 
 [node name="PreviewPanel" type="PanelContainer" parent="MainContainer" unique_id=1002941811]
 layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 470)
 
 [node name="PreviewCenter" type="CenterContainer" parent="MainContainer/PreviewPanel" unique_id=1404104313]
 layout_mode = 2
 
 [node name="PreviewArea" type="Control" parent="MainContainer/PreviewPanel/PreviewCenter" unique_id=725232328]
 layout_mode = 2
+custom_minimum_size = Vector2(480, 450)
 
 [node name="Sprite2D" type="Sprite2D" parent="MainContainer/PreviewPanel/PreviewCenter/PreviewArea" unique_id=1468990943]
 
 [node name="Player" parent="MainContainer/PreviewPanel/PreviewCenter/PreviewArea" unique_id=456309838 instance=ExtResource("1_id8va")]
-position = Vector2(265.99997, 179)
+position = Vector2(150, 130)
 
 [node name="ActionBar" type="HBoxContainer" parent="MainContainer" unique_id=624597464]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
 
 [node name="RandomButton" type="Button" parent="MainContainer/ActionBar" unique_id=287979401]
 layout_mode = 2
 text = "KEY_RANDOM"
+custom_minimum_size = Vector2(150, 56)
+size_flags_horizontal = 3
 
 [node name="SaveButton" type="Button" parent="MainContainer/ActionBar" unique_id=1955277419]
 layout_mode = 2
 text = "KEY_SAVE"
+custom_minimum_size = Vector2(150, 56)
+size_flags_horizontal = 3
 
 [node name="BackButton" type="Button" parent="MainContainer/ActionBar" unique_id=378438783]
 layout_mode = 2
 text = "KEY_BACK"
+custom_minimum_size = Vector2(150, 56)
+size_flags_horizontal = 3

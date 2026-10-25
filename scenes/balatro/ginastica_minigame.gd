@@ -3,6 +3,7 @@ extends Control
 var sequence: Array[String] = []
 var endless_mode := false
 var challenge_levels := [
+	2,
 	3,
 	4,
 	5,
@@ -11,6 +12,11 @@ var challenge_levels := [
 
 var current_level := 0
 var can_play := false
+enum Phase { TEACHING, ARRANGING, CHECKING, PERFORMING, JUDGING, COMPLETE }
+var phase := Phase.TEACHING
+signal phase_changed(next_phase: int)
+var presentation: Control
+var judges: Control
 
 var movements := {
 "cambalhota": {
@@ -62,8 +68,8 @@ var movements := {
 		"image": "res://character/movimentos/ponte.png"
 	},
 
-	"MOVEMENT_PARADA_TRES_APOIOS": {
-		"name": "Parada de três apoios",
+	"parada_tres_apoios": {
+		"name": "MOVEMENT_PARADA_TRES_APOIOS",
 		"emoji": "🙃",
 		"audio": "res://audio/professora/parada_tres_apoios.ogg",
 		"image": "res://character/movimentos/paratresapoio.png"
@@ -93,6 +99,12 @@ var card_scene = preload("res://scenes/balatro/card.tscn")
 static var start_endless := false
 
 func _ready():
+	presentation = preload("res://scenes/balatro/gym_presentation.gd").new()
+	presentation.name = "Presentation"
+	add_child(presentation)
+	judges = preload("res://scenes/balatro/gym_judges.gd").new()
+	judges.name = "Judges"
+	add_child(judges)
 	endless_mode = GameData.endless_mode
 	GameData.endless_mode = false
 
@@ -102,7 +114,7 @@ func _ready():
 	generate_new_sequence()
 
 func generate_new_sequence():
-	can_play = false
+	_set_phase(Phase.TEACHING)
 	sequence.clear()
 
 	setup_slots()
@@ -126,7 +138,8 @@ func generate_new_sequence():
 	await setup_hand()
 	await reveal_hand()
 
-	can_play = true
+	_set_phase(Phase.ARRANGING)
+	clear_movement_display()
 
 	print("[Desafio] Jogador pode jogar.")
 
@@ -214,7 +227,7 @@ func organize_hand():
 
 	var card_width: float = available_cards[0].size.x
 	var hand_width: float = $Timeline/Hand.size.x
-	var overlap: float = 35.0
+	var overlap: float = -16.0
 
 	var total_width: float = card_width
 
@@ -238,46 +251,59 @@ func organize_hand():
 	print("[Hand] Cartas organizadas:", available_cards.size())
 
 func check_sequence():
+	if not can_play or phase != Phase.ARRANGING:
+		return
 	var slots = $Timeline/HBoxContainer.get_children()
+	for i in sequence.size():
+		if not slots[i].occupied:
+			return
+	_set_phase(Phase.CHECKING)
+	# Wait for the last card to arrive before showing its border and marker.
+	await get_tree().create_timer(.3).timeout
 	var all_correct := true
-
 	for i in sequence.size():
 		var slot = slots[i]
-
-		if not slot.occupied:
-			print("[Sequência] Ainda faltam cartas.")
+		if not slot.occupied or not is_instance_valid(slot.card):
+			_set_phase(Phase.ARRANGING)
 			return
-
 		var correct: bool = slot.card.movement_id == sequence[i]
-
 		slot.show_feedback(correct)
-
-		if not correct:
-			all_correct = false
-
-	if all_correct:
-		print("[Sequência] CORRETA!")
-
-		$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_CORRECT")
-
-		await get_tree().create_timer(2.0).timeout
-
-		clear_slots()
-
-		if current_level < challenge_levels.size() - 1:
-			current_level += 1
-			await generate_new_sequence()
-
-		elif endless_mode:
-			print("[Endless] Novo desafio.")
-			await generate_new_sequence()
-
-		else:
-			print("[Desafio] TODOS OS NÍVEIS CONCLUÍDOS!")
-			can_play = false
-			get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+		all_correct = all_correct and correct
+	if not all_correct:
+		$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_RETRY")
+		_set_phase(Phase.ARRANGING)
+		return
+	$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_CORRECT")
+	await get_tree().create_timer(.85).timeout
+	_set_phase(Phase.PERFORMING)
+	_set_editing_visible(false)
+	await presentation.present(sequence, movements)
+	_set_editing_visible(true)
+	$Professora.hide()
+	_set_phase(Phase.JUDGING)
+	await judges.react()
+	$Professora.show()
+	_set_phase(Phase.COMPLETE)
+	clear_slots()
+	if current_level < challenge_levels.size() - 1:
+		current_level += 1
+		generate_new_sequence()
+	elif endless_mode:
+		generate_new_sequence()
 	else:
-		print("[Sequência] ERRADA!")
+		get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+
+
+func _set_phase(next_phase: int) -> void:
+	phase = next_phase
+	can_play = phase == Phase.ARRANGING
+	phase_changed.emit(phase)
+
+
+func _set_editing_visible(enabled: bool) -> void:
+	for node in [$Professora, $Timeline, $CardLayer, $BackButton]:
+		node.visible = enabled
+
 func select_card(card):
 	if not can_play:
 		return
@@ -300,6 +326,12 @@ func place_card_in_slot(card, slot):
 	if not slot.receive_card(card):
 		return
 
+	if card.tween_hover and card.tween_hover.is_running():
+		card.tween_hover.kill()
+	if card.tween_rot and card.tween_rot.is_running():
+		card.tween_rot.kill()
+	card.card_texture.material.set_shader_parameter("x_rot", 0.0)
+	card.card_texture.material.set_shader_parameter("y_rot", 0.0)
 	card.current_slot = slot
 	card.locked = true
 
@@ -310,13 +342,16 @@ func place_card_in_slot(card, slot):
 
 	card.reparent(card_layer, true)
 
-	card.size = target_size
 	card.custom_minimum_size = target_size
+	card.size = target_size
+	card.setup_card_contents()
+	card.reset_shadow()
 	card.scale = Vector2.ONE
 	card.rotation = 0.0
 	card.z_index = 10
 
-	var tween := create_tween()
+	card.tween_handle = create_tween()
+	var tween: Tween = card.tween_handle
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_BACK)
 
@@ -335,8 +370,8 @@ func place_card_in_slot(card, slot):
 		"| Destino:",
 		target_position
 	)
-
-func _on_verificar_pressed() -> void:
+	organize_hand()
+	# Partial hands are ignored; the last occupied slot starts a single check.
 	check_sequence()
 
 
@@ -366,6 +401,7 @@ func add_movement_display(movement_id: String):
 
 	var image := TextureRect.new()
 	image.custom_minimum_size = Vector2(120, 80)
+	image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
@@ -385,10 +421,11 @@ func add_movement_display(movement_id: String):
 	if ResourceLoader.exists(audio_path):
 		player.stream = load(audio_path)
 		player.play()
+		await player.finished
+	else:
+		await get_tree().create_timer(1.0).timeout
 
 	print("[Professora] Falando:", movement["name"])
-
-	await player.finished
 
 	await get_tree().create_timer(0.5).timeout
 func setup_hand():
@@ -397,7 +434,9 @@ func setup_hand():
 
 	await get_tree().process_frame
 
-	for movement_id in sequence:
+	var shuffled_sequence := sequence.duplicate()
+	shuffled_sequence.shuffle()
+	for movement_id in shuffled_sequence:
 		var new_card = card_scene.instantiate()
 		new_card.movement_id = movement_id
 		$Timeline/Hand.add_child(new_card)

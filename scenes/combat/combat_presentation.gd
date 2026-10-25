@@ -1,0 +1,521 @@
+extends Control
+
+signal stage_changed(stage: String)
+signal impact_reached
+
+const INK := Color("#26374b")
+const WIN := Color("#27865e")
+const LOSE := Color("#c65d60")
+const DRAW := Color("#a37b2d")
+const POSITIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg")
+const NEGATIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
+const LEVEL_UP := preload("res://audio/ui/level_up.ogg")
+
+var game: Control
+var cards: Array = []
+var card_order: Array[int] = [0, 1, 2, 3, 4]
+var hero: Node2D
+var enemy: Sprite2D
+var hero_home: Vector2
+var enemy_home: Vector2
+var enemy_scale: Vector2
+var overlay: Control
+var status_panel: Panel
+var status_title: Label
+var status_detail: Label
+var hint: Label
+var progress: Label
+var duel: Control
+var your_choice: TextureRect
+var their_choice: TextureRect
+var cue: Label
+var audio: AudioStreamPlayer
+var current_stage := "intro"
+var idle_time := 0.0
+var pulse := 0.0
+var hero_pose: Array = [0, 0, 0, 0, 0, 0, 0]
+
+
+func build(controller: Control) -> void:
+	game = controller
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero = game.get_node("Arena/PlayerArea/Player")
+	enemy = game.get_node("Arena/EnemyArea/EnemyVisual")
+	overlay = Control.new()
+	overlay.name = "CombatFeedback"
+	game.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.z_index = 20
+	var card_tray := Control.new()
+	card_tray.name = "ActionCards"
+	overlay.add_child(card_tray)
+	card_tray.position = Vector2(24, 540)
+	card_tray.size = Vector2(1104, 164)
+	card_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in range(5):
+		var card := preload("res://scenes/combat/action_card.gd").new()
+		card.name = "ActionCard%d" % (i + 1)
+		card_tray.add_child(card)
+		card.pressed.connect(func(): game.choose_action(card.action_id))
+		cards.append(card)
+	var instruction := label(overlay, Rect2(24, 490, 1104, 40), "KEY_CHOOSE_YOUR_MOVEMENT", 23)
+	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progress = label(overlay, Rect2(450, 24, 252, 48), "", 24)
+	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint = label(overlay, Rect2(48, 451, 1056, 40), "", 18)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_panel = Panel.new()
+	overlay.add_child(status_panel)
+	status_panel.position = Vector2(366, 248)
+	status_panel.size = Vector2(420, 114)
+	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status_panel.add_theme_stylebox_override("panel", box(Color("#fffdfa"), Color("#d8caa9")))
+	status_title = label(status_panel, Rect2(10, 6, 400, 49), "COMBAT_RESULT", 25)
+	status_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_detail = label(status_panel, Rect2(16, 56, 388, 50), "COMBAT_WATCH_OPPONENT", 17)
+	status_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	duel = Control.new()
+	overlay.add_child(duel)
+	duel.position = Vector2(400, 104)
+	duel.size = Vector2(352, 106)
+	duel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	your_choice = icon(duel, Rect2(24, 8, 72, 72), "soco")
+	their_choice = icon(duel, Rect2(256, 8, 72, 72), "soco")
+	var vs := label(duel, Rect2(126, 20, 100, 48), "VS", 28)
+	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label(duel, Rect2(0, 79, 120, 28), "COMBAT_YOU", 16).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label(duel, Rect2(204, 79, 176, 28), "COMBAT_OPPONENT", 16).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	duel.hide()
+	cue = label(overlay, Rect2(546, 249, 60, 66), "", 32)
+	cue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cue.hide()
+	audio = AudioStreamPlayer.new()
+	audio.bus = "SFX"
+	audio.volume_db = -12
+	add_child(audio)
+	_layout()
+	queue_redraw()
+
+
+func box(color: Color, outline := Color.TRANSPARENT) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = outline
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(20)
+	return style
+
+
+func label(parent: Node, rect: Rect2, text_key: String, font_size: int) -> Label:
+	var node := Label.new()
+	parent.add_child(node)
+	node.position = rect.position
+	node.size = rect.size
+	node.text = text_key
+	node.add_theme_font_size_override("font_size", font_size)
+	node.add_theme_color_override("font_color", INK)
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+
+func icon(parent: Node, rect: Rect2, action: String) -> TextureRect:
+	var node := TextureRect.new()
+	parent.add_child(node)
+	node.position = rect.position
+	node.size = rect.size
+	node.texture = load("res://assets/combat/%s.svg" % action)
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+
+func rect(node: Control, bounds: Rect2) -> void:
+	node.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	node.position = bounds.position
+	node.size = bounds.size
+
+
+func _layout() -> void:
+	game.get_node("Background").color = Color("#fff6e6")
+	var top := game.get_node("TopBar") as HBoxContainer
+	top.custom_minimum_size.y = 60
+	rect(top, Rect2(24, 16, 1104, 60))
+	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
+	var back := game.get_node("TopBar/BackButton") as Button
+	back.custom_minimum_size = Vector2(240, 56)
+	back.add_theme_font_size_override("font_size", 20)
+	back.add_theme_color_override("font_color", INK)
+	back.add_theme_color_override("font_hover_color", INK)
+	back.add_theme_color_override("font_pressed_color", INK)
+	back.add_theme_color_override("font_focus_color", INK)
+	back.add_theme_stylebox_override("normal", box(Color("#e8e5dd")))
+	back.add_theme_stylebox_override("hover", box(Color("#dadfdc"), INK))
+	back.add_theme_stylebox_override("pressed", box(Color("#cbd8d1"), INK))
+	rect(game.get_node("Arena"), Rect2(24, 96, 1104, 350))
+	for side in ["PlayerArea", "EnemyArea"]:
+		var area := game.get_node("Arena/" + side) as Control
+		area.custom_minimum_size = Vector2.ZERO
+		rect(area, Rect2(0 if side == "PlayerArea" else 704, 0, 400, 340))
+		var name_label := area.get_node("PlayerName" if side == "PlayerArea" else "EnemyName") as Label
+		rect(name_label, Rect2(0, 0, 400, 38))
+		var hearts := area.get_node("PlayerLives" if side == "PlayerArea" else "EnemyLives") as HBoxContainer
+		rect(hearts, Rect2(84, 42, 232, 32))
+		hearts.alignment = BoxContainer.ALIGNMENT_CENTER
+	hero.position = Vector2(115, 150)
+	hero.scale = Vector2(.30, .30)
+	enemy.position = Vector2(200, 250)
+	hero_home = hero.position
+	enemy_home = enemy.position
+	game.get_node("Arena/EnemyArea/EnemyAction").hide()
+	game.get_node("Arena/ResultLabel").hide()
+	# Retain the original controls and paths for compatibility; the visual cards
+	# forward the same actions to the existing controller.
+	game.get_node("CardArea").hide()
+	for card in cards:
+		card.custom_minimum_size = Vector2(176, 164)
+		card.size = Vector2(176, 164)
+		card.pivot_offset = card.size / 2.0
+		card.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	set_card_order(card_order, false)
+
+
+func configure_actions() -> void:
+	var boss: bool = game.current_enemy_index == 4
+	for i in range(cards.size()):
+		var id: String = game.rps_actions[i] if boss and i < 3 else game.actions[i]
+		cards[i].configure(id, game.action_names[id])
+		if boss and i >= 3 and game.boss_intro_done:
+			cards[i].broken = true
+			cards[i].hide()
+	set_card_order([0, 1, 2] if boss and game.boss_intro_done else [0, 1, 2, 3, 4], false)
+	set_cards_locked(game.round_processing)
+
+
+func set_enemy(index: int) -> void:
+	# The original jellyfish drawing includes white paper. Cut that paper out
+	# at display time so it cannot cover the athlete during a close clash.
+	if index == 0:
+		var cutout := ShaderMaterial.new()
+		cutout.shader = preload("res://scenes/combat/paper_cutout.gdshader")
+		enemy.material = cutout
+	else:
+		enemy.material = null
+	var dimensions := enemy.texture.get_size()
+	var factor: float = minf(190.0 / dimensions.x, 190.0 / dimensions.y)
+	enemy_scale = Vector2.ONE * factor
+	enemy.scale = enemy_scale
+	enemy.rotation = 0
+	enemy.modulate = Color.WHITE
+	enemy.position = enemy_home
+	hero.position = hero_home
+	hero.modulate = Color.WHITE
+	hero.reset_pose()
+	hero_pose = [0, 0, 0, 0, 0, 0, 0]
+	progress.text = "%d / 5" % (index + 1)
+	hint.text = ["COMBAT_HINT_JELLY", "COMBAT_HINT_SNAKE", "COMBAT_HINT_DINO", "COMBAT_HINT_BAT", "COMBAT_HINT_MUFASA"][index]
+	duel.hide()
+	set_status("COMBAT_RESULT", "COMBAT_WATCH_OPPONENT", Color("#c7b987"))
+
+
+func _draw() -> void:
+	box(Color("#f5ead6")).draw(get_canvas_item(), Rect2(24, 96, 1104, 350))
+	draw_set_transform(Vector2(576, 407), 0, Vector2(1, .07))
+	draw_circle(Vector2.ZERO, 480, Color("#d9cbb0"))
+	draw_circle(Vector2.ZERO, 440, Color("#e7dcc7"))
+	draw_set_transform(Vector2.ZERO)
+	if current_stage in ["approach", "windup"]:
+		draw_arc(Vector2(576, 282), 49, -PI / 2, -PI / 2 + TAU * pulse, 48, Color("#cfaa57"), 7, true)
+
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(game):
+		return
+	idle_time += delta
+	if current_stage == "approach":
+		cue.text = str(clampi(3 - int(pulse * 3), 1, 3))
+	if current_stage == "ready":
+		match game.current_enemy_index:
+			0:
+				enemy.position.y = enemy_home.y + sin(idle_time * 2.5) * 6
+				enemy.scale = enemy_scale * Vector2(1 + sin(idle_time * 2.5) * .035, 1 - sin(idle_time * 2.5) * .035)
+			1:
+				enemy.rotation = sin(idle_time * 2.0) * .04
+			2:
+				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.5) * .018)
+			3:
+				enemy.position.y = enemy_home.y - 20 + sin(idle_time * 6.0) * 10
+				enemy.scale.x = enemy_scale.x * (.95 + sin(idle_time * 9.0) * .1)
+			4:
+				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.6) * .025)
+	queue_redraw()
+
+
+func stage(value: String) -> void:
+	current_stage = value
+	stage_changed.emit(value)
+
+
+func set_cards_locked(locked: bool, selected_action := "") -> void:
+	for card in cards:
+		if card.broken:
+			card.set_locked(true)
+			continue
+		card.set_selected(card.action_id == selected_action)
+		card.set_locked(locked, not selected_action.is_empty())
+
+
+func set_status(title_key: String, detail: String, color: Color) -> void:
+	status_panel.show()
+	status_title.text = title_key
+	status_detail.text = detail
+	status_panel.add_theme_stylebox_override("panel", box(color.lightened(.87), color))
+	status_title.add_theme_color_override("font_color", color.darkened(.15))
+	status_panel.pivot_offset = status_panel.size / 2.0
+	status_panel.scale = Vector2(.92, .92)
+	var tween := create_tween()
+	tween.tween_property(status_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func play_sound(stream: AudioStream, pitch := 1.0) -> void:
+	audio.stream = stream
+	audio.pitch_scale = pitch
+	audio.play()
+
+
+func set_card_order(order: Array, animate := true) -> void:
+	card_order.assign(order)
+	var start := (1104.0 - (176 * order.size() + 14 * (order.size() - 1))) / 2.0
+	var tween := create_tween().set_parallel()
+	for i in range(order.size()):
+		var card = cards[order[i]]
+		card.key_label.text = str(i + 1)
+		var target := Vector2(start + i * 190, 0)
+		if animate:
+			tween.tween_property(card, "position", target, .45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		else:
+			card.position = target
+	if animate:
+		await tween.finished
+	else:
+		tween.kill()
+
+
+func shuffle_cards() -> void:
+	stage("shuffle")
+	set_cards_locked(true)
+	set_status("COMBAT_BAT_SHUFFLE", "COMBAT_BAT_REMEMBER", Color("#8b6db3"))
+	var order := card_order.duplicate()
+	order.shuffle()
+	if order == card_order:
+		order.append(order.pop_front())
+	await set_card_order(order)
+
+
+func enemy_intro(index: int) -> void:
+	stage("intro")
+	set_cards_locked(true)
+	enemy.modulate.a = 0
+	enemy.position = enemy_home + Vector2(70, -35 if index == 3 else 0)
+	var entry := create_tween().set_parallel()
+	entry.tween_property(enemy, "modulate:a", 1.0, .35)
+	entry.tween_property(enemy, "position", enemy_home, .5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await entry.finished
+	if index == 3:
+		await shuffle_cards()
+	elif index == 4:
+		stage("boss_break")
+		set_status("COMBAT_MUFASA_ROAR", "COMBAT_MUFASA_BREAK", Color("#bb833b"))
+		play_sound(NEGATIVE, .7)
+		var roar := create_tween()
+		roar.tween_property(enemy, "scale", enemy_scale * 1.18, .22)
+		roar.tween_property(enemy, "scale", enemy_scale, .3)
+		await roar.finished
+		for card in [cards[3], cards[4]]:
+			_shards(card.global_position + card.size / 2.0, card.accent)
+			card.shatter()
+		await get_tree().create_timer(.72).timeout
+		await set_card_order([0, 1, 2])
+		set_status("COMBAT_THREE_CARDS", "COMBAT_HINT_MUFASA", Color("#bb833b"))
+		await get_tree().create_timer(.55).timeout
+
+
+func _shards(center: Vector2, color: Color) -> void:
+	for i in range(8):
+		var shard := Polygon2D.new()
+		overlay.add_child(shard)
+		shard.polygon = PackedVector2Array([Vector2(-16, -12), Vector2(18, -7), Vector2(8, 17), Vector2(-12, 9)])
+		shard.color = color
+		shard.position = center
+		var tween := create_tween().set_parallel()
+		tween.tween_property(shard, "position", center + Vector2((i - 3.5) * 30, 25 + absf(i - 3.5) * 12), .7)
+		tween.tween_property(shard, "rotation", (i - 3.5) * .6, .7)
+		tween.tween_property(shard, "modulate:a", 0.0, .7)
+		tween.chain().tween_callback(shard.queue_free)
+
+
+func play_contact(player_action: String, enemy_action: String) -> void:
+	stage("approach")
+	status_panel.hide()
+	duel.show()
+	your_choice.texture = load("res://assets/combat/%s.svg" % player_action)
+	their_choice.texture = load("res://assets/combat/%s.svg" % enemy_action)
+	cue.text = "COMBAT_READY_CUE"
+	cue.show()
+	pulse = 0
+	var approach := create_tween().set_parallel()
+	approach.tween_property(hero, "position", hero_home + Vector2(280, 0), .65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	approach.tween_property(self, "pulse", 1.0, .65)
+	var target := enemy_home + Vector2(-250, -30 if game.current_enemy_index == 3 else 0)
+	var enemy_track := create_tween()
+	match game.current_enemy_index:
+		0:
+			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125, -50), .3)
+			enemy_track.tween_property(enemy, "position", target, .35)
+		1:
+			for i in range(4):
+				var wave := 0 if i == 3 else (9 if i % 2 == 0 else -9)
+				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-62.5 * (i + 1), wave), .1625)
+		2:
+			for i in range(2):
+				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * i - 62.5, -22), .16)
+				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * (i + 1), 0), .165)
+		3:
+			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-130, -90), .3)
+			enemy_track.tween_property(enemy, "position", target, .35)
+		4:
+			enemy_track.tween_property(enemy, "position", target, .65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await approach.finished
+	if enemy_track.is_running():
+		await enemy_track.finished
+	enemy.position = target
+	await get_tree().process_frame
+	stage("windup")
+	cue.text = "!"
+	var pose := _action_pose(player_action)
+	var attack := create_tween().set_parallel()
+	attack.tween_method(_pose.bind(hero_pose.duplicate(), pose), 0.0, 1.0, .22)
+	hero_pose = pose
+	attack.tween_property(hero, "position:x", hero.position.x + 24, .22)
+	match game.current_enemy_index:
+		0:
+			attack.tween_property(enemy, "scale", enemy_scale * Vector2(1.25, .8), .22)
+		1:
+			attack.tween_property(enemy, "scale", enemy_scale * Vector2(1.25, .8), .22)
+			_ring(hero.global_position + Vector2(85, 125), Color("#78b78d"))
+		2:
+			attack.tween_property(enemy, "rotation", -.18, .22)
+		3:
+			attack.tween_property(enemy, "rotation", -.3, .22)
+		4:
+			attack.tween_property(enemy, "scale", enemy_scale * 1.12, .22)
+	attack.tween_property(enemy, "position:x", enemy.position.x - 30, .22)
+	await attack.finished
+	cue.hide()
+	stage("impact")
+	_burst(Vector2(576, 314))
+	impact_reached.emit()
+
+
+func _action_pose(action: String) -> Array:
+	match action:
+		"soco", "pedra": return [.08, .4, -1.55, 0, 0, 0, 0]
+		"chute": return [-.12, 1.3, -1, 0, -1.35, 0, -10]
+		"defesa", "papel": return [0, 2.3, -2.3, 0, 0, 0, 0]
+		"esquiva": return [-.4, 1.4, -.8, -.15, .15, -30, 25]
+		"agarre", "tesoura": return [.1, -1.1, -1.6, 0, 0, 0, 0]
+	return [0, 0, 0, 0, 0, 0, 0]
+
+
+func _pose(weight: float, from: Array, target: Array) -> void:
+	hero._blend_pose(weight, from, target, "combat")
+
+
+func _burst(center: Vector2) -> void:
+	var burst := icon(overlay, Rect2(center - Vector2(70, 70), Vector2(140, 140)), "burst")
+	burst.pivot_offset = Vector2(70, 70)
+	burst.modulate = Color("#f4cf74")
+	burst.scale = Vector2(.2, .2)
+	var tween := create_tween().set_parallel()
+	tween.tween_property(burst, "scale", Vector2(1.35, 1.35), .35)
+	tween.tween_property(burst, "modulate:a", 0.0, .4)
+	tween.chain().tween_callback(burst.queue_free)
+
+
+func _ring(center: Vector2, color: Color) -> void:
+	var ring := Line2D.new()
+	overlay.add_child(ring)
+	ring.position = center
+	ring.width = 6
+	ring.default_color = color
+	for i in range(33):
+		ring.add_point(Vector2(cos(i * TAU / 32) * 70, sin(i * TAU / 32) * 28))
+	var tween := create_tween().set_parallel()
+	tween.tween_property(ring, "scale", Vector2(.7, 1), .4)
+	tween.tween_property(ring, "modulate:a", 0.0, .5)
+	tween.chain().tween_callback(ring.queue_free)
+
+
+func play_result(result: String, player_action: String, enemy_action: String) -> void:
+	stage("reaction")
+	var victim: Node2D = enemy if result == "vitoria" else hero
+	var reaction := create_tween()
+	if result != "empate":
+		var base := victim.position
+		reaction.tween_property(victim, "modulate", Color("#ef9f9f"), .08)
+		reaction.parallel().tween_property(victim, "position:x", base.x + (18 if victim == enemy else -18), .08)
+		reaction.tween_property(victim, "position:x", base.x - (8 if victim == enemy else -8), .08)
+		reaction.tween_property(victim, "modulate", Color.WHITE, .12)
+	else:
+		reaction.tween_property(hero, "position:x", hero.position.x - 18, .15)
+		reaction.parallel().tween_property(enemy, "position:x", enemy.position.x + 18, .15)
+	await reaction.finished
+	stage("return")
+	var retreat := create_tween().set_parallel()
+	retreat.tween_property(hero, "position", hero_home, .4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	retreat.tween_property(enemy, "position", enemy_home, .4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	retreat.tween_property(enemy, "scale", enemy_scale, .4)
+	retreat.tween_property(enemy, "rotation", 0.0, .4)
+	retreat.tween_method(_pose.bind(hero_pose.duplicate(), [0, 0, 0, 0, 0, 0, 0]), 0.0, 1.0, .3)
+	await retreat.finished
+	hero.reset_pose()
+	hero_pose = [0, 0, 0, 0, 0, 0, 0]
+	stage("feedback")
+	var color := WIN if result == "vitoria" else (LOSE if result == "derrota" else DRAW)
+	var title_key: String = {"vitoria": "COMBAT_WIN", "derrota": "COMBAT_ROUND_LOSE", "empate": "COMBAT_DRAW"}[result]
+	var detail := tr("COMBAT_PAIR_FEEDBACK") % [tr(game.action_names[player_action]), tr(game.action_names[enemy_action])]
+	if result == "empate":
+		detail = tr("COMBAT_DRAW_SAFE")
+	elif game.current_enemy_index == 3:
+		detail = tr("COMBAT_BAT_INVERTED")
+	set_status(title_key, detail, color)
+	for card in cards:
+		if card.selected:
+			card.add_theme_stylebox_override("disabled", card.box(color.lightened(.82), color, 5))
+	play_sound(POSITIVE if result == "vitoria" else (NEGATIVE if result == "derrota" else LEVEL_UP), 1.0 if result != "empate" else .8)
+	await get_tree().create_timer(.85).timeout
+
+
+func animate_lost_heart(heart: Control) -> void:
+	heart.pivot_offset = heart.size / 2.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(heart, "scale", Vector2(.15, .15), .28)
+	tween.tween_property(heart, "modulate:a", 0.0, .28)
+	tween.chain().tween_callback(heart.hide)
+
+
+func ready_for_choice() -> void:
+	stage("ready")
+	set_cards_locked(false)
+
+
+func announce(title: String, detail: String, color: Color) -> void:
+	stage("announcement")
+	set_cards_locked(true)
+	set_status(title, detail, color)
+	play_sound(LEVEL_UP if color == WIN else NEGATIVE)
+	await get_tree().create_timer(1.0).timeout

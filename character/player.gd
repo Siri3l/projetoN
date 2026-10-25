@@ -70,8 +70,29 @@ var hair_index := 1
 var hair_color_index := 0
 var eyes_index := 1
 var mouth_index := 1
+var nose_index := 1
+var shirt_color_index := 0
+var pants_color_index := 1
+var shoe_color_index := 2
+
+const CLOTHING_COLORS: Array[Color] = [
+	Color("#53b9d5"), Color("#424c87"), Color("#ef766e"),
+	Color("#ffd46d"), Color("#a88ad5"), Color("#70bf9b")
+]
+const SHIRT_STYLE_COUNT := 6
+const PANTS_STYLE_COUNT := 6
+const SHOE_STYLE_COUNT := 6
+var waistband: Sprite2D
+var foot_l: Sprite2D
+var foot_r: Sprite2D
+var movement_tween: Tween
+var _rest_transforms: Dictionary = {}
+var current_movement := ""
+signal movement_started(movement_id: String)
+signal movement_finished(movement_id: String)
 
 func _ready():
+	_create_accessories()
 	change_skin(skin_index)
 	change_shirt(shirt_index)
 	change_pants(pants_index)
@@ -80,6 +101,12 @@ func _ready():
 	change_eyes(eyes_index)
 	change_mouth(mouth_index)
 	set_hair_color(hair_color_index)
+	change_nose(nose_index)
+	set_clothing_color("shirt", shirt_color_index)
+	set_clothing_color("pants", pants_color_index)
+	set_clothing_color("shoe", shoe_color_index)
+	for path in ["Skeleton2D/Body", "Skeleton2D/Body/Arm_L", "Skeleton2D/Body/Arm_R", "Skeleton2D/Body/quadril/Leg_L", "Skeleton2D/Body/quadril/Leg_R"]:
+		_rest_transforms[path] = get_node(path).transform
 
 func load_texture_if_exists(path: String) -> Texture2D:
 	if not ResourceLoader.exists(path):
@@ -101,15 +128,42 @@ func change_skin(index: int):
 	arm_r_skin.modulate = color
 	leg_l_skin.modulate = color
 	leg_r_skin.modulate = color
+	if is_instance_valid(foot_l):
+		foot_l.modulate = color
+		foot_r.modulate = color
 
 func set_hair_color(index: int):
 	if index < 0 or index >= hair_colors.size():
 		return
 
 	hair_color_index = index
-	hair.modulate = hair_colors[index]
+	hair.modulate = Color.WHITE
+	if hair.material is ShaderMaterial:
+		hair.material.set_shader_parameter("hair_color", hair_colors[index])
 
 func change_shirt(index: int):
+	var uniform := load_texture_if_exists("res://character/wardrobe/top_%02d.svg" % index)
+	if uniform != null:
+		shirt_index = index
+		shirt_body.texture = uniform
+		shirt_body.position = body_skin.position
+		_fit_piece(shirt_body, Vector2(270, 285))
+		var sleeve := load_texture_if_exists("res://character/wardrobe/sleeve.svg")
+		var sleeve_length := 210.0 if index in [4, 6] else 110.0
+		for pair in [[shirt_sleeve_l, arm_l_skin, $Skeleton2D/Body/Arm_L], [shirt_sleeve_r, arm_r_skin, $Skeleton2D/Body/Arm_R]]:
+			var piece: Sprite2D = pair[0]
+			var skin: Sprite2D = pair[1]
+			var shoulder: Node2D = pair[2]
+			piece.texture = sleeve
+			# Connect at the actual shoulder, regardless of the SVG's baked rotation.
+			var origin: Vector2 = piece.get_parent().to_local(shoulder.global_position)
+			var arm_axis: Vector2 = (skin.position - origin).normalized()
+			piece.position = origin + arm_axis * (sleeve_length / 2.0 - 12.0)
+			piece.rotation = arm_axis.angle() - PI / 2.0
+			_fit_piece(piece, Vector2(140, sleeve_length))
+			piece.visible = index != 3
+		set_clothing_color("shirt", shirt_color_index)
+		return
 	shirt_index = index
 
 	var body_path := "res://character/clothes/shirt/shirt_%02d_body.svg" % index
@@ -130,6 +184,23 @@ func change_shirt(index: int):
 		shirt_sleeve_r.texture = sleeve_r_texture
 
 func change_pants(index: int):
+	var uniform := load_texture_if_exists("res://character/wardrobe/bottom_%02d.svg" % index)
+	if uniform != null:
+		pants_index = index
+		var height: float = uniform.get_height()
+		for pair in [[pants_l, leg_l_skin], [pants_r, leg_r_skin]]:
+			var piece: Sprite2D = pair[0]
+			var skin: Sprite2D = pair[1]
+			piece.texture = uniform
+			piece.position = skin.position + Vector2(0, (height - 260.0) / 2.0)
+			_fit_piece(piece, Vector2(104, height))
+		if is_instance_valid(waistband):
+			var hip := waistband.get_parent() as Node2D
+			var waist_center := body_skin.to_global(Vector2(0, body_skin.texture.get_height() / 2.0 - 8.0))
+			waistband.position = hip.to_local(waist_center)
+			waistband.rotation = body_skin.global_rotation - hip.global_rotation
+		set_clothing_color("pants", pants_color_index)
+		return
 	pants_index = index
 
 	var left_path := "res://character/clothes/pants/pants_%02d_l.svg" % index
@@ -145,6 +216,29 @@ func change_pants(index: int):
 		pants_r.texture = right_texture
 
 func change_shoe(index: int):
+	if index < 0 or index > SHOE_STYLE_COUNT:
+		return
+	shoe_index = index
+	shoe_l.visible = index != 0
+	shoe_r.visible = index != 0
+	if is_instance_valid(foot_l):
+		foot_l.visible = index == 0
+		foot_r.visible = index == 0
+	if index == 0:
+		return
+	var uniform := load_texture_if_exists("res://character/wardrobe/shoe_%02d.svg" % index)
+	if uniform != null:
+		shoe_index = index
+		for pair in [[shoe_l, leg_l_skin], [shoe_r, leg_r_skin]]:
+			var piece: Sprite2D = pair[0]
+			var skin: Sprite2D = pair[1]
+			piece.texture = uniform
+			var height := float(uniform.get_height())
+			piece.position = skin.position + Vector2(0, 108 - (height - 62) / 2.0)
+			piece.flip_h = piece == shoe_l
+			_fit_piece(piece, Vector2(120, height))
+		set_clothing_color("shoe", shoe_color_index)
+		return
 	shoe_index = index
 
 	var left_path := "res://character/clothes/shoes/shoe_%02d_l.svg" % index
@@ -160,13 +254,25 @@ func change_shoe(index: int):
 		shoe_r.texture = right_texture
 
 func change_hair(index: int):
-	hair_index = index
-
 	var path := "res://character/hair/hair_%02d.svg" % index
 	var texture := load_texture_if_exists(path)
 
 	if texture != null:
+		hair_index = index
 		hair.texture = texture
+		# The attachment point is the forehead, not the center of the texture.
+		var widths: Array[float] = [370.0, 320.0, 320.0, 330.0]
+		var hairlines: Array[float] = [.88, .60, .60, .56]
+		var profile := clampi(index - 1, 0, widths.size() - 1)
+		var factor := widths[profile] / texture.get_width()
+		hair.scale = Vector2(factor, factor)
+		var anchor := texture.get_size() * Vector2(.5, hairlines[profile])
+		hair.position = head_skin.position + Vector2(0, -72) - (anchor - texture.get_size() / 2.0) * factor
+		if hair.material == null:
+			var tint := ShaderMaterial.new()
+			tint.shader = preload("res://character/hair/hair_tint.gdshader")
+			hair.material = tint
+		set_hair_color(hair_color_index)
 
 func change_eyes(index: int):
 	eyes_index = index
@@ -185,3 +291,124 @@ func change_mouth(index: int):
 
 	if texture != null:
 		mouth.texture = texture
+		_fit_piece(mouth, Vector2(136, 55 if index > 1 else 25))
+
+
+func change_nose(index: int) -> void:
+	var texture := load_texture_if_exists("res://character/face/nose/nose_%02d.svg" % index)
+	if texture:
+		nose_index = index
+		get_node("Skeleton2D/Body/Head/Nose").texture = texture
+
+
+func _fit_piece(piece: Sprite2D, dimensions: Vector2) -> void:
+	if piece.texture:
+		piece.scale = dimensions / piece.texture.get_size()
+
+
+func set_clothing_color(part: String, index: int) -> void:
+	index = clampi(index, 0, CLOTHING_COLORS.size() - 1)
+	var pieces: Array = []
+	match part:
+		"shirt":
+			shirt_color_index = index
+			pieces = [shirt_body, shirt_sleeve_l, shirt_sleeve_r]
+		"pants":
+			pants_color_index = index
+			pieces = [pants_l, pants_r]
+			if is_instance_valid(waistband):
+				pieces.append(waistband)
+		"shoe":
+			shoe_color_index = index
+			pieces = [shoe_l, shoe_r]
+	for piece in pieces:
+		piece.modulate = CLOTHING_COLORS[index]
+
+
+func _create_accessories() -> void:
+	# New layers share the existing bones; original drawings and animations stay intact.
+	waistband = Sprite2D.new()
+	waistband.name = "Waistband"
+	$Skeleton2D/Body/quadril.add_child(waistband)
+	waistband.texture = load("res://character/wardrobe/waistband.svg")
+	for side in ["L", "R"]:
+		var foot := Sprite2D.new()
+		foot.name = "BareFoot_" + side
+		var skin: Sprite2D = leg_l_skin if side == "L" else leg_r_skin
+		skin.get_parent().add_child(foot)
+		foot.texture = load("res://character/wardrobe/foot.svg")
+		foot.position = skin.position + Vector2(0, 108)
+		foot.flip_h = side == "L"
+		if side == "L":
+			foot_l = foot
+		else:
+			foot_r = foot
+
+
+# Poses animate the existing joints. All SVG layers inherit their bone's motion.
+# Values: body angle, left/right arm, left/right leg, horizontal/vertical offset.
+func play_movement(movement_id: String) -> void:
+	reset_pose()
+	current_movement = movement_id
+	movement_started.emit(movement_id)
+	var poses: Array = []
+	match movement_id:
+		"cambalhota":
+			poses = [[0, .8, -.8, -.7, .7, 0, 25], [-PI / 2, 2, -2, -1.4, 1.4, 80, -70], [-PI, 2, -2, -1.4, 1.4, 160, -80], [-TAU, 0, 0, 0, 0, 230, 0]]
+		"estrela":
+			poses = [[0, 2.5, -2.5, -.4, .4, 0, 0], [-PI / 2, 2.9, -2.9, -1, 1, 100, -80], [-PI, 2.9, -2.9, -1, 1, 180, -110], [-3 * PI / 2, 2.5, -2.5, -.7, .7, 240, -80], [-TAU, 0, 0, 0, 0, 300, 0]]
+		"equilibrio":
+			poses = [[0, 1.5, -1.5, 0, -1.1, 0, 0], [-.08, 1.6, -1.4, 0, -1.2, 0, 0], [.08, 1.4, -1.6, 0, -1.1, 0, 0], [0, 1.5, -1.5, 0, -1.1, 0, 0]]
+		"giro":
+			poses = [[0, 1.5, -1.5, -.2, .2, 0, 0], [0, 2.5, -2.5, 0, 0, 0, -20], [0, 2.5, -2.5, 0, 0, 0, -20], [0, 1.5, -1.5, 0, 0, 0, 0]]
+		"salto_dois_pes":
+			poses = [[.1, .5, -.5, -.35, .35, 0, 35], [0, 2.8, -2.8, 0, 0, 0, -210], [0, 2, -2, -.2, .2, 0, -150], [0, 0, 0, 0, 0, 0, 0]]
+		"salto_um_pe":
+			poses = [[0, 1.4, -1.4, 0, -1.1, 0, 0], [0, 2.4, -2.4, 0, -1.1, 70, -170], [0, 1.4, -1.4, 0, -1.1, 130, 0]]
+		"ponte":
+			poses = [[-.4, 2.7, -2.7, -.5, .5, 0, 20], [-1.35, 2.8, -2.8, -1, .8, 0, 90], [-1.35, 2.8, -2.8, -1, .8, 0, 90], [-.4, 2.7, -2.7, -.5, .5, 0, 20]]
+		"parada_tres_apoios":
+			poses = [[-.7, 2.8, -2.8, -.6, .6, 0, 20], [-PI, 2.9, -2.9, -.15, .15, 0, -140], [-PI, 2.9, -2.9, -.15, .15, 0, -140], [-TAU, 0, 0, 0, 0, 0, 0]]
+		"rolamento_lateral":
+			poses = [[.5, 1, -1, -.9, .9, 0, 40], [PI / 2, 1.8, -1.8, -1.1, 1.1, 90, 30], [PI, 1.8, -1.8, -1.1, 1.1, 160, -40], [TAU, 0, 0, 0, 0, 240, 0]]
+		"corrida_salto":
+			poses = [[.15, .7, -.7, -.8, .8, -100, 0], [.15, -.7, .7, .8, -.8, -30, -10], [.15, .7, -.7, -.8, .8, 40, 0], [0, 2.5, -2.5, -1, 1, 130, -180], [0, 0, 0, 0, 0, 200, 0]]
+		"celebracao":
+			poses = [[0, 2.7, -2.7, 0, 0, 0, -20], [0, 2.3, -2.3, 0, 0, 0, 0], [0, 2.7, -2.7, 0, 0, 0, -20]]
+		_:
+			poses = [[0, 1.5, -1.5, 0, 0, 0, 0]]
+	var from: Array = [0, 0, 0, 0, 0, 0, 0]
+	movement_tween = create_tween()
+	for target in poses:
+		movement_tween.tween_method(_blend_pose.bind(from.duplicate(), target.duplicate(), movement_id), 0.0, 1.0, .42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		from = target
+	movement_tween.tween_method(_blend_pose.bind(from.duplicate(), [0, 0, 0, 0, 0, 0, 0], movement_id), 0.0, 1.0, .35)
+	await movement_tween.finished
+	reset_pose()
+	movement_finished.emit(movement_id)
+
+
+func _blend_pose(weight: float, from: Array, target: Array, movement_id: String) -> void:
+	var values: Array[float] = []
+	for i in range(7):
+		values.append(lerpf(float(from[i]), float(target[i]), weight))
+	var paths := ["Skeleton2D/Body", "Skeleton2D/Body/Arm_L", "Skeleton2D/Body/Arm_R", "Skeleton2D/Body/quadril/Leg_L", "Skeleton2D/Body/quadril/Leg_R"]
+	for i in range(paths.size()):
+		var joint := get_node(paths[i]) as Node2D
+		var rest: Transform2D = _rest_transforms[paths[i]]
+		joint.transform = rest
+		joint.rotation = rest.get_rotation() + values[i]
+	var body := get_node("Skeleton2D/Body") as Node2D
+	var pivot := Vector2(0, 120)
+	body.position += Vector2(values[5], values[6]) + pivot - pivot.rotated(values[0])
+	if movement_id == "giro":
+		var angle := movement_tween.get_total_elapsed_time() * TAU / 1.7
+		body.scale.x = cos(angle)
+
+
+func reset_pose() -> void:
+	if movement_tween and movement_tween.is_running():
+		movement_tween.kill()
+	for path in _rest_transforms:
+		get_node(path).transform = _rest_transforms[path]
+	current_movement = ""
