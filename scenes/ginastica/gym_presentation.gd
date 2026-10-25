@@ -64,18 +64,22 @@ func present(sequence: Array[String], movements: Dictionary) -> void:
 	modulate.a = 0
 	show()
 	var fade := create_tween()
-	fade.tween_property(self, "modulate:a", 1.0, .25)
+	fade.tween_property(self, "modulate:a", 1.0, .01 if Accessibility.options.reduced_motion else .25)
 	await fade.finished
 	for i in range(sequence.size()):
 		var movement_id: String = sequence[i]
 		movement_label.text = str(movements[movement_id]["name"])
+		Accessibility.announce(movement_label.text)
 		progress_label.text = "%d / %d" % [i + 1, sequence.size()]
 		played_movements.append(movement_id)
 		movement_presented.emit(movement_id)
-		await athlete.play_movement(movement_id)
+		if Accessibility.options.reduced_motion:
+			await get_tree().create_timer(1.0).timeout
+		else:
+			await athlete.play_movement(movement_id)
 	await get_tree().create_timer(.35).timeout
 	fade = create_tween()
-	fade.tween_property(self, "modulate:a", 0.0, .25)
+	fade.tween_property(self, "modulate:a", 0.0, .01 if Accessibility.options.reduced_motion else .25)
 	await fade.finished
 	hide()
 

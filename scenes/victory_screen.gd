@@ -11,7 +11,7 @@ func _on_endless_button_pressed():
 
 	GameData.endless_mode = true
 
-	get_tree().change_scene_to_file("res://scenes/balatro/GinasticaMinigame.tscn")
+	get_tree().change_scene_to_file("res://scenes/ginastica/GinasticaMinigame.tscn")
 
 
 func _on_menu_button_pressed():

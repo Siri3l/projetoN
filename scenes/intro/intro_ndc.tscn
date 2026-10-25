@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brah1hacp5stb"]
 
-[ext_resource type="Script" uid="uid://gbmpvi7s3uma" path="res://intro_ndc.gd" id="1_4e7bi"]
+[ext_resource type="Script" uid="uid://gbmpvi7s3uma" path="res://scenes/intro/intro_ndc.gd" id="1_4e7bi"]
 [ext_resource type="Texture2D" uid="uid://dfu6d1r5qww21" path="res://images/ndc_logo.png" id="1_n768l"]
 
 [sub_resource type="Animation" id="Animation_4e7bi"]

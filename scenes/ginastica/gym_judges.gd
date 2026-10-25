@@ -61,14 +61,17 @@ func _ready() -> void:
 
 
 func react() -> void:
+	UISounds.play_feedback(true)
+	Accessibility.announce("GYM_JUDGE_GREAT")
 	reaction_count += 1
 	modulate.a = 0
 	show()
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, .25)
 	await tween.finished
-	for judge in judges:
-		judge.play_movement("celebracao")
+	if not Accessibility.options.reduced_motion:
+		for judge in judges:
+			judge.play_movement("celebracao")
 	await get_tree().create_timer(2.8).timeout
 	tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, .25)

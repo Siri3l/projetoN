@@ -3,8 +3,9 @@ extends Button
 @export var angle_x_max: float = 15.0
 @export var angle_y_max: float = 15.0
 @export var max_offset_shadow: float = 50.0
-@onready var movement_image: TextureRect = $MovementImage
-@onready var movement_name: Label = $MovementName
+@onready var movement_image: TextureRect = $ContentViewport/Contents/MovementImage
+@onready var movement_name: Label = $ContentViewport/Contents/MovementName
+@onready var content_viewport: SubViewport = $ContentViewport
 @export_category("Oscillator")
 
 var hand_position: Vector2
@@ -32,6 +33,7 @@ var mouse_velocity: Vector2
 
 
 func _ready() -> void:
+	Accessibility.changed.connect(_refresh_accessible_feedback)
 	angle_x_max = deg_to_rad(angle_x_max)
 	angle_y_max = deg_to_rad(angle_y_max)
 
@@ -41,11 +43,18 @@ func _ready() -> void:
 	original_shadow_size = shadow.size
 	collision_shape.set_deferred("disabled", true)
 
+	pressed.connect(_activate_card)
 	setup_movement()
 	setup_card_contents()
 	print("[Card] Pronta:", name, "| Movimento:", movement_id)
 func setup_card_contents():
 	card_texture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	card_texture.texture = content_viewport.get_texture()
+	# Render background, artwork and text together before applying perspective.
+	content_viewport.size = Vector2i(size.round())
+	$ContentViewport/Contents.size = size
+	card_texture.material.set_shader_parameter("rect_size", size)
+	pivot_offset = size / 2.0
 
 	movement_image.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	movement_image.position = Vector2(10, 10)
@@ -77,6 +86,7 @@ func setup_movement():
 	var movement = game.movements[movement_id]
 
 	movement_name.text = str(movement["name"])
+	tooltip_text = tr(movement_name.text)
 
 	var image_path: String = str(movement["image"])
 
@@ -86,6 +96,14 @@ func setup_movement():
 		movement_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
 		print("[Card] Imagem carregada:", image_path)
+func _activate_card() -> void:
+	if not get_tree().current_scene.can_play:
+		return
+	if locked:
+		remove_from_slot()
+	else:
+		get_tree().current_scene.select_card(self)
+
 func _process(delta: float) -> void:
 	handle_shadow(delta)
 func destroy() -> void:
@@ -111,46 +129,8 @@ func handle_shadow(_delta: float) -> void:
 		abs(distance / center.x)
 	)
 
-func handle_mouse_click(event: InputEventMouseButton):
-	if event.button_index != MOUSE_BUTTON_LEFT:
-		return
-
-	if not event.is_pressed():
-		return
-
-	if not get_tree().current_scene.can_play:
-		print("[Card] Aguarde a professora.")
-		return
-
-	if locked:
-		remove_from_slot()
-		return
-
-	print("[Card] Clicou:", name)
-
-	get_tree().current_scene.select_card(self)
-func return_to_hand():
-	print("[Card] Voltando para a mão:", name)
-
-	locked = false
-	current_slot = null
-
-	var hand = get_tree().current_scene.get_node("Timeline/Hand")
-
-	reparent(hand, false)
-
-	size = original_size
-	custom_minimum_size = original_size
-	scale = Vector2.ONE
-	rotation = 0.0
-	z_index = 0
-
-	get_tree().current_scene.organize_hand()
-
-	print("[Card] Voltou para a mão:", name)
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		handle_mouse_click(event)
+	if Accessibility.options.reduced_motion:
 		return
 
 	if locked:
@@ -177,7 +157,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
 func _on_mouse_entered() -> void:
-	if locked or not get_tree().current_scene.can_play:
+	if Accessibility.options.reduced_motion or locked or not get_tree().current_scene.can_play:
 		return
 
 	if tween_hover and tween_hover.is_running():
@@ -219,58 +199,6 @@ func _on_mouse_exited() -> void:
 	tween_hover.tween_property(self, "position", hand_position, 0.4)
 
 	z_index = 0
-func place_card_in_slot(card, slot):
-	if slot.occupied:
-		return
-
-	if not slot.receive_card(card):
-		return
-
-	if card.tween_hover and card.tween_hover.is_running():
-		card.tween_hover.kill()
-
-	if card.tween_rot and card.tween_rot.is_running():
-		card.tween_rot.kill()
-
-	card.current_slot = slot
-	card.locked = true
-
-	card.reparent($Timeline/CardLayer, true)
-
-	card.size = slot.size
-	card.custom_minimum_size = slot.size
-	card.setup_card_contents()
-	
-	card.scale = Vector2.ONE
-	card.rotation = 0.0
-	card.z_index = 10
-
-	var target_position: Vector2 = slot.global_position
-
-	var tween := create_tween()
-	tween.set_ease(Tween.EASE_OUT)
-	tween.set_trans(Tween.TRANS_BACK)
-
-	tween.tween_property(
-		card,
-		"global_position",
-		target_position,
-		0.25
-	)
-
-	await tween.finished
-
-	if card.current_slot == slot and card.locked:
-		card.global_position = target_position
-		card.rotation = 0.0
-		card.scale = Vector2.ONE
-
-	print("[CardLayer] Carta fixada:", card.name, "->", slot.name)
-func is_mouse_over_hand() -> bool:
-	var hand = get_tree().current_scene.get_node("Timeline/Hand")
-	var rect = Rect2(hand.global_position, hand.size)
-
-	return rect.has_point(get_global_mouse_position())
 func remove_from_slot():
 	if not get_tree().current_scene.can_play:
 		return
@@ -304,6 +232,7 @@ func remove_from_slot():
 
 func show_feedback(correct: bool) -> void:
 	clear_feedback()
+	set_meta("feedback_correct", correct)
 	var border := Panel.new()
 	border.name = "FeedbackBorder"
 	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -311,7 +240,7 @@ func show_feedback(correct: bool) -> void:
 	border.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color.TRANSPARENT
-	style.border_color = Color("#24945c") if correct else Color("#d84343")
+	style.border_color = Accessibility.feedback_color(correct)
 	style.set_border_width_all(6)
 	style.set_corner_radius_all(10)
 	border.add_theme_stylebox_override("panel", style)
@@ -321,6 +250,7 @@ func show_feedback(correct: bool) -> void:
 	badge.size = Vector2(32, 32)
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	badge.text = "✓" if correct else "×"
+	tooltip_text = "Correto" if correct else "Tente novamente"
 	badge.add_theme_font_size_override("font_size", 26)
 	badge.add_theme_color_override("font_color", Color.WHITE)
 	var badge_style := StyleBoxFlat.new()
@@ -330,10 +260,23 @@ func show_feedback(correct: bool) -> void:
 
 
 func clear_feedback() -> void:
+	if has_meta("feedback_correct"):
+		remove_meta("feedback_correct")
 	var border := get_node_or_null("FeedbackBorder")
 	if border:
 		remove_child(border)
 		border.queue_free()
+
+func _refresh_accessible_feedback() -> void:
+	if has_meta("feedback_correct"):
+		show_feedback(bool(get_meta("feedback_correct")))
+	if Accessibility.options.reduced_motion:
+		if tween_hover and tween_hover.is_running():
+			tween_hover.kill()
+		scale = Vector2.ONE
+		card_texture.material.set_shader_parameter("x_rot", 0.0)
+		card_texture.material.set_shader_parameter("y_rot", 0.0)
+
 func resize_contents_to_card():
 	card_texture.position = Vector2.ZERO
 	card_texture.size = size

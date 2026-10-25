@@ -185,6 +185,7 @@ func run_checks() -> void:
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)
 	root.get_node("BackgroundMusic")._exit_tree()
+	root.get_node("UISounds")._exit_tree()
 	await create_timer(.4).timeout
 	print("COMBAT_REGRESSION: ", failures.size(), " failure(s); predetermined results, five enemies, shuffling, boss destruction, victory, defeat, replay and exit")
 	quit(0 if failures.is_empty() else 1)

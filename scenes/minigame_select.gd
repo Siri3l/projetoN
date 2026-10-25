@@ -9,7 +9,7 @@ func _ready():
 
 func _on_ginastica_button_pressed():
 	print("[Minigames] Ginástica selecionada.")
-	get_tree().change_scene_to_file("res://scenes/balatro/GinasticaMinigame.tscn")
+	get_tree().change_scene_to_file("res://scenes/ginastica/GinasticaMinigame.tscn")
 
 
 func _on_combate_button_pressed():

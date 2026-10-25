@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="projetoN"
-run/main_scene="uid://brah1hacp5stb"
+run/main_scene="res://scenes/intro/intro_ndc.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
@@ -20,13 +20,15 @@ config/icon="res://icon.svg"
 [audio]
 
 buses/default_bus_layout="uid://csm8ydpe01q5e"
+general/text_to_speech=true
 
 [autoload]
 
 CharacterData="*uid://b8kcstwqfm02n"
-GameData="*uid://dkhgrjld41t0p"
+GameData="*res://scripts/core/GameData.gd"
 UISounds="*uid://b2nan31f6j700"
 BackgroundMusic="*uid://iyaosk48kh55"
+Accessibility="*res://scripts/accessibility.gd"
 
 [display]
 

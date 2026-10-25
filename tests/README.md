@@ -1,5 +1,21 @@
 # Verificação de interfaces e jogabilidade
 
+## Cartas e música do menu
+
+```powershell
+godot --headless --path . --script res://tests/card_music_regression.gd
+```
+
+Verifica imagem e texto na mesma superfície de perspectiva, ajuste de tamanho ao colocar/retirar a carta e reinício, repetição e retomada da música. Com renderizador gráfico e `-- --capture`, grava a carta composta e uma prévia inclinada em `tmp/review/`.
+
+## Acessibilidade
+
+```powershell
+godot --headless --path . --script res://tests/accessibility_regression.gd
+```
+
+Verifica pausa/retomada, foco restrito ao menu, encaixe em três tamanhos de janela, quatro paletas, legendas, persistência das preferências e seleção de carta pelo teclado. Adicione `-- --capture` usando renderizador gráfico para as prévias. A voz precisa de verificação manual com vozes instaladas no sistema.
+
 Execute na raiz do projeto com Godot 4.7.2:
 
 ```powershell

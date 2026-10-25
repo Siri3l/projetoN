@@ -17,6 +17,7 @@ func _ready() -> void:
 	music_player = AudioStreamPlayer.new()
 	music_player.name = "MusicPlayer"
 	music_player.stream = BACKGROUND_MUSIC
+	music_player.stream.loop = true
 	music_player.bus = "Music"
 	music_player.volume_db = SILENT_VOLUME_DB
 
@@ -31,6 +32,12 @@ func play_music() -> void:
 
 	# Retoma a reprodução do ponto em que foi pausada.
 	music_player.stream_paused = false
+	# Unpausing cannot restart a track that already reached its end.
+	if music_player.stream == null:
+		music_player.stream = BACKGROUND_MUSIC
+		music_player.stream.loop = true
+	if not music_player.playing:
+		music_player.play()
 
 	music_tween = create_tween()
 	music_tween.tween_property(

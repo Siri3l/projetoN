@@ -25,10 +25,10 @@ func show_feedback(correct: bool):
 	if is_instance_valid(card):
 		card.show_feedback(correct)
 	if correct:
-		modulate = Color(0.6, 1.0, 0.6)
+		modulate = Color.WHITE
 		print("[Slot]", name, "CORRETO")
 	else:
-		modulate = Color(1.0, 0.6, 0.6)
+		modulate = Color.WHITE
 		print("[Slot]", name, "ERRADO")
 func clear_feedback():
 	modulate = Color.WHITE

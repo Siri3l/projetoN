@@ -96,7 +96,7 @@ func run_checks() -> void:
 	combat.update_health()
 	require(combat.get_node("Arena/EnemyArea/EnemyLives/Heart5").visible, "Boss fifth heart missing")
 	await save_preview("combat_boss")
-	var gym = await open_scene("res://scenes/balatro/GinasticaMinigame.tscn")
+	var gym = await open_scene("res://scenes/ginastica/GinasticaMinigame.tscn")
 	for movement in gym.movements.values():
 		movement["audio"] = "res://audio/missing_regression_audio.ogg"
 	# Speed up the presentation, while exercising its actual audio/timer flow.
@@ -267,6 +267,7 @@ func run_checks() -> void:
 	# Release the cursor before the graphical renderer shuts down.
 	Input.set_custom_mouse_cursor(null)
 	root.get_node("BackgroundMusic")._exit_tree()
+	root.get_node("UISounds")._exit_tree()
 	await create_timer(0.3).timeout
 	await process_frame
 	await process_frame

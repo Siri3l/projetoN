@@ -30,6 +30,11 @@ var your_choice: TextureRect
 var their_choice: TextureRect
 var cue: Label
 var audio: AudioStreamPlayer
+
+func _exit_tree() -> void:
+	if is_instance_valid(audio):
+		audio.stop()
+		audio.stream = null
 var current_stage := "intro"
 var idle_time := 0.0
 var pulse := 0.0
@@ -270,6 +275,7 @@ func set_cards_locked(locked: bool, selected_action := "") -> void:
 
 
 func set_status(title_key: String, detail: String, color: Color) -> void:
+	Accessibility.announce(tr(title_key) + ". " + tr(detail))
 	status_panel.show()
 	status_title.text = title_key
 	status_detail.text = detail
@@ -485,7 +491,7 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	hero.reset_pose()
 	hero_pose = [0, 0, 0, 0, 0, 0, 0]
 	stage("feedback")
-	var color := WIN if result == "vitoria" else (LOSE if result == "derrota" else DRAW)
+	var color := Accessibility.feedback_color(result == "vitoria") if result != "empate" else DRAW
 	var title_key: String = {"vitoria": "COMBAT_WIN", "derrota": "COMBAT_ROUND_LOSE", "empate": "COMBAT_DRAW"}[result]
 	var detail := tr("COMBAT_PAIR_FEEDBACK") % [tr(game.action_names[player_action]), tr(game.action_names[enemy_action])]
 	if result == "empate":

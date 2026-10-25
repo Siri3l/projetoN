@@ -17,6 +17,7 @@ var phase := Phase.TEACHING
 signal phase_changed(next_phase: int)
 var presentation: Control
 var judges: Control
+var replay_button: Button
 
 var movements := {
 "cambalhota": {
@@ -95,14 +96,54 @@ var movements := {
 
 @onready var parallax = $Parallax
 
-var card_scene = preload("res://scenes/balatro/card.tscn")
-static var start_endless := false
+var card_scene = preload("res://scenes/ginastica/card.tscn")
+
 
 func _ready():
-	presentation = preload("res://scenes/balatro/gym_presentation.gd").new()
+	var environment = preload("res://scenes/ginastica/gym_environment.gd").new()
+	add_child(environment)
+	move_child(environment, 1)
+	$BG.hide()
+	var heading := Label.new()
+	heading.text = "GINÁSTICA · APRENDA, ORGANIZE, APRESENTE"
+	heading.position = Vector2(130, 12)
+	heading.add_theme_font_override("font", Accessibility.readable_font)
+	heading.add_theme_font_size_override("font_size", 21)
+	heading.add_theme_color_override("font_color", Color("#193d50"))
+	add_child(heading)
+	$Professora.position.y = 36
+	$Professora/DialogPanel.add_theme_color_override("font_color", Color("#193d50"))
+	UISounds.connect_buttons(self)
+	for i in range($Timeline/HBoxContainer.get_child_count()):
+		var slot = $Timeline/HBoxContainer.get_child(i)
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#e8f4ef")
+		style.border_color = Color("#1e5c6c")
+		style.set_border_width_all(3)
+		style.set_corner_radius_all(14)
+		slot.add_theme_stylebox_override("panel", style)
+		var number := Label.new()
+		number.text = str(i + 1)
+		number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		number.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		number.add_theme_font_override("font", Accessibility.readable_font)
+		number.add_theme_font_size_override("font_size", 32)
+		number.add_theme_color_override("font_color", Color("#1e5c6c"))
+		slot.add_child(number)
+	replay_button = Button.new()
+	replay_button.text = "Repetir sequência"
+	replay_button.position = Vector2(880, 660)
+	replay_button.size = Vector2(248, 48)
+	replay_button.add_theme_font_override("font", Accessibility.readable_font)
+	replay_button.add_theme_font_size_override("font_size", 18)
+	replay_button.pressed.connect(_repeat_lesson)
+	add_child(replay_button)
+	presentation = preload("res://scenes/ginastica/gym_presentation.gd").new()
 	presentation.name = "Presentation"
 	add_child(presentation)
-	judges = preload("res://scenes/balatro/gym_judges.gd").new()
+	judges = preload("res://scenes/ginastica/gym_judges.gd").new()
 	judges.name = "Judges"
 	add_child(judges)
 	endless_mode = GameData.endless_mode
@@ -140,6 +181,9 @@ func generate_new_sequence():
 
 	_set_phase(Phase.ARRANGING)
 	clear_movement_display()
+	Accessibility.announce("Organize as cartas na ordem. Tab: navegar. Enter: colocar ou retirar.")
+	if $Timeline/Hand.get_child_count() > 0:
+		$Timeline/Hand.get_child(0).grab_focus()
 
 	print("[Desafio] Jogador pode jogar.")
 
@@ -152,9 +196,13 @@ func show_sequence():
 
 	var intro_text := tr("GYM_INTRO_COMBINATION")
 
-	for character in intro_text:
-		title.text += character
-		await get_tree().create_timer(0.04).timeout
+	Accessibility.announce(intro_text)
+	if Accessibility.options.reduced_motion:
+		title.text = intro_text
+	else:
+		for character in intro_text:
+			title.text += character
+			await get_tree().create_timer(0.04).timeout
 
 	await get_tree().create_timer(0.8).timeout
 
@@ -162,36 +210,10 @@ func show_sequence():
 		await add_movement_display(movement_id)
 
 	print("[Professora] Terminou de falar.")
-func type_movement(label: Label, text: String):
-	label.text = ""
-
-	for character in text:
-		label.text += character
-		await get_tree().create_timer(0.04).timeout
-
-
-func play_movement_audio(audio_path: String):
-	if not ResourceLoader.exists(audio_path):
-		print("[Áudio] NÃO ENCONTRADO:", audio_path)
-		return
-
-	var audio = load(audio_path)
-
-	if audio == null:
-		print("[Áudio] ERRO AO CARREGAR:", audio_path)
-		return
-
-	var player: AudioStreamPlayer2D = $Professora/VoicePlayer
-
-	player.stream = audio
-	player.play()
-
-	print("[Áudio] Tocando:", audio_path)
-
-	await player.finished
-
-
 func _process(delta):
+	if Accessibility.options.reduced_motion:
+		parallax.position = Vector2.ZERO
+		return
 	var center: Vector2 = get_viewport_rect().size / 2.0
 	var dist: Vector2 = get_global_mouse_position() - center
 	var offset: Vector2 = dist / center
@@ -269,10 +291,13 @@ func check_sequence():
 		var correct: bool = slot.card.movement_id == sequence[i]
 		slot.show_feedback(correct)
 		all_correct = all_correct and correct
+	UISounds.play_feedback(all_correct)
 	if not all_correct:
+		Accessibility.announce("GYM_SEQUENCE_RETRY")
 		$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_RETRY")
 		_set_phase(Phase.ARRANGING)
 		return
+	Accessibility.announce("GYM_SEQUENCE_CORRECT")
 	$Professora/DialogPanel/TitleLabel.text = tr("GYM_SEQUENCE_CORRECT")
 	await get_tree().create_timer(.85).timeout
 	_set_phase(Phase.PERFORMING)
@@ -297,7 +322,18 @@ func check_sequence():
 func _set_phase(next_phase: int) -> void:
 	phase = next_phase
 	can_play = phase == Phase.ARRANGING
+	if is_instance_valid(replay_button):
+		replay_button.disabled = not can_play
 	phase_changed.emit(phase)
+
+func _repeat_lesson() -> void:
+	if not can_play:
+		return
+	_set_phase(Phase.TEACHING)
+	await show_sequence()
+	clear_movement_display()
+	_set_phase(Phase.ARRANGING)
+	replay_button.grab_focus()
 
 
 func _set_editing_visible(enabled: bool) -> void:
@@ -332,6 +368,7 @@ func place_card_in_slot(card, slot):
 		card.tween_rot.kill()
 	card.card_texture.material.set_shader_parameter("x_rot", 0.0)
 	card.card_texture.material.set_shader_parameter("y_rot", 0.0)
+	UISounds.play_click()
 	card.current_slot = slot
 	card.locked = true
 
@@ -398,9 +435,10 @@ func clear_movement_display():
 
 func add_movement_display(movement_id: String):
 	var movement = movements[movement_id]
+	Accessibility.announce(str(movement["name"]))
 
 	var image := TextureRect.new()
-	image.custom_minimum_size = Vector2(120, 80)
+	image.custom_minimum_size = Vector2(110, 65)
 	image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -413,12 +451,23 @@ func add_movement_display(movement_id: String):
 	else:
 		print("[Professora] IMAGEM NÃO ENCONTRADA:", image_path)
 
-	$Professora/DialogPanel/MovementContainer.add_child(image)
+	var item := VBoxContainer.new()
+	item.custom_minimum_size = Vector2(128, 110)
+	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	$Professora/DialogPanel/MovementContainer.add_child(item)
+	item.add_child(image)
+	var name_label := Label.new()
+	name_label.text = str(movement["name"])
+	name_label.custom_minimum_size = Vector2(128, 40)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_label.add_theme_font_size_override("font_size", 16)
+	item.add_child(name_label)
 
 	var player: AudioStreamPlayer2D = $Professora/VoicePlayer
 	var audio_path: String = str(movement["audio"])
 
-	if ResourceLoader.exists(audio_path):
+	if ResourceLoader.exists(audio_path) and not Accessibility.options.narration:
 		player.stream = load(audio_path)
 		player.play()
 		await player.finished
@@ -427,7 +476,7 @@ func add_movement_display(movement_id: String):
 
 	print("[Professora] Falando:", movement["name"])
 
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(2.0 if Accessibility.options.slow_teaching else 0.5).timeout
 func setup_hand():
 	for card in $Timeline/Hand.get_children():
 		card.queue_free()
@@ -451,6 +500,8 @@ func reveal_hand():
 
 	for i in cards.size():
 		var card = cards[i]
+		if Accessibility.options.reduced_motion:
+			continue
 
 		card.modulate.a = 0.0
 		card.scale = Vector2(0.8, 0.8)
@@ -479,57 +530,6 @@ func setup_slots():
 			slot.visible = false
 
 	print("[Slots] Nível:", current_level + 1, "| Slots visíveis:", amount)
-func show_victory():
-	can_play = false
-
-	print("[Vitória] Iniciando animação.")
-
-	var victory = $VictoryAnimation
-	var title = $VictoryAnimation/VictoryText
-	var message = $VictoryAnimation/ContinueText
-
-	victory.visible = true
-
-	title.modulate.a = 0.0
-	message.modulate.a = 0.0
-
-	title.scale = Vector2(0.5, 0.5)
-	message.scale = Vector2(0.8, 0.8)
-
-	var tween := create_tween()
-
-	tween.set_parallel(true)
-
-	tween.tween_property(title, "modulate:a", 1.0, 0.4)
-	tween.tween_property(title, "scale", Vector2.ONE, 0.5)
-
-	await tween.finished
-
-	await get_tree().create_timer(0.4).timeout
-
-	var tween_message := create_tween()
-
-	tween_message.set_parallel(true)
-
-	tween_message.tween_property(message, "modulate:a", 1.0, 0.4)
-	tween_message.tween_property(message, "scale", Vector2.ONE, 0.4)
-
-	await tween_message.finished
-
-	print("[Vitória] Animação concluída.")
-
-	await get_tree().create_timer(2.0).timeout
-
-	print("[Vitória] Abrindo tela final.")
-
-	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
-func _on_endless_button_pressed():
-	print("[Vitória] Entrando no Endless Run.")
-func _on_menu_button_pressed():
-	print("[Vitória] Voltando ao menu.")
-	get_tree().change_scene_to_file("res://menu/main_menu.tscn")
-
-
 func _on_back_button_pressed():
 	GameData.endless_mode = false
 

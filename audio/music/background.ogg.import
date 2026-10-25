@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/background.ogg-8746a800897eb432070bf6504c992c
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
