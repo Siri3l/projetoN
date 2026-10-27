@@ -108,6 +108,18 @@ signal movement_finished(movement_id: String)
 
 func _ready():
 	_create_accessories()
+	# Explicit layers keep the waist and legs behind the torso and arms.
+	shirt_body.z_index = 4
+	$Skeleton2D/Body/Arm_L.z_index = 5
+	$Skeleton2D/Body/Arm_R.z_index = 5
+	shirt_sleeve_l.z_index = 1
+	shirt_sleeve_r.z_index = 1
+	pants_l.z_index = 1
+	pants_r.z_index = 1
+	shoe_l.z_index = 2
+	shoe_r.z_index = 2
+	waistband.z_index = 3
+	$Skeleton2D/Body/Head.z_index = 10
 	change_skin(skin_index)
 	change_shirt(shirt_index)
 	change_pants(pants_index)
@@ -165,20 +177,16 @@ func change_shirt(index: int):
 		shirt_index = index
 		shirt_body.texture = uniform
 		shirt_body.position = body_skin.position
-		_fit_piece(shirt_body, Vector2(270, 285))
-		var sleeve := load_texture_if_exists("res://character/wardrobe/sleeve.svg")
-		var sleeve_length := 210.0 if index in [4, 6, 8] else 110.0
-		for pair in [[shirt_sleeve_l, arm_l_skin, $Skeleton2D/Body/Arm_L], [shirt_sleeve_r, arm_r_skin, $Skeleton2D/Body/Arm_R]]:
+		shirt_body.scale = Vector2.ONE
+		var sleeve_path := "res://character/wardrobe/sleeve_long.svg" if index in [4, 6, 8] else "res://character/wardrobe/sleeve.svg"
+		var sleeve := load_texture_if_exists(sleeve_path)
+		for pair in [[shirt_sleeve_l, arm_l_skin], [shirt_sleeve_r, arm_r_skin]]:
 			var piece: Sprite2D = pair[0]
 			var skin: Sprite2D = pair[1]
-			var shoulder: Node2D = pair[2]
 			piece.texture = sleeve
-			# Connect at the actual shoulder, regardless of the SVG's baked rotation.
-			var origin: Vector2 = piece.get_parent().to_local(shoulder.global_position)
-			var arm_axis: Vector2 = (skin.position - origin).normalized()
-			piece.position = origin + arm_axis * (sleeve_length / 2.0 - 12.0)
-			piece.rotation = arm_axis.angle() - PI / 2.0
-			_fit_piece(piece, Vector2(140, sleeve_length))
+			piece.position = skin.position
+			piece.rotation = skin.rotation
+			piece.scale = Vector2.ONE
 			piece.visible = index not in [3, 7, 9]
 		set_clothing_color("shirt", shirt_color_index)
 		if is_instance_valid(skirt):
@@ -207,16 +215,15 @@ func change_pants(index: int):
 	var uniform := load_texture_if_exists("res://character/wardrobe/bottom_%02d.svg" % index)
 	if uniform != null:
 		pants_index = index
-		var height: float = uniform.get_height()
 		for pair in [[pants_l, leg_l_skin], [pants_r, leg_r_skin]]:
 			var piece: Sprite2D = pair[0]
 			var skin: Sprite2D = pair[1]
 			piece.texture = uniform
-			piece.position = skin.position + Vector2(0, (height - 260.0) / 2.0)
-			_fit_piece(piece, Vector2(104, height))
+			piece.position = skin.position
+			piece.scale = Vector2.ONE
 		if is_instance_valid(waistband):
 			var hip := waistband.get_parent() as Node2D
-			var waist_center := body_skin.to_global(Vector2(0, body_skin.texture.get_height() / 2.0 - 8.0))
+			var waist_center := body_skin.global_position
 			waistband.position = hip.to_local(waist_center)
 			waistband.rotation = body_skin.global_rotation - hip.global_rotation
 		set_clothing_color("pants", pants_color_index)
@@ -253,10 +260,8 @@ func change_shoe(index: int):
 			var piece: Sprite2D = pair[0]
 			var skin: Sprite2D = pair[1]
 			piece.texture = uniform
-			var height := float(uniform.get_height())
-			piece.position = skin.position + Vector2(0, 108 - (height - 62) / 2.0)
 			piece.flip_h = piece == shoe_l
-			_fit_piece(piece, Vector2(120, height))
+			_fit_footwear(piece, skin)
 		set_clothing_color("shoe", shoe_color_index)
 		return
 	shoe_index = index
@@ -326,6 +331,12 @@ func _fit_piece(piece: Sprite2D, dimensions: Vector2) -> void:
 		piece.scale = dimensions / piece.texture.get_size()
 
 
+func _fit_footwear(piece: Sprite2D, skin: Sprite2D) -> void:
+	# Footwear is authored on the same 96 x 260 canvas as the leg.
+	piece.scale = Vector2.ONE
+	piece.position = skin.position
+
+
 func set_clothing_color(part: String, index: int) -> void:
 	index = clampi(index, 0, CLOTHING_COLORS.size() - 1)
 	var pieces: Array = []
@@ -352,8 +363,9 @@ func _create_accessories() -> void:
 	skirt.name = "Skirt"
 	$Skeleton2D/Body.add_child(skirt)
 	skirt.texture = load("res://character/wardrobe/skirt.svg")
-	skirt.position = body_skin.position + Vector2(0, 146)
-	skirt.z_index = 1
+	# The skirt starts at the middle of the belly, above the hip joints.
+	skirt.position = body_skin.position + Vector2(0, 110)
+	skirt.z_index = 4
 	skirt.visible = false
 	face_accessory = Sprite2D.new()
 	face_accessory.name = "FaceAccessory"
@@ -375,7 +387,8 @@ func _create_accessories() -> void:
 		var skin: Sprite2D = leg_l_skin if side == "L" else leg_r_skin
 		skin.get_parent().add_child(foot)
 		foot.texture = load("res://character/wardrobe/foot.svg")
-		foot.position = skin.position + Vector2(0, 108)
+		_fit_footwear(foot, skin)
+		foot.z_index = 2
 		foot.flip_h = side == "L"
 		if side == "L":
 			foot_l = foot

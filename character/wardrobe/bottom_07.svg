@@ -1,1 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="125" viewBox="0 0 104 125"><path d="M3 0 H101 L103 118 Q52 128 1 118 Z" fill="white"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="260" viewBox="0 0 96 260">
+  <path d="M43 1 H53 A42 42 0 0 1 95 43 V119 Q48 127 1 119 V43 A42 42 0 0 1 43 1 Z" fill="white"/>
+</svg>

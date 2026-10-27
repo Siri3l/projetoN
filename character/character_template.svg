@@ -1,17 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024">
 <g id="LegSkin_L" inkscape:groupmode="layer" inkscape:label="LegSkin_L" transform="translate(402.0 672.0)" style="color:#facba3"><rect x="1" y="1" width="94" height="258" rx="42" fill="currentColor"/></g>
-<g id="Pants_L" inkscape:groupmode="layer" inkscape:label="Pants_L" transform="translate(398.0 672.0)" style="color:#424c87"><path d="M2 0 H102 L102 224 Q52 234 2 224 Z" fill="currentColor"/></g>
-<g id="Shoe_L" inkscape:groupmode="layer" inkscape:label="Shoe_L" transform="translate(510.0 879.0) scale(-1 1)" style="color:#ef766e"><path d="M12 6 H78 L94 26 Q118 26 118 48 Q118 58 102 58 H7 Q1 58 2 44 V24 Z" fill="currentColor"/></g>
+<g id="Pants_L" inkscape:groupmode="layer" inkscape:label="Pants_L" transform="translate(402 672)" style="color:#424c87"><path d="M43 1 H53 A42 42 0 0 1 95 43 V217 Q95 229 83 229 H13 Q1 229 1 217 V43 A42 42 0 0 1 43 1 Z" fill="currentColor"/></g>
+<g id="Shoe_L" inkscape:groupmode="layer" inkscape:label="Shoe_L" transform="translate(498 672) scale(-1 1)" style="color:#ef766e"><path d="M1.012 218 H94.988 A42 42 0 0 1 53 259 H43 A42 42 0 0 1 1.012 218 Z" fill="currentColor"/>
+  <path d="M18 225 H78" stroke="#d9dde5" stroke-width="3" fill="none"/>
+  <path d="M36 230 H61 M35 236 H62" stroke="#aab5c4" stroke-width="3"/></g>
 <g id="LegSkin_R" inkscape:groupmode="layer" inkscape:label="LegSkin_R" transform="translate(526.0 672.0)" style="color:#facba3"><rect x="1" y="1" width="94" height="258" rx="42" fill="currentColor"/></g>
-<g id="Pants_R" inkscape:groupmode="layer" inkscape:label="Pants_R" transform="translate(522.0 672.0)" style="color:#424c87"><path d="M2 0 H102 L102 224 Q52 234 2 224 Z" fill="currentColor"/></g>
-<g id="Shoe_R" inkscape:groupmode="layer" inkscape:label="Shoe_R" transform="translate(514.0 879.0)" style="color:#ef766e"><path d="M12 6 H78 L94 26 Q118 26 118 48 Q118 58 102 58 H7 Q1 58 2 44 V24 Z" fill="currentColor"/></g>
+<g id="Pants_R" inkscape:groupmode="layer" inkscape:label="Pants_R" transform="translate(526 672)" style="color:#424c87"><path d="M43 1 H53 A42 42 0 0 1 95 43 V217 Q95 229 83 229 H13 Q1 229 1 217 V43 A42 42 0 0 1 43 1 Z" fill="currentColor"/></g>
+<g id="Shoe_R" inkscape:groupmode="layer" inkscape:label="Shoe_R" transform="translate(526 672)" style="color:#ef766e"><path d="M1.012 218 H94.988 A42 42 0 0 1 53 259 H43 A42 42 0 0 1 1.012 218 Z" fill="currentColor"/>
+  <path d="M18 225 H78" stroke="#d9dde5" stroke-width="3" fill="none"/>
+  <path d="M36 230 H61 M35 236 H62" stroke="#aab5c4" stroke-width="3"/></g>
 <g id="BodySkin" inkscape:groupmode="layer" inkscape:label="BodySkin" transform="translate(387.0 417.0)" style="color:#facba3"><path d="M94 0 H156 V23 Q217 23 234 66 L248 246 Q252 280 217 280 H33 Q-2 280 2 246 L16 66 Q33 23 94 23 Z" fill="currentColor"/></g>
-<g id="ShirtBody" inkscape:groupmode="layer" inkscape:label="ShirtBody" transform="translate(382.0 414.5)" style="color:#53b9d5"><path d="M40 8 H87 Q130 45 173 8 H220 Q244 18 247 55 L240 272 H20 L13 55 Q16 18 40 8 Z" fill="currentColor"/></g>
-<g id="Waistband" inkscape:groupmode="layer" inkscape:label="Waistband" transform="translate(395.0 657.0)" style="color:#424c87"><path d="M2 3 Q117-3 232 3 V61 H2 Z" fill="currentColor"/></g>
+<g id="ShirtBody" inkscape:groupmode="layer" inkscape:label="ShirtBody" transform="translate(387 417)" style="color:#53b9d5"><path d="M94 23 Q125 58 156 23 Q217 23 234 66 L248 246 Q252 280 217 280 H33 Q-2 280 2 246 L16 66 Q33 23 94 23 Z" fill="currentColor"/></g>
+<g id="Waistband" inkscape:groupmode="layer" inkscape:label="Waistband" transform="translate(387 417)" style="color:#424c87"><path d="M3 230 H247 L248 246 Q252 280 217 280 H33 Q-2 280 2 246 Z" fill="currentColor"/></g>
 <g id="ArmSkin_L" inkscape:groupmode="layer" inkscape:label="ArmSkin_L" transform="translate(338.0 440.0)" style="color:#facba3"><rect x="2" y="2" width="116" height="226" rx="58" fill="currentColor"/></g>
-<g id="Sleeve_L" inkscape:groupmode="layer" inkscape:label="Sleeve_L" transform="translate(323.0 443.0)" style="color:#53b9d5"><path d="M10 0 H140 L148 100 Q75 116 2 100 Z" fill="currentColor"/></g>
+<g id="Sleeve_L" inkscape:groupmode="layer" inkscape:label="Sleeve_L" transform="translate(338 440)" style="color:#53b9d5"><path d="M60 2 A58 58 0 0 1 118 60 V122 Q60 132 2 122 V60 A58 58 0 0 1 60 2 Z" fill="currentColor"/></g>
 <g id="ArmSkin_R" inkscape:groupmode="layer" inkscape:label="ArmSkin_R" transform="translate(566.0 440.0)" style="color:#facba3"><rect x="2" y="2" width="116" height="226" rx="58" fill="currentColor"/></g>
-<g id="Sleeve_R" inkscape:groupmode="layer" inkscape:label="Sleeve_R" transform="translate(551.0 443.0)" style="color:#53b9d5"><path d="M10 0 H140 L148 100 Q75 116 2 100 Z" fill="currentColor"/></g>
+<g id="Sleeve_R" inkscape:groupmode="layer" inkscape:label="Sleeve_R" transform="translate(566 440)" style="color:#53b9d5"><path d="M60 2 A58 58 0 0 1 118 60 V122 Q60 132 2 122 V60 A58 58 0 0 1 60 2 Z" fill="currentColor"/></g>
 <g id="HeadSkin" inkscape:groupmode="layer" inkscape:label="HeadSkin" transform="translate(384.0 166.0)" style="color:#facba3"><circle cx="128" cy="128" r="126" fill="currentColor"/></g>
 <g id="Eyes" inkscape:groupmode="layer" inkscape:label="Eyes" transform="translate(409.5 252.5)" style="color:#242424"><g fill="#242424"><ellipse cx="49" cy="37" rx="22" ry="31"/><ellipse cx="156" cy="37" rx="22" ry="31"/></g></g>
 <g id="Nose" inkscape:groupmode="layer" inkscape:label="Nose" transform="translate(484.5 296.0)" style="color:#c68254"><ellipse cx="27.5" cy="24" rx="17" ry="15" fill="#c68254"/></g>

@@ -10,6 +10,14 @@ Verifica arrastar com eventos reais de mouse para os espaços e de volta à mão
 
 ## Customização ampliada
 
+O encaixe das roupas tem uma verificação específica:
+
+```powershell
+godot --headless --path . --script res://tests/clothing_fit_regression.gd
+```
+
+Confere os SVGs das dez roupas em tamanho nativo, sem máscaras ou redimensionamento em execução: telas iguais às partes do corpo, pixels dentro do contorno, cós atrás da camisa e braços, sapatos no mesmo alinhamento das pernas e conexão contínua entre corpete e saia. Com renderizador gráfico e `-- --capture`, salva os dez conjuntos parados e com braços e pernas em movimento em `tmp/review/clothing_fit_rest.png` e `tmp/review/clothing_fit_pose.png`.
+
 ```powershell
 godot --headless --path . --script res://tests/customization_regression.gd
 ```
