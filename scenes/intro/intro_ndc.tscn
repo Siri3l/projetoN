@@ -73,7 +73,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 50
-text = "REALIZAÇÃO"
+text = "KEY_PRESENTED_BY"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1271985077]
 layout_mode = 1

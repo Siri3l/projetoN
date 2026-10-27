@@ -10,7 +10,8 @@ var paths := [
 	"res://menu/language_settings.tscn", "res://character/character_creator.tscn",
 	"res://scenes/minigame_select.tscn", "res://scenes/combate_minigame.tscn",
 	"res://scenes/victory_screen.tscn", "res://scenes/combate_defeat_screen.tscn",
-	"res://scenes/combate_victory_screen.tscn"
+	"res://scenes/combate_victory_screen.tscn", "res://scenes/ginastica/mode_select.tscn",
+	"res://scenes/ginastica/awards.tscn", "res://scenes/credits/credits.tscn"
 ]
 
 func _initialize() -> void:
@@ -53,10 +54,22 @@ func check_bounds(scene: Node, path: String) -> void:
 	for child in scene.find_children("*", "Control", true, false):
 		if not child.is_visible_in_tree():
 			continue
+		# Scrollable choices are visible only inside their clipping ancestors.
+		var visible_rect: Rect2 = child.get_global_rect()
+		var ancestor: Node = child.get_parent()
+		while ancestor != null:
+			if ancestor is Control and ancestor.clip_contents:
+				visible_rect = visible_rect.intersection(ancestor.get_global_rect())
+			ancestor = ancestor.get_parent()
+		if not visible_rect.has_area():
+			continue
 		if child is BaseButton or child is Slider:
-			require(canvas.encloses(child.get_global_rect()), path + ": control outside canvas: " + str(child.get_path()) + " " + str(child.get_global_rect()))
+			require(canvas.encloses(visible_rect), path + ": control outside canvas: " + str(child.get_path()) + " " + str(visible_rect))
 		if child is Label or child is Button:
-			require(child.get_theme_font("font").resource_path == "res://Font/NDCFont.otf", "Unexpected interface font: " + str(child.get_path()))
+			var font: Font = child.get_theme_font("font")
+			var access = root.get_node("Accessibility")
+			var expected: Font = access.readable_font if access.options.readable_font else access.interface_font
+			require(font == expected, "Unexpected interface font: " + str(child.get_path()))
 
 func run_checks() -> void:
 	root.content_scale_size = Vector2i(1152, 720)
@@ -90,11 +103,11 @@ func run_checks() -> void:
 			var ba: String = combat.check_result(b, a)
 			require((a == b and ab == "empate") or (a != b and ab != ba), "Combat rules are inconsistent")
 	combat.current_enemy_index = 4
-	combat.enemy_max_health = 5
-	combat.enemy_health = 5
+	combat.enemy_max_health = combat.get_enemy_max_health()
+	combat.enemy_health = combat.enemy_max_health
 	combat.setup_enemy_controls()
 	combat.update_health()
-	require(combat.get_node("Arena/EnemyArea/EnemyLives/Heart5").visible, "Boss fifth heart missing")
+	require(combat.enemy_max_health == 3 and not combat.get_node("Arena/EnemyArea/EnemyLives/Heart5").visible, "Boss must show only three hearts")
 	await save_preview("combat_boss")
 	var gym = await open_scene("res://scenes/ginastica/GinasticaMinigame.tscn")
 	for movement in gym.movements.values():
@@ -137,6 +150,8 @@ func run_checks() -> void:
 				var color: Color = border.get_theme_stylebox("panel").border_color
 				require(color.g > color.r if i == 0 else color.r > color.g, "Feedback color does not match correctness")
 		await save_preview("gym_automatic_feedback")
+		require(gym.judges.visible and gym.judges.hint_count == 1, "A wrong sequence must show a subtle judge hint")
+		var performed_sequence: Array = gym.sequence.duplicate()
 		for slot in slots:
 			if slot.occupied:
 				slot.card.remove_from_slot()
@@ -156,15 +171,10 @@ func run_checks() -> void:
 		await create_timer(.8).timeout
 		await save_preview("gym_floor_routine")
 		Engine.time_scale = 15.0
-		require(await wait_for_phase(gym, gym.Phase.JUDGING), "Judges did not react after the floor routine")
-		require(gym.get_node("Timeline").visible and not gym.presentation.visible, "Editing interface did not return before judging")
-		require(gym.presentation.played_movements == gym.sequence, "Athlete did not perform the selected order")
-		Engine.time_scale = 1.0
-		await create_timer(.5).timeout
-		await save_preview("gym_judges")
-		Engine.time_scale = 15.0
-		require(await wait_for_phase(gym, gym.Phase.ARRANGING), "Next round did not unlock after judging")
-		require(gym.current_level == 2 and gym.judges.reaction_count == 1, "Duplicate checking advanced or judged twice")
+		require(await wait_for_phase(gym, gym.Phase.ARRANGING), "Next round did not unlock after the routine")
+		require(gym.get_node("Timeline").visible and not gym.presentation.visible, "Editing interface did not return after the routine")
+		require(gym.presentation.played_movements == performed_sequence, "Athlete did not perform the selected order")
+		require(gym.current_level == 2 and gym.judges.hint_count == 1 and not gym.judges.visible, "Correct play must advance once without a judge interruption")
 		Engine.time_scale = 1.0
 		gym._set_phase(gym.Phase.COMPLETE)
 		gym._set_editing_visible(false)
@@ -198,7 +208,11 @@ func run_checks() -> void:
 							break
 			await process_frame
 		await process_frame
-		require(current_scene != null and current_scene.scene_file_path == "res://scenes/victory_screen.tscn", "Completing all rounds did not reach victory")
+		require(current_scene != null and current_scene.scene_file_path == "res://scenes/ginastica/awards.tscn", "Completing normal mode must reach the podium ceremony")
+		var awards_deadline := Time.get_ticks_msec() + 3000
+		while (current_scene == null or current_scene.scene_file_path != "res://scenes/victory_screen.tscn") and Time.get_ticks_msec() < awards_deadline:
+			await process_frame
+		require(current_scene.scene_file_path == "res://scenes/victory_screen.tscn", "Ceremony must lead to infinite or menu choices")
 		Engine.time_scale = 1.0
 	# Customization: every selector, garment and color reaches the live SVG avatar.
 	var creator = await open_scene("res://character/character_creator.tscn")
@@ -271,5 +285,5 @@ func run_checks() -> void:
 	await create_timer(0.3).timeout
 	await process_frame
 	await process_frame
-	print("INTERFACE_REGRESSION: ", failures.size(), " failure(s); 132 scene/locale/size combinations and gameplay checks")
+	print("INTERFACE_REGRESSION: ", failures.size(), " failure(s); ", paths.size() * 12, " scene/locale/size combinations and gameplay checks")
 	quit(0 if failures.is_empty() else 1)

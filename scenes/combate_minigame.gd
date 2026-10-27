@@ -17,6 +17,7 @@ signal enemy_ready(index: int)
 
 var current_enemy_index := 0
 var rounds_against_enemy := 0
+var planned_enemy_action := "soco"
 
 var rps_actions := ["pedra", "papel", "tesoura"]
 
@@ -90,6 +91,7 @@ func _ready():
 func _start_enemy_entry() -> void:
 	round_processing = true
 	var expected_index := current_enemy_index
+	_prepare_enemy_turn()
 	await presentation.enemy_intro(current_enemy_index)
 	if current_enemy_index != expected_index:
 		return
@@ -111,31 +113,8 @@ func choose_action(player_action: String):
 	round_processing = true
 	presentation.set_cards_locked(true, player_action)
 
-	var enemy_action: String
-
-	match current_enemy_index:
-		0:
-			# Água-viva: sempre usa Soco.
-			enemy_action = "soco"
-
-		1:
-			# Cobra: empata nas três primeiras rodadas.
-			if rounds_against_enemy < 3:
-				enemy_action = player_action
-			else:
-				enemy_action = "agarre"
-
-		2:
-			# Dinossauro: usa Soco ou Chute.
-			enemy_action = ["soco", "chute"].pick_random()
-
-		3:
-			# Morcego: usa qualquer um dos cinco golpes.
-			enemy_action = actions.pick_random()
-
-		4:
-			# Mufasa: usa Pedra, Papel ou Tesoura.
-			enemy_action = rps_actions.pick_random()
+	# Use exactly the move shown before the child chooses a card.
+	var enemy_action: String = player_action if current_enemy_index == 1 and rounds_against_enemy < 3 else planned_enemy_action
 
 	rounds_against_enemy += 1
 
@@ -195,8 +174,18 @@ func choose_action(player_action: String):
 
 	if current_enemy_index == 3:
 		await presentation.shuffle_cards()
+	_prepare_enemy_turn()
 	round_processing = false
 	presentation.ready_for_choice()
+
+func _prepare_enemy_turn() -> void:
+	match current_enemy_index:
+		0: planned_enemy_action = "soco"
+		1: planned_enemy_action = "agarre"
+		2: planned_enemy_action = ["soco", "chute"].pick_random()
+		3: planned_enemy_action = actions.pick_random()
+		4: planned_enemy_action = rps_actions[rounds_against_enemy % rps_actions.size()]
+	presentation.guidance.update_turn()
 
 
 func update_enemy_visual():
@@ -334,9 +323,6 @@ func setup_enemy_controls():
 
 
 func get_enemy_max_health() -> int:
-	if current_enemy_index == 4:
-		return 5
-
 	return 3
 
 

@@ -58,7 +58,9 @@ var hair_colors := [
 	Color("#c95caa"),
 	Color("#6aa85c"),
 	Color("#e8e8e8"),
-	Color("#a9b0bd")
+	Color("#a9b0bd"),
+	Color("#ef9cc4"), Color("#9b7ace"), Color("#46b7ac"), Color("#d27845"),
+	Color("#f4e0ba"), Color("#772944")
 ]
 
 # Índices
@@ -74,13 +76,26 @@ var nose_index := 1
 var shirt_color_index := 0
 var pants_color_index := 1
 var shoe_color_index := 2
+var face_accessory_index := 0
+var hair_accessory_index := 0
+var accessory_color_index := 6
+var face_accessory: Sprite2D
+var hair_accessory: Sprite2D
+var skirt: Sprite2D
 
 const CLOTHING_COLORS: Array[Color] = [
 	Color("#53b9d5"), Color("#424c87"), Color("#ef766e"),
-	Color("#ffd46d"), Color("#a88ad5"), Color("#70bf9b")
+	Color("#ffd46d"), Color("#a88ad5"), Color("#70bf9b"),
+	Color("#ef93bf"), Color("#c64e92"), Color("#ac3d6b"),
+	Color("#743b9a"), Color("#2f9694"), Color("#2976be"),
+	Color("#e77b38"), Color("#944f36"), Color("#f7f2e7"),
+	Color("#25364e"), Color("#a5d7f2"), Color("#b7d36d")
 ]
-const SHIRT_STYLE_COUNT := 6
-const PANTS_STYLE_COUNT := 6
+const HAIR_STYLE_COUNT := 12
+const FACE_ACCESSORY_COUNT := 4
+const HAIR_ACCESSORY_COUNT := 3
+const SHIRT_STYLE_COUNT := 10
+const PANTS_STYLE_COUNT := 10
 const SHOE_STYLE_COUNT := 6
 var waistband: Sprite2D
 var foot_l: Sprite2D
@@ -102,6 +117,9 @@ func _ready():
 	change_mouth(mouth_index)
 	set_hair_color(hair_color_index)
 	change_nose(nose_index)
+	change_face_accessory(face_accessory_index)
+	change_hair_accessory(hair_accessory_index)
+	set_accessory_color(accessory_color_index)
 	set_clothing_color("shirt", shirt_color_index)
 	set_clothing_color("pants", pants_color_index)
 	set_clothing_color("shoe", shoe_color_index)
@@ -149,7 +167,7 @@ func change_shirt(index: int):
 		shirt_body.position = body_skin.position
 		_fit_piece(shirt_body, Vector2(270, 285))
 		var sleeve := load_texture_if_exists("res://character/wardrobe/sleeve.svg")
-		var sleeve_length := 210.0 if index in [4, 6] else 110.0
+		var sleeve_length := 210.0 if index in [4, 6, 8] else 110.0
 		for pair in [[shirt_sleeve_l, arm_l_skin, $Skeleton2D/Body/Arm_L], [shirt_sleeve_r, arm_r_skin, $Skeleton2D/Body/Arm_R]]:
 			var piece: Sprite2D = pair[0]
 			var skin: Sprite2D = pair[1]
@@ -161,8 +179,10 @@ func change_shirt(index: int):
 			piece.position = origin + arm_axis * (sleeve_length / 2.0 - 12.0)
 			piece.rotation = arm_axis.angle() - PI / 2.0
 			_fit_piece(piece, Vector2(140, sleeve_length))
-			piece.visible = index != 3
+			piece.visible = index not in [3, 7, 9]
 		set_clothing_color("shirt", shirt_color_index)
+		if is_instance_valid(skirt):
+			skirt.visible = index in [9, 10]
 		return
 	shirt_index = index
 
@@ -261,8 +281,8 @@ func change_hair(index: int):
 		hair_index = index
 		hair.texture = texture
 		# The attachment point is the forehead, not the center of the texture.
-		var widths: Array[float] = [370.0, 320.0, 320.0, 330.0]
-		var hairlines: Array[float] = [.88, .60, .60, .56]
+		var widths: Array[float] = [370.0, 320.0, 320.0, 330.0, 330.0, 330.0, 330.0, 330.0, 360.0, 340.0, 320.0, 330.0]
+		var hairlines: Array[float] = [.88, .60, .60, .56, .50, .40, .40, .50, .40, .40, .60, .60]
 		var profile := clampi(index - 1, 0, widths.size() - 1)
 		var factor := widths[profile] / texture.get_width()
 		hair.scale = Vector2(factor, factor)
@@ -313,6 +333,8 @@ func set_clothing_color(part: String, index: int) -> void:
 		"shirt":
 			shirt_color_index = index
 			pieces = [shirt_body, shirt_sleeve_l, shirt_sleeve_r]
+			if is_instance_valid(skirt):
+				pieces.append(skirt)
 		"pants":
 			pants_color_index = index
 			pieces = [pants_l, pants_r]
@@ -326,6 +348,22 @@ func set_clothing_color(part: String, index: int) -> void:
 
 
 func _create_accessories() -> void:
+	skirt = Sprite2D.new()
+	skirt.name = "Skirt"
+	$Skeleton2D/Body.add_child(skirt)
+	skirt.texture = load("res://character/wardrobe/skirt.svg")
+	skirt.position = body_skin.position + Vector2(0, 146)
+	skirt.z_index = 1
+	skirt.visible = false
+	face_accessory = Sprite2D.new()
+	face_accessory.name = "FaceAccessory"
+	$Skeleton2D/Body/Head.add_child(face_accessory)
+	face_accessory.position = eyes.position
+	face_accessory.z_index = 4
+	hair_accessory = Sprite2D.new()
+	hair_accessory.name = "HairAccessory"
+	$Skeleton2D/Body/Head.add_child(hair_accessory)
+	hair_accessory.z_index = 5
 	# New layers share the existing bones; original drawings and animations stay intact.
 	waistband = Sprite2D.new()
 	waistband.name = "Waistband"
@@ -346,6 +384,26 @@ func _create_accessories() -> void:
 
 
 # Poses animate the existing joints. All SVG layers inherit their bone's motion.
+func change_face_accessory(index: int) -> void:
+	face_accessory_index = clampi(index, 0, FACE_ACCESSORY_COUNT)
+	face_accessory.visible = face_accessory_index != 0
+	if face_accessory_index != 0:
+		face_accessory.texture = load_texture_if_exists("res://character/accessories/face_%02d.svg" % face_accessory_index)
+
+func change_hair_accessory(index: int) -> void:
+	hair_accessory_index = clampi(index, 0, HAIR_ACCESSORY_COUNT)
+	hair_accessory.visible = hair_accessory_index != 0
+	if hair_accessory_index != 0:
+		hair_accessory.texture = load_texture_if_exists("res://character/accessories/hair_%02d.svg" % hair_accessory_index)
+		hair_accessory.position = Vector2(105, -91) if index == 1 else (Vector2(-105, -76) if index == 2 else Vector2(0, -108))
+		_fit_piece(hair_accessory, Vector2(280, 100) if index == 3 else Vector2(108, 88))
+	set_accessory_color(accessory_color_index)
+
+func set_accessory_color(index: int) -> void:
+	accessory_color_index = clampi(index, 0, CLOTHING_COLORS.size() - 1)
+	if is_instance_valid(hair_accessory):
+		hair_accessory.modulate = CLOTHING_COLORS[accessory_color_index]
+
 # Values: body angle, left/right arm, left/right leg, horizontal/vertical offset.
 func play_movement(movement_id: String) -> void:
 	reset_pose()

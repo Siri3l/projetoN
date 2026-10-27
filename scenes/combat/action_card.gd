@@ -8,6 +8,7 @@ var key_label: Label
 var selected := false
 var broken := false
 var hover_tween: Tween
+var hint_badge: TextureRect
 
 const COLORS := {
 	"soco": Color("#efaaa0"), "chute": Color("#f1cf82"),
@@ -34,12 +35,16 @@ func _ready() -> void:
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_size_override("font_size", 20)
+	caption.add_theme_font_override("font", Accessibility.interface_font)
+
 	caption.add_theme_color_override("font_color", Color("#26374b"))
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	key_label = Label.new()
 	add_child(key_label)
 	key_label.position = Vector2(13, 5)
 	key_label.add_theme_font_size_override("font_size", 16)
+	key_label.add_theme_font_override("font", Accessibility.interface_font)
+
 	key_label.add_theme_color_override("font_color", Color("#26374b"))
 	key_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mouse_entered.connect(_hover.bind(true))
@@ -47,6 +52,21 @@ func _ready() -> void:
 	focus_entered.connect(_hover.bind(true))
 	focus_exited.connect(_hover.bind(false))
 	refresh_style()
+	hint_badge = TextureRect.new()
+	hint_badge.name = "PictureHint"
+	hint_badge.position = Vector2(125, 5)
+	hint_badge.size = Vector2(45, 38)
+	hint_badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hint_badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hint_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hint_badge)
+	hint_badge.hide()
+
+func set_hint(recommended: bool, safe_draw := false) -> void:
+	hint_badge.visible = recommended or safe_draw
+	if hint_badge.visible:
+		hint_badge.texture = load("res://assets/combat/result_win.svg" if recommended else "res://assets/combat/result_draw.svg")
+	tooltip_text = tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text))
 
 
 func configure(id: String, title: String) -> void:

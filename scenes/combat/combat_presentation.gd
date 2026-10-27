@@ -10,6 +10,7 @@ const DRAW := Color("#a37b2d")
 const POSITIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg")
 const NEGATIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
 const LEVEL_UP := preload("res://audio/ui/level_up.ogg")
+const DRAW_SOUND := preload("res://audio/combat/draw_chime.wav")
 
 var game: Control
 var cards: Array = []
@@ -30,6 +31,11 @@ var your_choice: TextureRect
 var their_choice: TextureRect
 var cue: Label
 var audio: AudioStreamPlayer
+var guidance: Control
+var result_picture: TextureRect
+var last_result_sound: AudioStream
+var choice_instruction: Label
+var lost_heart_picture: TextureRect
 
 func _exit_tree() -> void:
 	if is_instance_valid(audio):
@@ -65,21 +71,28 @@ func build(controller: Control) -> void:
 		card_tray.add_child(card)
 		card.pressed.connect(func(): game.choose_action(card.action_id))
 		cards.append(card)
-	var instruction := label(overlay, Rect2(24, 490, 1104, 40), "KEY_CHOOSE_YOUR_MOVEMENT", 23)
-	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	progress = label(overlay, Rect2(450, 24, 252, 48), "", 24)
+	choice_instruction = label(overlay, Rect2(24, 492, 1104, 40), "COMBAT_STAR_HINT", 25)
+	choice_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	choice_instruction.hide()
+	progress = label(overlay, Rect2(380, 24, 200, 48), "", 24)
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint = label(overlay, Rect2(48, 451, 1056, 40), "", 18)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_panel = Panel.new()
 	overlay.add_child(status_panel)
-	status_panel.position = Vector2(366, 248)
-	status_panel.size = Vector2(420, 114)
+	status_panel.position = Vector2(360, 242)
+	status_panel.size = Vector2(432, 190)
 	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	status_panel.add_theme_stylebox_override("panel", box(Color("#fffdfa"), Color("#d8caa9")))
-	status_title = label(status_panel, Rect2(10, 6, 400, 49), "COMBAT_RESULT", 25)
+	result_picture = icon(status_panel, Rect2(158, 4, 116, 87), "result_draw")
+	result_picture.hide()
+	lost_heart_picture = icon(overlay, Rect2(300, 132, 52, 52), "heart_lost")
+	lost_heart_picture.hide()
+	status_title = label(status_panel, Rect2(12, 91, 408, 44), "COMBAT_RESULT", 32)
+	status_title.add_theme_font_override("font", Accessibility.interface_font)
 	status_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_detail = label(status_panel, Rect2(16, 56, 388, 50), "COMBAT_WATCH_OPPONENT", 17)
+	status_detail = label(status_panel, Rect2(14, 137, 404, 49), "COMBAT_WATCH_OPPONENT", 22)
+	status_detail.add_theme_font_override("font", Accessibility.interface_font)
 	status_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	duel = Control.new()
 	overlay.add_child(duel)
@@ -100,6 +113,10 @@ func build(controller: Control) -> void:
 	audio.bus = "SFX"
 	audio.volume_db = -12
 	add_child(audio)
+	guidance = preload("res://scenes/combat/combat_guidance.gd").new()
+	guidance.name = "PictureGuidance"
+	overlay.add_child(guidance)
+	guidance.build(self)
 	_layout()
 	queue_redraw()
 
@@ -120,6 +137,8 @@ func label(parent: Node, rect: Rect2, text_key: String, font_size: int) -> Label
 	node.size = rect.size
 	node.text = text_key
 	node.add_theme_font_size_override("font_size", font_size)
+	node.add_theme_font_override("font", Accessibility.interface_font)
+
 	node.add_theme_color_override("font_color", INK)
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -149,7 +168,7 @@ func _layout() -> void:
 	game.get_node("Background").color = Color("#fff6e6")
 	var top := game.get_node("TopBar") as HBoxContainer
 	top.custom_minimum_size.y = 60
-	rect(top, Rect2(24, 16, 1104, 60))
+	rect(top, Rect2(24, 16, 820, 60))
 	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
 	var back := game.get_node("TopBar/BackButton") as Button
 	back.custom_minimum_size = Vector2(240, 56)
@@ -224,6 +243,7 @@ func set_enemy(index: int) -> void:
 	progress.text = "%d / 5" % (index + 1)
 	hint.text = ["COMBAT_HINT_JELLY", "COMBAT_HINT_SNAKE", "COMBAT_HINT_DINO", "COMBAT_HINT_BAT", "COMBAT_HINT_MUFASA"][index]
 	duel.hide()
+	result_picture.hide()
 	set_status("COMBAT_RESULT", "COMBAT_WATCH_OPPONENT", Color("#c7b987"))
 
 
@@ -262,6 +282,9 @@ func _process(delta: float) -> void:
 
 func stage(value: String) -> void:
 	current_stage = value
+	choice_instruction.visible = value == "ready"
+	if value != "feedback":
+		lost_heart_picture.hide()
 	stage_changed.emit(value)
 
 
@@ -276,6 +299,11 @@ func set_cards_locked(locked: bool, selected_action := "") -> void:
 
 func set_status(title_key: String, detail: String, color: Color) -> void:
 	Accessibility.announce(tr(title_key) + ". " + tr(detail))
+	result_picture.hide()
+	if current_stage in ["shuffle", "boss_break", "announcement"]:
+		var picture_name := "power_shuffle" if current_stage == "shuffle" else ("power_reverse" if current_stage == "boss_break" else ("result_win" if color == WIN else "result_lose"))
+		result_picture.texture = load("res://assets/combat/%s.svg" % picture_name)
+		result_picture.show()
 	status_panel.show()
 	status_title.text = title_key
 	status_detail.text = detail
@@ -313,6 +341,8 @@ func set_card_order(order: Array, animate := true) -> void:
 
 func shuffle_cards() -> void:
 	stage("shuffle")
+	if game.rounds_against_enemy > 0:
+		guidance.speak("shuffle", "COMBAT_BAT_REMEMBER")
 	set_cards_locked(true)
 	set_status("COMBAT_BAT_SHUFFLE", "COMBAT_BAT_REMEMBER", Color("#8b6db3"))
 	var order := card_order.duplicate()
@@ -324,6 +354,7 @@ func shuffle_cards() -> void:
 
 func enemy_intro(index: int) -> void:
 	stage("intro")
+	guidance.speak("power_%d" % index, ["COMBAT_TEACH_JELLY", "COMBAT_TEACH_SNAKE", "COMBAT_TEACH_DINO", "COMBAT_TEACH_BAT", "COMBAT_TEACH_BOSS"][index])
 	set_cards_locked(true)
 	enemy.modulate.a = 0
 	enemy.position = enemy_home + Vector2(70, -35 if index == 3 else 0)
@@ -366,6 +397,7 @@ func _shards(center: Vector2, color: Color) -> void:
 
 func play_contact(player_action: String, enemy_action: String) -> void:
 	stage("approach")
+	result_picture.hide()
 	status_panel.hide()
 	duel.show()
 	your_choice.texture = load("res://assets/combat/%s.svg" % player_action)
@@ -499,11 +531,18 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	elif game.current_enemy_index == 3:
 		detail = tr("COMBAT_BAT_INVERTED")
 	set_status(title_key, detail, color)
+	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
+	result_picture.show()
+	if result != "empate":
+		lost_heart_picture.position = Vector2(800 if result == "vitoria" else 300, 132)
+		lost_heart_picture.show()
 	for card in cards:
 		if card.selected:
 			card.add_theme_stylebox_override("disabled", card.box(color.lightened(.82), color, 5))
-	play_sound(POSITIVE if result == "vitoria" else (NEGATIVE if result == "derrota" else LEVEL_UP), 1.0 if result != "empate" else .8)
-	await get_tree().create_timer(.85).timeout
+	last_result_sound = POSITIVE if result == "vitoria" else (NEGATIVE if result == "derrota" else DRAW_SOUND)
+	play_sound(last_result_sound)
+	var spoken_duration: float = guidance.play_result(result)
+	await get_tree().create_timer(maxf(2.0, spoken_duration + .2)).timeout
 
 
 func animate_lost_heart(heart: Control) -> void:

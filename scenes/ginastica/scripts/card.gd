@@ -24,6 +24,8 @@ var tween_handle: Tween
 
 var last_mouse_pos: Vector2
 var mouse_velocity: Vector2
+var dragging := false
+var suppress_click_until := 0
 
 @export var movement_id: String = ""
 
@@ -60,18 +62,23 @@ func setup_card_contents():
 	movement_image.position = Vector2(10, 10)
 	movement_image.size = Vector2(
 		size.x - 20,
-		size.y - 90
+		size.y - 106
 	)
 
 	movement_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	movement_name.position = Vector2(
 		10,
-		size.y - 75
+		size.y - 84
 	)
 	movement_name.size = Vector2(
 		size.x - 20,
-		65
+		80
 	)
+	if size.x > size.y * 1.7:
+		movement_image.position = Vector2(6, 8)
+		movement_image.size = Vector2(64, size.y - 16)
+		movement_name.position = Vector2(76, 4)
+		movement_name.size = Vector2(size.x - 82, size.y - 8)
 func reset_shadow():
 	shadow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shadow.offset_top = 24
@@ -85,8 +92,10 @@ func setup_movement():
 
 	var movement = game.movements[movement_id]
 
-	movement_name.text = str(movement["name"])
-	tooltip_text = tr(movement_name.text)
+	movement_name.text = "GYM_CARD_" + movement_id.to_upper()
+	tooltip_text = tr(str(movement["name"]))
+	movement_name.add_theme_font_override("font", Accessibility.interface_font)
+	movement_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var image_path: String = str(movement["image"])
 
@@ -97,6 +106,8 @@ func setup_movement():
 
 		print("[Card] Imagem carregada:", image_path)
 func _activate_card() -> void:
+	if dragging or Time.get_ticks_msec() < suppress_click_until:
+		return
 	if not get_tree().current_scene.can_play:
 		return
 	if locked:
@@ -106,6 +117,49 @@ func _activate_card() -> void:
 
 func _process(delta: float) -> void:
 	handle_shadow(delta)
+
+func stop_motion() -> void:
+	for tween in [tween_hover, tween_rot, tween_handle]:
+		if tween and tween.is_running():
+			tween.kill()
+	scale = Vector2.ONE
+	card_texture.material.set_shader_parameter("x_rot", 0.0)
+	card_texture.material.set_shader_parameter("y_rot", 0.0)
+
+func _get_drag_data(at_position: Vector2) -> Variant:
+	var game = get_tree().current_scene
+	if not game.can_play or game.sandbox_mode:
+		return null
+	stop_motion()
+	dragging = true
+	suppress_click_until = Time.get_ticks_msec() + 200
+	var preview := Control.new()
+	var face := TextureRect.new()
+	preview.add_child(face)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.texture = content_viewport.get_texture()
+	face.position = -at_position
+	face.size = size
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_drag_preview(preview)
+	modulate.a = .3
+	return {"type": "gym_card", "card": self}
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and dragging:
+		dragging = false
+		modulate.a = 1.0
+		suppress_click_until = Time.get_ticks_msec() + 100
+
+func _can_drop_data(_position: Vector2, data: Variant) -> bool:
+	return data is Dictionary and data.get("type") == "gym_card" and is_instance_valid(data.get("card")) and data.card != self and get_tree().current_scene.can_play
+
+func _drop_data(_position: Vector2, data: Variant) -> void:
+	if locked:
+		get_tree().current_scene.move_card(data.card, current_slot)
+	elif data.card.locked:
+		data.card.remove_from_slot()
 func destroy() -> void:
 	card_texture.use_parent_material = true
 	if tween_destroy and tween_destroy.is_running():
@@ -133,7 +187,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	if Accessibility.options.reduced_motion:
 		return
 
-	if locked:
+	if locked or dragging:
 		return
 
 	if not event is InputEventMouseMotion:
@@ -157,7 +211,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
 func _on_mouse_entered() -> void:
-	if Accessibility.options.reduced_motion or locked or not get_tree().current_scene.can_play:
+	if Accessibility.options.reduced_motion or locked or dragging or not get_tree().current_scene.can_play:
 		return
 
 	if tween_hover and tween_hover.is_running():
@@ -168,8 +222,8 @@ func _on_mouse_entered() -> void:
 	tween_hover.set_trans(Tween.TRANS_ELASTIC)
 	tween_hover.set_parallel(true)
 
-	tween_hover.tween_property(self, "scale", Vector2(1.2, 1.2), 0.4)
-	tween_hover.tween_property(self, "position:y", hand_position.y - 60.0, 0.4)
+	tween_hover.tween_property(self, "scale", Vector2(1.06, 1.06), 0.2)
+	tween_hover.tween_property(self, "position:y", hand_position.y - 12.0, 0.2)
 
 	z_index = 100
 func _on_mouse_exited() -> void:
@@ -202,6 +256,8 @@ func _on_mouse_exited() -> void:
 func remove_from_slot():
 	if not get_tree().current_scene.can_play:
 		return
+	get_tree().current_scene._dismiss_hint()
+	UISounds.play_slider()
 	if tween_handle and tween_handle.is_running():
 		tween_handle.kill()
 	print("[Card] Removendo do slot:", name)
@@ -226,6 +282,7 @@ func remove_from_slot():
 	z_index = 0
 
 	get_tree().current_scene.organize_hand()
+	tooltip_text = tr(movement_name.text)
 
 	print("[Card] Voltou para a mão:", name)
 
@@ -250,13 +307,24 @@ func show_feedback(correct: bool) -> void:
 	badge.size = Vector2(32, 32)
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	badge.text = "✓" if correct else "×"
-	tooltip_text = "Correto" if correct else "Tente novamente"
+	tooltip_text = tr(movement_name.text) + ". " + tr("GYM_CARD_RETURN")
 	badge.add_theme_font_size_override("font_size", 26)
 	badge.add_theme_color_override("font_color", Color.WHITE)
 	var badge_style := StyleBoxFlat.new()
 	badge_style.bg_color = style.border_color
 	badge_style.set_corner_radius_all(8)
 	badge.add_theme_stylebox_override("normal", badge_style)
+	if not correct:
+		var return_picture := TextureRect.new()
+		return_picture.name = "ReturnToHandHint"
+		return_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		return_picture.texture = load("res://assets/ui/return_card.svg")
+		return_picture.position = Vector2(4, 4)
+		return_picture.size = Vector2(44, 34)
+		return_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		return_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		border.add_child(return_picture)
 
 
 func clear_feedback() -> void:
@@ -278,23 +346,4 @@ func _refresh_accessible_feedback() -> void:
 		card_texture.material.set_shader_parameter("y_rot", 0.0)
 
 func resize_contents_to_card():
-	card_texture.position = Vector2.ZERO
-	card_texture.size = size
-
-	movement_image.position = Vector2(10, 10)
-	movement_image.size = Vector2(
-		size.x - 20,
-		size.y - 90
-	)
-
-	movement_name.position = Vector2(
-		10,
-		size.y - 75
-	)
-
-	movement_name.size = Vector2(
-		size.x - 20,
-		65
-	)
-
-	shadow.position.y = size.y - 5
+	setup_card_contents()

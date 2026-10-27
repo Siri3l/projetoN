@@ -18,6 +18,7 @@ extends Control
 
 func _ready() -> void:
 	BackgroundMusic.play_music()
+	_add_credits_button()
 	UISounds.connect_buttons(self)
 	if player != null:
 		if not GameData.session_character_initialized:
@@ -43,6 +44,24 @@ func _on_settings_pressed() -> void:
 		push_warning(
 			"Cena de configurações não encontrada: " + path
 		)
+
+func _add_credits_button() -> void:
+	var menu = $CenterContainer/Menu
+	var holder := Control.new()
+	holder.name = "CreditsControl"
+	holder.custom_minimum_size = Vector2(240, 64)
+	menu.add_child(holder)
+	menu.move_child(holder, 2)
+	var button := Button.new()
+	button.name = "Credits"
+	button.text = "KEY_CREDITS"
+	holder.add_child(button)
+	button.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var model: Button = $CenterContainer/Menu/Control3/Settings
+	for state in ["normal", "hover", "pressed"]:
+		button.add_theme_stylebox_override(state, model.get_theme_stylebox(state))
+	button.add_theme_color_override("font_color", Color.BLACK)
+	button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/credits/credits.tscn"))
 
 
 # =========================================================
@@ -113,7 +132,7 @@ func randomize_character() -> void:
 	# Camisa
 	var shirt_files: Array[int] = []
 	for i in range(1, 100):
-		var path := "res://character/clothes/shirt/shirt_%02d_body.svg" % i
+		var path := "res://character/wardrobe/top_%02d.svg" % i
 		if ResourceLoader.exists(path):
 			shirt_files.append(i)
 
@@ -125,7 +144,7 @@ func randomize_character() -> void:
 	# Calça
 	var pants_files: Array[int] = []
 	for i in range(1, 100):
-		var path := "res://character/clothes/pants/pants_%02d_l.svg" % i
+		var path := "res://character/wardrobe/bottom_%02d.svg" % i
 		if ResourceLoader.exists(path):
 			pants_files.append(i)
 
@@ -137,7 +156,7 @@ func randomize_character() -> void:
 	# Sapato
 	var shoe_files: Array[int] = []
 	for i in range(1, 100):
-		var path := "res://character/clothes/shoes/shoe_%02d_l.svg" % i
+		var path := "res://character/wardrobe/shoe_%02d.svg" % i
 		if ResourceLoader.exists(path):
 			shoe_files.append(i)
 

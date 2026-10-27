@@ -39,12 +39,21 @@ func ready(scene: Node) -> void:
 	Engine.time_scale = 20.0
 	require(await until(func(): return is_instance_valid(scene) and not scene.round_processing), "Enemy intro did not unlock cards")
 	Engine.time_scale = 1.0
+	require(scene.presentation.guidance.power_panel.visible and scene.presentation.guidance.turn_panel.visible, "Enemy power and next move must be shown before choosing")
+	require(scene.presentation.choice_instruction.visible, "Choice instruction must appear only when cards can be selected")
+	if scene.current_enemy_index != 1 or scene.rounds_against_enemy >= 3:
+		require(not scene.presentation.guidance.last_recommendations.is_empty(), "At least one visual winning hint must be available")
+		for action in scene.presentation.guidance.last_recommendations:
+			require(scene.check_result(action, scene.planned_enemy_action) == "vitoria", "Hint ignores the enemy power")
 
 func play_round(scene: Node, action: String, name := "") -> void:
 	var rounds: int = scene.rounds_against_enemy
 	var before_player: int = scene.player_health
 	var before_enemy: int = scene.enemy_health
+	var previewed_action: String = scene.planned_enemy_action
 	scene.choose_action(action)
+	if scene.current_enemy_index != 1 or rounds >= 3:
+		require(scene.last_round["enemy_action"] == previewed_action, "Enemy changed its move after showing the picture")
 	require(scene.last_round.get("player_action", "") == action, "Card triggered a different action")
 	require(not scene.last_round.get("applied", true), "Damage was applied before the clash")
 	require(scene.player_health == before_player and scene.enemy_health == before_enemy, "Health changed before contact")
@@ -68,6 +77,14 @@ func play_round(scene: Node, action: String, name := "") -> void:
 	require(await until(func(): return scene.presentation.current_stage == "feedback"), "Result feedback never appeared")
 	Engine.time_scale = 1.0
 	var result: String = frozen["result"]
+	require(scene.presentation.result_picture.visible, "Result must have a large picture")
+	require(not scene.presentation.choice_instruction.visible, "Do not ask a child to select a disabled card during feedback")
+	require(scene.presentation.lost_heart_picture.visible == (result != "empate"), "Draw must not show a lost-heart marker")
+	require(scene.presentation.guidance.last_spoken_key == {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result], "Spoken result does not match the round")
+	if root.get_node("Accessibility").options.combat_voice:
+		require(scene.presentation.guidance.voice.stream != null and scene.presentation.guidance.voice.stream.resource_path.ends_with("/%s.wav" % scene.presentation.guidance.last_spoken_key), "Result must use the recorded spoken clip")
+	if result == "empate":
+		require(scene.presentation.last_result_sound == scene.presentation.DRAW_SOUND, "Draw must have its own sound")
 	require(scene.player_health == before_player - (1 if result == "derrota" else 0), "Wrong player damage")
 	require(scene.enemy_health == before_enemy - (1 if result == "vitoria" else 0), "Wrong opponent damage")
 	require(scene.last_round["result"] == result and scene.last_round["applied"], "Outcome changed during animation")
@@ -89,6 +106,15 @@ func run_checks() -> void:
 		DirAccess.make_dir_recursive_absolute("res://tmp/review")
 	var jelly = await open_enemy(0)
 	await ready(jelly)
+	for folder in ["pt_BR", "en"]:
+		for key in ["win", "draw", "lose", "power_0", "power_1", "power_2", "power_3", "power_4", "shuffle"]:
+			var clip: AudioStream = load("res://audio/combat/%s/%s.wav" % [folder, key])
+			require(clip != null and clip.get_length() > .1, "Recorded combat speech missing: " + folder + "/" + key)
+	var access = root.get_node("Accessibility")
+	var original_combat_voice: bool = access.options.combat_voice
+	access.update_option("combat_voice", false)
+	require(jelly.presentation.guidance.speak("win", "COMBAT_SPOKEN_WIN") == 0.0 and not jelly.presentation.guidance.voice.playing, "Combat speech must be optional")
+	access.update_option("combat_voice", original_combat_voice)
 	await snapshot("combat_action_cards")
 	await play_round(jelly, "chute", "win")
 	await play_round(jelly, "soco", "draw")
@@ -123,6 +149,7 @@ func run_checks() -> void:
 	for i in range(5):
 		require(bat.presentation.cards[i].action_id == bat.actions[i], "Shuffle changed a card's identity")
 	var boss = await open_enemy(4)
+	require(boss.enemy_max_health == 3 and boss.enemy_health == 3, "Final boss should have three hearts")
 	require(await until(func(): return boss.presentation.current_stage == "boss_break"), "Mufasa did not start the card destruction")
 	require(boss.round_processing, "Boss accepted input during its entrance")
 	await create_timer(.65).timeout
@@ -138,17 +165,14 @@ func run_checks() -> void:
 	boss.choose_action("esquiva")
 	require(boss.last_round.is_empty(), "Destroyed action can still start a boss round")
 	await snapshot("combat_mufasa_three_cards")
-	# Deterministic seeded RPS until a final hit, with enough test health to
-	# exercise the real victory transition without bypassing the controller.
-	seed(42)
-	boss.enemy_health = 1
-	boss.player_health = 50
-	boss.update_health()
+	# A child can beat the boss at normal health by following the picture hints.
 	Engine.time_scale = 30.0
-	for attempt in range(12):
+	for attempt in range(3):
 		if not is_instance_valid(boss):
 			break
-		boss.choose_action("papel")
+		var hint_action: String = boss.presentation.guidance.last_recommendations[0]
+		boss.choose_action(hint_action)
+		require(boss.last_round["result"] == "vitoria", "Following the boss hint should win")
 		await until(func(): return not is_instance_valid(boss) or not boss.round_processing or current_scene != boss)
 	await process_frame
 	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss did not open the victory screen")

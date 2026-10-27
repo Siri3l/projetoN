@@ -2,8 +2,10 @@ extends CanvasLayer
 ## Persistent accessibility controls available from every screen (F2).
 signal changed
 
-var options := {"palette": 0, "contrast": false, "narration": false, "captions": true, "reduced_motion": false, "large_text": false, "slow_teaching": false, "readable_font": false}
+var options := {"palette": 0, "contrast": false, "narration": false, "captions": true, "reduced_motion": false, "large_text": false, "slow_teaching": false, "readable_font": false, "combat_voice": true}
 var readable_font := SystemFont.new()
+var interface_font: Font = preload("res://tema_principal.tres").default_font
+var root_theme: Theme = preload("res://tema_principal.tres").duplicate()
 var panel: PanelContainer
 var caption: Label
 var last_focus: Control
@@ -13,6 +15,11 @@ var saved_focus_modes: Dictionary = {}
 
 func _ready() -> void:
 	readable_font.font_names = PackedStringArray(["Segoe UI", "Arial", "sans-serif"])
+	var language_config := ConfigFile.new()
+	if language_config.load("user://language.cfg") == OK:
+		var locale: String = str(language_config.get_value("interface", "locale", "pt_BR"))
+		if locale in ["pt_BR", "en", "es", "fr"]:
+			TranslationServer.set_locale(locale)
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var config := ConfigFile.new()
@@ -21,8 +28,8 @@ func _ready() -> void:
 			options[key] = config.get_value("accessibility", key, options[key])
 	voices = DisplayServer.tts_get_voices_for_language(TranslationServer.get_locale().left(2))
 	var open := Button.new()
-	open.text = "Acessibilidade · F2"
-	open.add_theme_font_override("font", readable_font)
+	open.text = "A11Y_OPEN"
+	open.add_theme_font_override("font", interface_font)
 	open.add_theme_font_size_override("font_size", 18)
 	open.position = Vector2(880, 8)
 	open.custom_minimum_size = Vector2(260, 44)
@@ -35,7 +42,7 @@ func _ready() -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caption.add_theme_color_override("font_color", Color.WHITE)
-	caption.add_theme_font_override("font", readable_font)
+	caption.add_theme_font_override("font", interface_font)
 	caption.add_theme_font_size_override("font_size", 16)
 	caption.add_theme_color_override("font_shadow_color", Color.BLACK)
 	caption.add_theme_constant_override("shadow_outline_size", 3)
@@ -48,7 +55,7 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	panel.theme = preload("res://tema_principal.tres").duplicate()
 	panel.theme.default_font_size = 20
-	panel.theme.default_font = readable_font
+	panel.theme.default_font = interface_font
 	panel.position = Vector2(226, 58)
 	panel.size = Vector2(700, 590)
 	var style := StyleBoxFlat.new()
@@ -66,16 +73,16 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 10)
 	scroll.add_child(box)
 	var title := Label.new()
-	title.text = "Acessibilidade"
+	title.text = "A11Y_TITLE"
 	title.add_theme_font_size_override("font_size", 30)
 	box.add_child(title)
 	var palette := OptionButton.new()
-	for text in ["Cores padrão", "Protanopia · azul / amarelo", "Deuteranopia · azul / laranja", "Tritanopia · roxo / verde"]:
+	for text in ["A11Y_PALETTE_DEFAULT", "A11Y_PALETTE_PROTAN", "A11Y_PALETTE_DEUTER", "A11Y_PALETTE_TRITAN"]:
 		palette.add_item(text)
 	palette.selected = int(options.palette)
 	palette.item_selected.connect(func(index: int): update_option("palette", index))
 	box.add_child(palette)
-	var names := {"contrast": "Alto contraste", "narration": "Ler em voz alta ao navegar", "captions": "Legendas dos sons e movimentos", "reduced_motion": "Reduzir movimento na ginástica", "large_text": "Texto ampliado", "readable_font": "Fonte simples e legível", "slow_teaching": "Mais tempo para aprender a sequência"}
+	var names := {"contrast": "A11Y_CONTRAST", "narration": "A11Y_NARRATION", "combat_voice": "A11Y_COMBAT_VOICE", "captions": "A11Y_CAPTIONS", "reduced_motion": "A11Y_REDUCED_MOTION", "large_text": "A11Y_LARGE_TEXT", "readable_font": "A11Y_SIMPLE_FONT", "slow_teaching": "A11Y_SLOW_TEACHING"}
 	for key in names:
 		var check := CheckButton.new()
 		check.text = names[key]
@@ -83,15 +90,15 @@ func _ready() -> void:
 		check.toggled.connect(func(value: bool): update_option(key, value))
 		box.add_child(check)
 	var hint := Label.new()
-	hint.text = "Tab: navegar · Enter/Espaço: escolher · F2/Esc: fechar\nF3: ler os textos da tela. A leitura usa vozes do sistema."
+	hint.text = "A11Y_NAV_HELP"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(hint)
 	var test := Button.new()
-	test.text = "Ouvir teste de voz"
-	test.pressed.connect(func(): speak("A leitura em voz alta está pronta.", true))
+	test.text = "A11Y_TEST_VOICE"
+	test.pressed.connect(func(): speak(tr("A11Y_TEST_PHRASE"), true))
 	box.add_child(test)
 	var close := Button.new()
-	close.text = "Salvar e voltar ao jogo"
+	close.text = "A11Y_CLOSE"
 	close.pressed.connect(toggle_menu)
 	box.add_child(close)
 	panel.hide()
@@ -147,6 +154,9 @@ func _apply_later(reference: WeakRef) -> void:
 		_apply_control(control)
 
 func _apply_tree() -> void:
+	root_theme.default_font = readable_font if options.readable_font else interface_font
+	get_tree().root.theme = root_theme
+	panel.theme.default_font = root_theme.default_font
 	for node in get_tree().root.find_children("*", "Control", true, false):
 		_apply_control(node)
 	caption.visible = bool(options.captions)
@@ -155,17 +165,19 @@ func _apply_control(node: Control) -> void:
 	if not is_instance_valid(node):
 		return
 	if node is Label or node is RichTextLabel or node is BaseButton:
-		if not node.has_meta("a11y_base_font"):
-			node.set_meta("a11y_base_font", node.get_theme_font("font"))
-		node.add_theme_font_override("font", readable_font if options.readable_font else node.get_meta("a11y_base_font"))
+		var selected_font: Font = readable_font if options.readable_font else interface_font
+		node.add_theme_font_override("font", selected_font)
+		if node is RichTextLabel:
+			for variant in ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]:
+				node.add_theme_font_override(variant, selected_font)
 		if not node.has_meta("a11y_font"):
 			node.set_meta("a11y_font", node.get_theme_font_size("font_size"))
 		var base: int = node.get_meta("a11y_font")
-		node.add_theme_font_size_override("font_size", int(base * (1.2 if options.large_text else 1.0)))
+		node.add_theme_font_size_override("font_size", int(maxi(base, 22) * (1.2 if options.large_text else 1.0)))
 	if node is BaseButton and not node.has_meta("a11y_focus"):
 		node.set_meta("a11y_focus", true)
 		node.focus_mode = Control.FOCUS_ALL
-		node.focus_entered.connect(func(): speak(tr(node.text) if not node.text.is_empty() else node.tooltip_text))
+		node.focus_entered.connect(func(): speak(tr(node.text) if not node.text.is_empty() else tr(node.tooltip_text)))
 	if node is BaseButton:
 		var focus := StyleBoxFlat.new()
 		focus.bg_color = Color.TRANSPARENT
@@ -215,6 +227,6 @@ func speak(text: String, force: bool = false) -> void:
 	voices = DisplayServer.tts_get_voices_for_language(TranslationServer.get_locale().left(2))
 	if voices.is_empty():
 		if force:
-			caption.text = "Nenhuma voz disponível neste idioma. Instale uma voz nas configurações do sistema."
+			caption.text = "A11Y_NO_VOICE"
 		return
 	DisplayServer.tts_speak(text, voices[0], 80, 1.0, 1.0, 0, true)

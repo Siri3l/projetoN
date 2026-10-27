@@ -17,6 +17,10 @@ var languages: Dictionary[String, String] = {
 
 func _ready() -> void:
 	UISounds.connect_buttons(self)
+	portuguese_button.tooltip_text = "KEY_PORTUGUESE"
+	english_button.tooltip_text = "KEY_ENGLISH"
+	spanish_button.tooltip_text = "KEY_ESPANOL"
+	french_button.tooltip_text = "KEY_FRANCE"
 
 	portuguese_button.pressed.connect(
 		_on_language_selected.bind("Portuguese")
@@ -37,6 +41,9 @@ func _ready() -> void:
 func _on_language_selected(lang_name: String) -> void:
 	var locale: String = languages[lang_name]
 	TranslationServer.set_locale(locale)
+	var config := ConfigFile.new()
+	config.set_value("interface", "locale", locale)
+	config.save("user://language.cfg")
 
 	print("Idioma selecionado: ", lang_name, " (", locale, ")")
 

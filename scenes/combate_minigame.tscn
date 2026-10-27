@@ -27,54 +27,39 @@ color = Color(1, 0.9607843, 0.8745098, 1)
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1
-offset_bottom = 76.0
-grow_horizontal = 2
-anchor_left = 0
-anchor_top = 0
-anchor_bottom = 0
+anchor_right = 1.0
 offset_left = 24.0
 offset_top = 16.0
 offset_right = -24.0
+offset_bottom = 76.0
+grow_horizontal = 2
 
 [node name="Title" type="Label" parent="TopBar" unique_id=1081987472]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "KEY_MODE_COMBAT"
-size_flags_horizontal = 3
 
 [node name="BackButton" type="Button" parent="TopBar" unique_id=465076933]
 layout_mode = 2
 text = "KEY_COMBAT_QUIT"
 
 [node name="Arena" type="Control" parent="." unique_id=1877563596]
-custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1
-anchor_bottom = 0
+anchor_right = 1.0
 offset_left = 24.0
 offset_top = 96.0
 offset_right = -24.0
 offset_bottom = 476.0
 grow_horizontal = 2
 grow_vertical = 2
-anchor_left = 0
-anchor_top = 0
 
 [node name="PlayerArea" type="Control" parent="Arena" unique_id=323038896]
 custom_minimum_size = Vector2(540, 340)
-anchors_preset = -1
+layout_mode = 1
 offset_right = 540.0
 offset_bottom = 320.0
-layout_mode = 1
-anchor_left = 0
-anchor_top = 0
-anchor_right = 0
-anchor_bottom = 0
-offset_left = 0.0
-offset_top = 0.0
 
 [node name="Player" parent="Arena/PlayerArea" unique_id=456309838 instance=ExtResource("2_x0qw3")]
 position = Vector2(155, 170)
@@ -99,17 +84,15 @@ vertical_alignment = 1
 [node name="PlayerLives" type="HBoxContainer" parent="Arena/PlayerArea" unique_id=1534265877]
 custom_minimum_size = Vector2(160, 32)
 layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 42.0
 offset_right = 100.0
 offset_bottom = 74.0
 theme_override_constants/separation = 8
 alignment = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0
-anchor_right = 0.5
-anchor_bottom = 0
-offset_left = -100.0
-offset_top = 42.0
 
 [node name="Heart1" type="TextureRect" parent="Arena/PlayerArea/PlayerLives" unique_id=1127835468]
 custom_minimum_size = Vector2(32, 32)
@@ -134,16 +117,10 @@ stretch_mode = 5
 
 [node name="EnemyArea" type="Control" parent="Arena" unique_id=2043903898]
 custom_minimum_size = Vector2(540, 340)
-anchors_preset = -1
+layout_mode = 1
 offset_left = 564.0
-offset_top = 0.0
 offset_right = 1104.0
 offset_bottom = 320.0
-layout_mode = 1
-anchor_left = 0
-anchor_top = 0
-anchor_right = 0
-anchor_bottom = 0
 
 [node name="EnemyVisual" type="Sprite2D" parent="Arena/EnemyArea" unique_id=14863328]
 texture_filter = 1
@@ -184,17 +161,15 @@ text = "COMBAT_ENEMY_ACTION"
 [node name="EnemyLives" type="HBoxContainer" parent="Arena/EnemyArea" unique_id=198508406]
 custom_minimum_size = Vector2(160, 32)
 layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
 offset_left = -100.0
 offset_top = 42.0
 offset_right = 100.0
 offset_bottom = 74.0
 theme_override_constants/separation = 8
 alignment = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0
-anchor_right = 0.5
-anchor_bottom = 0
 
 [node name="Heart1" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=672101086]
 custom_minimum_size = Vector2(32, 32)
@@ -235,9 +210,7 @@ stretch_mode = 5
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0
 anchor_right = 0.5
-anchor_bottom = 0
 offset_left = -440.0
 offset_top = 348.0
 offset_right = 440.0
@@ -245,24 +218,21 @@ offset_bottom = 388.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
 text = "COMBAT_RESULT"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 26
 
 [node name="CardArea" type="Control" parent="." unique_id=1879938524]
-custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1
-anchor_bottom = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 24.0
 offset_top = -220.0
 offset_right = -24.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-anchor_left = 0
-anchor_top = 1
 
 [node name="Instruction" type="Label" parent="CardArea" unique_id=356921903]
 custom_minimum_size = Vector2(0, 32)
@@ -274,9 +244,10 @@ offset_left = -185.5
 offset_right = 185.5
 offset_bottom = 32.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "KEY_CHOOSE_YOUR_MOVEMENT"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 
 [node name="Cards" type="VBoxContainer" parent="CardArea" unique_id=1774587716]
 layout_mode = 1
