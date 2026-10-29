@@ -1,5 +1,29 @@
 # Verificação de interfaces e jogabilidade
 
+## Campanha, faixas e premiação do combate
+
+```powershell
+godot --headless --path . --script res://tests/combat_campaign_regression.gd
+```
+
+Percorre os oito adversários, confirma uma promoção por vitória e faixa preta no final, encerramento único sem falas concorrentes e medalha anexada ao vencedor. Verifica os oito personagens derrotados na premiação e o reinício pela faixa branca. Com renderizador gráfico e `-- --capture`, salva os adversários e a premiação em `tmp/review/campaign_*.png`.
+
+## Revisão dos menus, ginástica e combate
+
+```powershell
+godot --headless --path . --script res://tests/gameplay_refresh_regression.gd
+```
+
+Confere idiomas no menu, configurações simplificadas, fonte com sobreamostragem, escolha de Jiu-jitsu/Capoeira com regras idênticas, os três novos adversários, o Rei Leão e os doze áudios de resultado. Exercita dezesseis retornos rápidos de cartas à mão para detectar animações antigas e sobreposições, além da dica visual interativa dos juízes. Com renderizador gráfico e `-- --capture`, salva as telas `tmp/review/refresh_*.png`.
+
+## Menu principal e configurações simples
+
+```powershell
+godot --headless --path . --script res://tests/main_menu_regression.gd
+```
+
+Confere o botão circular Jogar, personagem à esquerda, convite para personalizar, balanço do título, idiomas circulares no menu, configurações de áudio e tela cheia e navegação para jogos, personagem e créditos em cartões. Verifica o encaixe das configurações nos quatro idiomas, três tamanhos de janela e texto ampliado. Com renderizador gráfico e `-- --capture`, salva as três telas em `tmp/review/menu_redesign_*.png`.
+
 ## Ginástica: arrastar, infinito e brincar livre
 
 ```powershell
@@ -77,9 +101,9 @@ As imagens são gravadas em `tmp/review/`. A inspeção visual complementa os te
 godot --headless --path . --script res://tests/combat_regression.gd
 ```
 
-Verifica a decisão do resultado antes da animação, bloqueio de cliques repetidos, embate no centro, dano aplicado uma vez, retorno dos personagens e liberação das cartas. Também cobre as três cópias da cobra, as ações do dinossauro, embaralhamento do morcego sem trocar a identidade das cartas, destruição das duas cartas no Mufasa, vitória final, derrota, revanche e saída durante o embate.
+Verifica a decisão do resultado antes da animação, bloqueio de cliques repetidos, embate no centro, dano aplicado uma vez, retorno dos personagens e liberação das cartas. Também cobre a imitação aleatória da cobra e seu agarrar, as ações do dinossauro, embaralhamento do morcego sem trocar a identidade das cartas, destruição de duas cartas pelo Rei Leão, vitória final, derrota, revanche e saída durante o embate.
 
-Inclui os desenhos dos poderes e da próxima jogada, dicas de cartas que respeitam a inversão do morcego, som exclusivo de empate, falas gravadas de resultado, opção de desligar as falas e marcador visual de coração perdido. O chefe é vencido com a vida normal do jogador, seguindo três dicas, sem aumentar artificialmente a vida no teste.
+Inclui dicas visuais curtas de poderes, ausência de prévia da jogada e de cartas recomendadas, som exclusivo de empate, falas locais de resultado nos quatro idiomas e marcador visual de coração perdido. O chefe é vencido com a vida normal do jogador usando as regras originais, sem aumentar a vida nem mostrar a resposta na interface.
 
 Adicione `-- --capture` com um renderizador gráfico para gerar as prévias dos resultados, inimigos e telas finais.
 
@@ -98,4 +122,4 @@ Confere 256 chaves completas e sem duplicação nos quatro idiomas, troca de idi
 godot --headless --path . --script res://tests/gym_navigation_regression.gd
 ```
 
-Confere entrada Normal/Brincar livre, conclusão do normal com personagem salvo e confetes no pódio, continuação para Infinito/Menu e botão Créditos. Verifica os nomes confirmados, pausa, leitura estática, redução de movimento e retorno ao menu. Com renderizador gráfico e `-- --capture`, salva as prévias em `tmp/review/`.
+Confere entrada Normal/Brincar livre, conclusão do normal com personagem salvo e confetes no pódio, continuação para Infinito/Menu e botão Créditos. Verifica os nomes confirmados, cartões de leitura com rolagem, ausência de perspectiva espacial e retorno ao menu. Com renderizador gráfico e `-- --capture`, salva as prévias em `tmp/review/`.

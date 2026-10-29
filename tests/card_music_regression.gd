@@ -44,7 +44,7 @@ func run() -> void:
 	require(card.movement_image.get_viewport() == card.content_viewport, "Artwork must be rendered into the card surface")
 	require(card.movement_name.get_viewport() == card.content_viewport, "Text must be rendered into the same card surface")
 	require(card.card_texture.texture == card.content_viewport.get_texture(), "Perspective must use the composed card texture")
-	require(card.content_viewport.size == Vector2i(card.size.round()), "Surface must match hand card dimensions")
+	require(card.content_viewport.size == Vector2i((card.size * card.render_density).round()) and card.render_density >= 2, "Card surface must render above display resolution for sharp text")
 	card.card_texture.material.set_shader_parameter("x_rot", 14.0)
 	card.card_texture.material.set_shader_parameter("y_rot", -12.0)
 	if "--capture" in OS.get_cmdline_user_args():
@@ -57,9 +57,9 @@ func run() -> void:
 		root.get_texture().get_image().save_png("res://tmp/review/card_tilt.png")
 	gym.select_card(card)
 	await create_timer(.35).timeout
-	require(card.content_viewport.size == Vector2i(card.size.round()), "Surface must resize when placing the card")
+	require(card.content_viewport.size == Vector2i((card.size * card.render_density).round()), "Surface must resize when placing the card: %s / %s at %s" % [card.content_viewport.size, card.size, card.render_density])
 	card.remove_from_slot()
-	require(card.content_viewport.size == Vector2i(card.original_size.round()), "Surface must restore its hand dimensions")
+	require(card.content_viewport.size == Vector2i((card.original_size * card.render_density).round()), "Surface must restore its hand dimensions")
 	access.options.reduced_motion = reduced
 	current_scene.queue_free()
 	Input.set_custom_mouse_cursor(null)

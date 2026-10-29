@@ -46,9 +46,16 @@ func build(screen: Control, won: bool) -> void:
 	detail.add_theme_font_size_override("font_size", 22)
 	detail.add_theme_color_override("font_color", Color("#26374b"))
 	var score := Label.new()
+	score.name = "ProgressScore"
 	screen.add_child(score)
 	place(score, Rect2(412, 364, 692, 62))
-	score.text = tr("COMBAT_PROGRESS_FEEDBACK") % (5 if won else GameData.combat_current_enemy_index)
+	var roster = preload("res://scenes/combat/enemy_roster.gd")
+	var active: Array[int] = roster.active_indices()
+	var beaten := 0
+	for index in active:
+		if roster.ENEMIES[index].id in GameData.combat_defeated_ids:
+			beaten += 1
+	score.text = tr("COMBAT_PROGRESS_FEEDBACK") % [active.size() if won else beaten, active.size()]
 	score.add_theme_font_size_override("font_size", 22)
 	score.add_theme_color_override("font_color", Color("#527363"))
 	var retry: Button
@@ -58,7 +65,7 @@ func build(screen: Control, won: bool) -> void:
 		screen.add_child(retry)
 		retry.text = "COMBAT_PLAY_AGAIN"
 		retry.pressed.connect(func():
-			GameData.combat_current_enemy_index = 0
+			GameData.reset_combat_run()
 			get_tree().change_scene_to_file("res://scenes/combate_minigame.tscn"))
 	else:
 		retry = screen.get_node("RetryButton")

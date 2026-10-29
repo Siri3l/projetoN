@@ -26,6 +26,8 @@ var last_mouse_pos: Vector2
 var mouse_velocity: Vector2
 var dragging := false
 var suppress_click_until := 0
+var hand_index := 0
+var render_density := 2.0
 
 @export var movement_id: String = ""
 
@@ -35,6 +37,8 @@ var suppress_click_until := 0
 
 
 func _ready() -> void:
+	get_tree().root.size_changed.connect(func(): setup_card_contents.call_deferred())
+	resized.connect(func(): setup_card_contents.call_deferred())
 	Accessibility.changed.connect(_refresh_accessible_feedback)
 	angle_x_max = deg_to_rad(angle_x_max)
 	angle_y_max = deg_to_rad(angle_y_max)
@@ -53,8 +57,11 @@ func setup_card_contents():
 	card_texture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	card_texture.texture = content_viewport.get_texture()
 	# Render background, artwork and text together before applying perspective.
-	content_viewport.size = Vector2i(size.round())
+	render_density = clampf(get_viewport().get_stretch_transform().get_scale().abs().x * 2.0, 2.0, 4.0)
+	content_viewport.size = Vector2i((size * render_density).round())
 	$ContentViewport/Contents.size = size
+	$ContentViewport/Contents.scale = Vector2.ONE * render_density
+	card_texture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	card_texture.material.set_shader_parameter("rect_size", size)
 	pivot_offset = size / 2.0
 
@@ -229,6 +236,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	if locked:
 		return
+	stop_motion()
 
 	if tween_rot and tween_rot.is_running():
 		tween_rot.kill()
@@ -252,14 +260,16 @@ func _on_mouse_exited() -> void:
 	tween_hover.tween_property(self, "scale", Vector2.ONE, 0.4)
 	tween_hover.tween_property(self, "position", hand_position, 0.4)
 
-	z_index = 0
+	z_index = hand_index
 func remove_from_slot():
 	if not get_tree().current_scene.can_play:
 		return
 	get_tree().current_scene._dismiss_hint()
 	UISounds.play_slider()
-	if tween_handle and tween_handle.is_running():
-		tween_handle.kill()
+	stop_motion()
+	clear_feedback()
+	dragging = false
+	modulate = Color.WHITE
 	print("[Card] Removendo do slot:", name)
 
 	if current_slot != null:
@@ -270,10 +280,10 @@ func remove_from_slot():
 
 	var hand = get_tree().current_scene.get_node("Timeline/Hand")
 
-	reparent(hand, false)
+	reparent(hand, true)
 
-	size = original_size
 	custom_minimum_size = original_size
+	size = original_size
 	setup_card_contents()
 	reset_shadow()
 	resize_contents_to_card()

@@ -36,6 +36,8 @@ var result_picture: TextureRect
 var last_result_sound: AudioStream
 var choice_instruction: Label
 var lost_heart_picture: TextureRect
+var belt_hud: Control
+var status_tween: Tween
 
 func _exit_tree() -> void:
 	if is_instance_valid(audio):
@@ -71,11 +73,15 @@ func build(controller: Control) -> void:
 		card_tray.add_child(card)
 		card.pressed.connect(func(): game.choose_action(card.action_id))
 		cards.append(card)
-	choice_instruction = label(overlay, Rect2(24, 492, 1104, 40), "COMBAT_STAR_HINT", 25)
+	choice_instruction = label(overlay, Rect2(24, 492, 1104, 40), "COMBAT_CHOOSE_CARD", 25)
 	choice_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	choice_instruction.hide()
 	progress = label(overlay, Rect2(380, 24, 200, 48), "", 24)
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progress.hide()
+	belt_hud = preload("res://scenes/combat/belt_progress.gd").new()
+	belt_hud.position = Vector2(290, 8)
+	overlay.add_child(belt_hud)
 	hint = label(overlay, Rect2(48, 451, 1056, 40), "", 18)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_panel = Panel.new()
@@ -91,9 +97,14 @@ func build(controller: Control) -> void:
 	status_title = label(status_panel, Rect2(12, 91, 408, 44), "COMBAT_RESULT", 32)
 	status_title.add_theme_font_override("font", Accessibility.interface_font)
 	status_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	status_title.clip_text = true
+	status_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	status_detail = label(status_panel, Rect2(14, 137, 404, 49), "COMBAT_WATCH_OPPONENT", 22)
 	status_detail.add_theme_font_override("font", Accessibility.interface_font)
 	status_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_detail.clip_text = true
+	status_detail.max_lines_visible = 2
 	duel = Control.new()
 	overlay.add_child(duel)
 	duel.position = Vector2(400, 104)
@@ -209,7 +220,7 @@ func _layout() -> void:
 
 
 func configure_actions() -> void:
-	var boss: bool = game.current_enemy_index == 4
+	var boss: bool = game.current_enemy_index == game.BOSS_INDEX
 	for i in range(cards.size()):
 		var id: String = game.rps_actions[i] if boss and i < 3 else game.actions[i]
 		cards[i].configure(id, game.action_names[id])
@@ -230,7 +241,11 @@ func set_enemy(index: int) -> void:
 	else:
 		enemy.material = null
 	var dimensions := enemy.texture.get_size()
-	var factor: float = minf(190.0 / dimensions.x, 190.0 / dimensions.y)
+	var extent := 290.0 if index == game.BOSS_INDEX else 190.0
+	enemy_home.y = 205.0 if index == game.BOSS_INDEX else 250.0
+	game.get_node("Arena/EnemyArea/EnemyName").position.y = -16 if index == game.BOSS_INDEX else 0
+	game.get_node("Arena/EnemyArea/EnemyLives").position.y = 20 if index == game.BOSS_INDEX else 42
+	var factor: float = minf(extent / dimensions.x, extent / dimensions.y)
 	enemy_scale = Vector2.ONE * factor
 	enemy.scale = enemy_scale
 	enemy.rotation = 0
@@ -240,8 +255,10 @@ func set_enemy(index: int) -> void:
 	hero.modulate = Color.WHITE
 	hero.reset_pose()
 	hero_pose = [0, 0, 0, 0, 0, 0, 0]
-	progress.text = "%d / 5" % (index + 1)
-	hint.text = ["COMBAT_HINT_JELLY", "COMBAT_HINT_SNAKE", "COMBAT_HINT_DINO", "COMBAT_HINT_BAT", "COMBAT_HINT_MUFASA"][index]
+	var active: Array[int] = game.ROSTER.active_indices()
+	progress.text = "%d / %d" % [active.find(index) + 1, active.size()]
+
+	hint.text = ""
 	duel.hide()
 	result_picture.hide()
 	set_status("COMBAT_RESULT", "COMBAT_WATCH_OPPONENT", Color("#c7b987"))
@@ -275,7 +292,7 @@ func _process(delta: float) -> void:
 			3:
 				enemy.position.y = enemy_home.y - 20 + sin(idle_time * 6.0) * 10
 				enemy.scale.x = enemy_scale.x * (.95 + sin(idle_time * 9.0) * .1)
-			4:
+			_:
 				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.6) * .025)
 	queue_redraw()
 
@@ -298,7 +315,11 @@ func set_cards_locked(locked: bool, selected_action := "") -> void:
 
 
 func set_status(title_key: String, detail: String, color: Color) -> void:
-	Accessibility.announce(tr(title_key) + ". " + tr(detail))
+	if current_stage != "feedback":
+		Accessibility.announce(tr(title_key) + (". " + tr(detail) if not detail.is_empty() else ""))
+	status_title.size = Vector2(408, 44)
+	status_detail.position = Vector2(14, 137)
+	status_detail.size = Vector2(404, 49)
 	result_picture.hide()
 	if current_stage in ["shuffle", "boss_break", "announcement"]:
 		var picture_name := "power_shuffle" if current_stage == "shuffle" else ("power_reverse" if current_stage == "boss_break" else ("result_win" if color == WIN else "result_lose"))
@@ -307,12 +328,16 @@ func set_status(title_key: String, detail: String, color: Color) -> void:
 	status_panel.show()
 	status_title.text = title_key
 	status_detail.text = detail
+	status_detail.visible = not detail.is_empty()
+	status_panel.size.y = 154.0 if detail.is_empty() else 190.0
 	status_panel.add_theme_stylebox_override("panel", box(color.lightened(.87), color))
 	status_title.add_theme_color_override("font_color", color.darkened(.15))
 	status_panel.pivot_offset = status_panel.size / 2.0
 	status_panel.scale = Vector2(.92, .92)
-	var tween := create_tween()
-	tween.tween_property(status_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if status_tween and status_tween.is_running():
+		status_tween.kill()
+	status_tween = create_tween()
+	status_tween.tween_property(status_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func play_sound(stream: AudioStream, pitch := 1.0) -> void:
@@ -341,8 +366,7 @@ func set_card_order(order: Array, animate := true) -> void:
 
 func shuffle_cards() -> void:
 	stage("shuffle")
-	if game.rounds_against_enemy > 0:
-		guidance.speak("shuffle", "COMBAT_BAT_REMEMBER")
+
 	set_cards_locked(true)
 	set_status("COMBAT_BAT_SHUFFLE", "COMBAT_BAT_REMEMBER", Color("#8b6db3"))
 	var order := card_order.duplicate()
@@ -354,7 +378,7 @@ func shuffle_cards() -> void:
 
 func enemy_intro(index: int) -> void:
 	stage("intro")
-	guidance.speak("power_%d" % index, ["COMBAT_TEACH_JELLY", "COMBAT_TEACH_SNAKE", "COMBAT_TEACH_DINO", "COMBAT_TEACH_BAT", "COMBAT_TEACH_BOSS"][index])
+
 	set_cards_locked(true)
 	enemy.modulate.a = 0
 	enemy.position = enemy_home + Vector2(70, -35 if index == 3 else 0)
@@ -364,7 +388,7 @@ func enemy_intro(index: int) -> void:
 	await entry.finished
 	if index == 3:
 		await shuffle_cards()
-	elif index == 4:
+	elif index == game.BOSS_INDEX:
 		stage("boss_break")
 		set_status("COMBAT_MUFASA_ROAR", "COMBAT_MUFASA_BREAK", Color("#bb833b"))
 		play_sound(NEGATIVE, .7)
@@ -399,7 +423,7 @@ func play_contact(player_action: String, enemy_action: String) -> void:
 	stage("approach")
 	result_picture.hide()
 	status_panel.hide()
-	duel.show()
+	duel.hide()
 	your_choice.texture = load("res://assets/combat/%s.svg" % player_action)
 	their_choice.texture = load("res://assets/combat/%s.svg" % enemy_action)
 	cue.text = "COMBAT_READY_CUE"
@@ -425,7 +449,7 @@ func play_contact(player_action: String, enemy_action: String) -> void:
 		3:
 			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-130, -90), .3)
 			enemy_track.tween_property(enemy, "position", target, .35)
-		4:
+		_:
 			enemy_track.tween_property(enemy, "position", target, .65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await approach.finished
 	if enemy_track.is_running():
@@ -449,7 +473,7 @@ func play_contact(player_action: String, enemy_action: String) -> void:
 			attack.tween_property(enemy, "rotation", -.18, .22)
 		3:
 			attack.tween_property(enemy, "rotation", -.3, .22)
-		4:
+		_:
 			attack.tween_property(enemy, "scale", enemy_scale * 1.12, .22)
 	attack.tween_property(enemy, "position:x", enemy.position.x - 30, .22)
 	await attack.finished
@@ -524,13 +548,10 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	hero_pose = [0, 0, 0, 0, 0, 0, 0]
 	stage("feedback")
 	var color := Accessibility.feedback_color(result == "vitoria") if result != "empate" else DRAW
-	var title_key: String = {"vitoria": "COMBAT_WIN", "derrota": "COMBAT_ROUND_LOSE", "empate": "COMBAT_DRAW"}[result]
-	var detail := tr("COMBAT_PAIR_FEEDBACK") % [tr(game.action_names[player_action]), tr(game.action_names[enemy_action])]
-	if result == "empate":
-		detail = tr("COMBAT_DRAW_SAFE")
-	elif game.current_enemy_index == 3:
-		detail = tr("COMBAT_BAT_INVERTED")
-	set_status(title_key, detail, color)
+	var title_key: String = {"vitoria": "COMBAT_SPOKEN_WIN", "derrota": "COMBAT_SPOKEN_LOSE", "empate": "COMBAT_SPOKEN_DRAW"}[result]
+	duel.hide()
+	set_status(title_key, "", color)
+	status_detail.hide()
 	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
 	result_picture.show()
 	if result != "empate":

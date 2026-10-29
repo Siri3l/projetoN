@@ -14,10 +14,14 @@ var last_round: Dictionary = {}
 signal round_prepared(snapshot: Dictionary)
 signal round_resolved(result: String)
 signal enemy_ready(index: int)
+signal campaign_completed
 
 var current_enemy_index := 0
 var rounds_against_enemy := 0
 var planned_enemy_action := "soco"
+var snake_copying := false
+const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
+const BOSS_INDEX := ROSTER.BOSS_INDEX
 
 var rps_actions := ["pedra", "papel", "tesoura"]
 
@@ -53,7 +57,10 @@ var enemy_name_keys := [
 	"COMBAT_ENEMY_SNAKE",
 	"COMBAT_ENEMY_DINOSAUR",
 	"COMBAT_ENEMY_BAT",
-	"COMBAT_ENEMY_MUFASA"
+	"COMBAT_ENEMY_SPIDER",
+	"COMBAT_ENEMY_PONY",
+	"COMBAT_ENEMY_CAPOEIRA",
+	"COMBAT_ENEMY_LION_KING"
 ]
 
 
@@ -71,6 +78,9 @@ func _ready():
 		0,
 		enemy_name_keys.size() - 1
 	)
+	if not ROSTER.ENEMIES[current_enemy_index].enabled:
+		current_enemy_index = BOSS_INDEX
+	GameData.combat_current_enemy_index = current_enemy_index
 	update_enemy_visual()
 	
 	player_health = max_health
@@ -95,7 +105,7 @@ func _start_enemy_entry() -> void:
 	await presentation.enemy_intro(current_enemy_index)
 	if current_enemy_index != expected_index:
 		return
-	if current_enemy_index == 4:
+	if current_enemy_index == BOSS_INDEX:
 		boss_intro_done = true
 		setup_enemy_controls()
 	round_processing = false
@@ -106,15 +116,15 @@ func _start_enemy_entry() -> void:
 func choose_action(player_action: String):
 	if combat_finished or round_processing:
 		return
-	var permitted: Array = rps_actions if current_enemy_index == 4 else actions
+	var permitted: Array = rps_actions if current_enemy_index == BOSS_INDEX else actions
 	if not permitted.has(player_action):
 		return
 
 	round_processing = true
 	presentation.set_cards_locked(true, player_action)
 
-	# Use exactly the move shown before the child chooses a card.
-	var enemy_action: String = player_action if current_enemy_index == 1 and rounds_against_enemy < 3 else planned_enemy_action
+	# Copying is sampled each turn, with no fixed opening sequence.
+	var enemy_action: String = player_action if current_enemy_index == 1 and snake_copying else planned_enemy_action
 
 	rounds_against_enemy += 1
 
@@ -160,6 +170,10 @@ func choose_action(player_action: String):
 		return
 
 	if enemy_health <= 0:
+		GameData.record_combat_victory(ROSTER.ENEMIES[current_enemy_index].id)
+		if current_enemy_index == BOSS_INDEX:
+			await advance_enemy()
+			return
 		var defeated_enemy := tr(
 			enemy_name_keys[current_enemy_index]
 		)
@@ -168,7 +182,7 @@ func choose_action(player_action: String):
 			tr("COMBAT_ENEMY_DEFEATED") % [defeated_enemy]
 		)
 
-		await presentation.announce(tr("COMBAT_ENEMY_DEFEATED") % defeated_enemy, "COMBAT_NEXT_CHALLENGER", presentation.WIN)
+		await presentation.announce("COMBAT_SPOKEN_WIN", defeated_enemy, presentation.WIN)
 		advance_enemy()
 		return
 
@@ -181,39 +195,39 @@ func choose_action(player_action: String):
 func _prepare_enemy_turn() -> void:
 	match current_enemy_index:
 		0: planned_enemy_action = "soco"
-		1: planned_enemy_action = "agarre"
+		1:
+			snake_copying = randf() < .4
+			planned_enemy_action = "agarre"
 		2: planned_enemy_action = ["soco", "chute"].pick_random()
 		3: planned_enemy_action = actions.pick_random()
-		4: planned_enemy_action = rps_actions[rounds_against_enemy % rps_actions.size()]
+		BOSS_INDEX: planned_enemy_action = rps_actions.pick_random()
+		_: planned_enemy_action = actions.pick_random()
 	presentation.guidance.update_turn()
 
 
 func update_enemy_visual():
-	var enemy_textures = [
-		preload("res://assets/enemies/jellyfish.svg"),
-		preload("res://assets/enemies/snake.svg"),
-		preload("res://assets/enemies/dinosaur.svg"),
-		preload("res://assets/enemies/bat.svg"),
-		preload("res://assets/enemies/mufasa.svg")
-	]
-
-	$Arena/EnemyArea/EnemyVisual.texture = (
-		enemy_textures[current_enemy_index]
-	)
+	var entry: Dictionary = ROSTER.ENEMIES[current_enemy_index]
+	$Arena/EnemyArea/EnemyVisual.texture = load("res://assets/enemies/%s.svg" % entry.texture)
 	presentation.set_enemy(current_enemy_index)
 
 func advance_enemy():
 	if current_enemy_index >= enemy_name_keys.size() - 1:
+		if combat_finished:
+			return
 		combat_finished = true
 		$Arena/ResultLabel.text = tr("COMBAT_ALL_ENEMIES_DEFEATED")
 
-		await presentation.announce("COMBAT_WIN", "COMBAT_ALL_ENEMIES_DEFEATED", presentation.WIN)
+		presentation.stage("complete")
+		presentation.guidance.stop_speech()
+		campaign_completed.emit()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_victory_screen.tscn"
 		)
 		return
 
 	current_enemy_index += 1
+	while current_enemy_index < BOSS_INDEX and not ROSTER.ENEMIES[current_enemy_index].enabled:
+		current_enemy_index += 1
 	boss_intro_done = false
 	GameData.combat_current_enemy_index = current_enemy_index
 	update_enemy_visual()
@@ -276,7 +290,7 @@ func check_result(
 		return "empate"
 
 	# Regras especiais de Pedra, Papel e Tesoura.
-	if current_enemy_index == 4:
+	if current_enemy_index == BOSS_INDEX:
 		if (
 			(player_action == "pedra" and enemy_action == "tesoura")
 			or (player_action == "papel" and enemy_action == "pedra")
@@ -301,7 +315,7 @@ func check_result(
 
 
 func setup_enemy_controls():
-	var is_mufasa := current_enemy_index == 4
+	var is_mufasa := current_enemy_index == BOSS_INDEX
 
 	if is_mufasa:
 		$CardArea/Cards/TopRow/SocoButton.text = tr("COMBAT_BUTTON_ROCK")
@@ -327,21 +341,21 @@ func get_enemy_max_health() -> int:
 
 
 func _on_soco_button_pressed():
-	if current_enemy_index == 4:
+	if current_enemy_index == BOSS_INDEX:
 		choose_action("pedra")
 	else:
 		choose_action("soco")
 
 
 func _on_chute_button_pressed():
-	if current_enemy_index == 4:
+	if current_enemy_index == BOSS_INDEX:
 		choose_action("papel")
 	else:
 		choose_action("chute")
 
 
 func _on_defesa_button_pressed():
-	if current_enemy_index == 4:
+	if current_enemy_index == BOSS_INDEX:
 		choose_action("tesoura")
 	else:
 		choose_action("defesa")

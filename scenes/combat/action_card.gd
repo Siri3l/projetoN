@@ -77,8 +77,8 @@ func configure(id: String, title: String) -> void:
 	scale = Vector2.ONE
 	modulate = Color.WHITE
 	accent = COLORS[id]
-	caption.text = title
-	picture.texture = load("res://assets/combat/%s.svg" % id)
+	caption.text = preload("res://scenes/combat/card_theme.gd").title(id)
+	picture.texture = load(preload("res://scenes/combat/card_theme.gd").texture_path(id))
 	set_selected(false)
 
 

@@ -181,6 +181,12 @@ func _apply_control(node: Control) -> void:
 	if node is BaseButton:
 		var focus := StyleBoxFlat.new()
 		focus.bg_color = Color.TRANSPARENT
+		var normal_style := node.get_theme_stylebox("normal") as StyleBoxFlat
+		if normal_style != null:
+			focus.corner_radius_top_left = normal_style.corner_radius_top_left
+			focus.corner_radius_top_right = normal_style.corner_radius_top_right
+			focus.corner_radius_bottom_left = normal_style.corner_radius_bottom_left
+			focus.corner_radius_bottom_right = normal_style.corner_radius_bottom_right
 		focus.border_color = Color("#ffdc70")
 		focus.set_border_width_all(5)
 		node.add_theme_stylebox_override("focus", focus)

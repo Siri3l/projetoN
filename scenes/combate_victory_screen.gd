@@ -2,11 +2,11 @@
 extends Control
 
 func _ready():
-	var ending := preload("res://scenes/combat/ending_presentation.gd").new()
-	ending.name = "EndingPresentation"
+	var ending := preload("res://scenes/combat/combat_awards.gd").new()
+	ending.name = "CombatAwards"
 	add_child(ending)
 	move_child(ending, 0)
-	ending.build(self, true)
+	ending.build(self)
 	UISounds.connect_buttons(self)
 	print("[Combate] Tela de vitória exibida!")
 	print("[Combate] Todos os adversários foram derrotados.")

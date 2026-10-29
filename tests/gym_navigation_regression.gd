@@ -42,7 +42,7 @@ func run() -> void:
 	await process_frame
 	require(current_scene.scene_file_path == "res://scenes/ginastica/mode_select.tscn" and current_scene.entry_mode, "Selecting gymnastics must open normal/free-play choices")
 	var choices = current_scene.get_node("CenterContainer/VBoxContainer")
-	require(choices.has_node("SandboxButton") and choices.get_node("EndlessButton/Count").text == "2 → 6", "Entry must offer normal and free play")
+	require(choices.has_node("SandboxButton") and not choices.get_node("EndlessButton/Count").visible, "Entry must offer normal and free play without the numeric range")
 	await snapshot("gym_entry")
 	choices.get_node("EndlessButton").pressed.emit()
 	await process_frame
@@ -86,24 +86,17 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var credits = current_scene
-	require(credits.scene_file_path == "res://scenes/credits/credits.tscn" and not credits.static_view, "Credits must open as a perspective crawl")
+	require(credits.scene_file_path == "res://scenes/credits/credits.tscn" and credits.static_scroll.visible, "Credits must open as readable cards")
 	var data = load("res://scenes/credits/credits_data.gd")
 	var names := str(data.BLOCKS)
 	require("Gabriel Silva" in names and "Maria Auricélia da Silva" in names, "Credits must include the requested names")
-	credits.elapsed = 13.0
-	await process_frame
-	await snapshot("credits_crawl")
-	credits._pause()
-	var elapsed: float = credits.elapsed
-	await create_timer(.15).timeout
-	require(is_equal_approx(credits.elapsed, elapsed), "Pause must stop the crawl")
-	credits._set_static(true)
-	require(credits.static_scroll.visible and not credits.crawl.visible, "Readable credits must be available without motion")
+	require(not credits.has_node("PerspectiveCrawl") and not credits.has_node("CrawlViewport"), "Remove the space-themed perspective effect")
+	await snapshot("credits_cards")
 	credits.static_scroll.scroll_vertical = 340
 	await snapshot("credits_readable")
 	access.update_option("reduced_motion", true)
-	require(credits.static_view and credits.static_button.disabled, "Reduced motion must select static credits")
-	credits.get_node("BackButton").pressed.emit()
+	require(credits.static_scroll.visible, "Credits must remain readable with reduced motion")
+	credits.get_node("MenuCanvas/BackButton").pressed.emit()
 	await process_frame
 	await process_frame
 	require(current_scene.scene_file_path == "res://menu/main_menu.tscn", "Credits back button must return to the menu")

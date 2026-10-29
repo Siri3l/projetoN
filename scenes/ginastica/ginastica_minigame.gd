@@ -114,12 +114,15 @@ func _ready() -> void:
 	$BG.hide()
 	Accessibility.changed.connect(_apply_gym_accessibility)
 	_apply_gym_accessibility()
-	heading = _text("GYM_HEADER", Vector2(130, 10), Vector2(730, 38), 24)
+	heading = _text("KEY_GYMNASTICS", Vector2(276, 8), Vector2(600, 46), 34)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	round_label = _text("", Vector2(32, 196), Vector2(1088, 38), 24)
 	round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	instruction = _text("GYM_CLICK_DRAG", Vector2(284, 658), Vector2(580, 56), 22)
 	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hand_hint = _text("GYM_HAND", Vector2(24, 424), Vector2(1104, 28), 22)
+	hand_hint.hide()
+	instruction.hide()
 	$Timeline/Hand.set_script(preload("res://scenes/ginastica/gym_hand.gd"))
 	$Timeline/Hand.mouse_filter = Control.MOUSE_FILTER_STOP
 	$CardLayer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -131,6 +134,9 @@ func _ready() -> void:
 	_ensure_slots()
 	replay_button = Button.new()
 	replay_button.text = "GYM_REPEAT"
+	replay_button.icon = load("res://assets/ui/replay.svg")
+	replay_button.expand_icon = true
+	replay_button.add_theme_constant_override("icon_max_width", 34)
 	replay_button.position = Vector2(880, 660)
 	replay_button.size = Vector2(248, 48)
 	replay_button.add_theme_font_override("font", Accessibility.interface_font)
@@ -224,9 +230,9 @@ func _layout_board() -> void:
 	hand_hint.position.y = 408 if dense else 424
 	round_label.position.y = 158 if dense else 220
 	round_label.size.y = 28
-	round_label.text = tr("GYM_ROUND_SIZE") % challenge_levels[current_level]
+	round_label.text = "●  %d" % challenge_levels[current_level]
 	if endless_mode:
-		round_label.text += " · " + tr("GYM_INFINITE")
+		round_label.text += "  ·  ∞"
 
 func generate_new_sequence() -> void:
 	_set_phase(Phase.TEACHING)
@@ -244,6 +250,7 @@ func generate_new_sequence() -> void:
 	await reveal_hand()
 	_set_phase(Phase.ARRANGING)
 	clear_movement_display()
+	$Professora/DialogPanel.size.y = 62
 	$Professora/DialogPanel/TitleLabel.text = "GYM_CLICK_DRAG"
 	Accessibility.announce("GYM_CLICK_DRAG")
 	if $Timeline/Hand.get_child_count() > 0:
@@ -281,9 +288,12 @@ func organize_hand() -> void:
 		var row_count: int = mini(columns, available.size() - row * columns)
 		var width: float = row_count * card_size.x + (row_count - 1) * gap
 		var card = available[i]
+		# A previous hover/return animation must never overwrite a new hand layout.
+		card.stop_motion()
 		card.position = Vector2((1104 - width) / 2.0 + (i % columns) * (card_size.x + gap), row * (card_size.y + 8))
 		card.hand_position = card.position
 		card.z_index = i
+		card.hand_index = i
 
 func check_sequence() -> void:
 	if not can_play or phase != Phase.ARRANGING or sandbox_mode or _moving_card:
@@ -347,8 +357,10 @@ func _repeat_lesson() -> void:
 		return
 	_dismiss_hint()
 	_set_phase(Phase.TEACHING)
+	_layout_board()
 	await show_sequence()
 	clear_movement_display()
+	$Professora/DialogPanel.size.y = 62
 	$Professora/DialogPanel/TitleLabel.text = "GYM_CLICK_DRAG"
 	_set_phase(Phase.ARRANGING)
 	replay_button.grab_focus()
@@ -356,6 +368,8 @@ func _repeat_lesson() -> void:
 func _set_editing_visible(enabled: bool) -> void:
 	for node in [$Professora, $Timeline, $CardLayer, $BackButton, replay_button, instruction, hand_hint, round_label, heading]:
 		node.visible = enabled
+	instruction.hide()
+	hand_hint.hide()
 
 func _dismiss_hint() -> void:
 	judges.dismiss()
@@ -445,13 +459,7 @@ func add_movement_display(movement_id: String) -> void:
 	label.add_theme_font_size_override("font_size", 28)
 	label.add_theme_color_override("font_color", Color("#193d50"))
 	$Professora/DialogPanel/MovementContainer.add_child(label)
-	var player: AudioStreamPlayer2D = $Professora/VoicePlayer
-	if ResourceLoader.exists(str(movement.audio)) and not Accessibility.options.narration:
-		player.stream = load(str(movement.audio))
-		player.play()
-		await player.finished
-	else:
-		await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	await get_tree().create_timer(2.0 if Accessibility.options.slow_teaching else .5).timeout
 
 func setup_hand() -> void:

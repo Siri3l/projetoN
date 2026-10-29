@@ -18,7 +18,7 @@ func _on_combate_button_pressed():
 	BackgroundMusic.stop_music()
 	print("[Combate] Nova partida iniciada.")
 	get_tree().change_scene_to_file(
-        "res://scenes/combate_minigame.tscn"
+        "res://scenes/combat/style_select.tscn"
 	)
 
 

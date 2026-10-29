@@ -49,7 +49,7 @@ func run() -> void:
 	var choices = modes.get_node("CenterContainer/VBoxContainer")
 	require(choices.get_node("VictoryMessage").visible == false, "Mode choice must not use a long paragraph")
 	require(choices.get_node("EndlessButton").size.x >= 400 and choices.get_node("SandboxButton").size.x >= 400, "Mode pictures must be large tap targets")
-	require(choices.get_node("EndlessButton/Count").text == "2 → 6", "Normal progression must remain visible at entry")
+	require(not choices.get_node("EndlessButton/Count").visible, "Normal mode must not show a numeric range")
 	for locale in ["pt_BR", "en", "es", "fr"]:
 		TranslationServer.set_locale(locale)
 		await process_frame

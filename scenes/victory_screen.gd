@@ -22,7 +22,8 @@ func _ready() -> void:
 	endless.set_meta("start_count", 2 if entry_mode else GameData.gym_endless_size)
 	count_label = _label(endless, "", Rect2(18, 254, 404, 62), 34)
 	count_label.name = "Count"
-	count_label.text = "2 → 6" if entry_mode else ("%d → 10" % GameData.gym_endless_size if GameData.gym_endless_size < 10 else "10 · ∞")
+	count_label.text = "" if entry_mode else ("%d → 10" % GameData.gym_endless_size if GameData.gym_endless_size < 10 else "10 · ∞")
+	count_label.visible = not entry_mode
 	var menu: Button = box.get_node("MenuButton")
 	if entry_mode:
 		var free_play := Button.new()

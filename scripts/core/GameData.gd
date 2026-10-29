@@ -10,3 +10,20 @@ var gym_sandbox_mode := false
 
 # Índice do adversário atual no minigame de Combate.
 var combat_current_enemy_index: int = 0
+var combat_style := "jiujitsu"
+var combat_defeated_ids: Array[String] = []
+var combat_belt_level := 0
+signal combat_progress_changed
+
+func reset_combat_run() -> void:
+	combat_current_enemy_index = 0
+	combat_defeated_ids.clear()
+	combat_belt_level = 0
+	combat_progress_changed.emit()
+
+func record_combat_victory(enemy_id: String) -> void:
+	if enemy_id in combat_defeated_ids:
+		return
+	combat_defeated_ids.append(enemy_id)
+	combat_belt_level = mini(8, combat_defeated_ids.size())
+	combat_progress_changed.emit()

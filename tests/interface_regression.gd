@@ -102,7 +102,7 @@ func run_checks() -> void:
 			var ab: String = combat.check_result(a, b)
 			var ba: String = combat.check_result(b, a)
 			require((a == b and ab == "empate") or (a != b and ab != ba), "Combat rules are inconsistent")
-	combat.current_enemy_index = 4
+	combat.current_enemy_index = combat.BOSS_INDEX
 	combat.enemy_max_health = combat.get_enemy_max_health()
 	combat.enemy_health = combat.enemy_max_health
 	combat.setup_enemy_controls()
@@ -252,7 +252,8 @@ func run_checks() -> void:
 		editor.player.change_pants(style_index)
 		editor.player.change_shoe(style_index)
 		var fabric: Image = editor.player.pants_l.texture.get_image()
-		require(fabric.get_pixel(fabric.get_width() / 2, fabric.get_height() / 2).a > .9, "Pants SVG has a hole in its center: %d" % style_index)
+		# Shorts share the full leg canvas; its midpoint can be below their hem.
+		require(fabric.get_pixel(fabric.get_width() / 2, fabric.get_height() / 4).a > .9, "Pants SVG must cover the upper leg: %d" % style_index)
 		for pair in [[editor.player.shirt_sleeve_l, editor.player.get_node("Skeleton2D/Body/Arm_L")], [editor.player.shirt_sleeve_r, editor.player.get_node("Skeleton2D/Body/Arm_R")]]:
 			var sleeve: Sprite2D = pair[0]
 			var shoulder: Node2D = pair[1]
