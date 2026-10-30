@@ -84,7 +84,7 @@ func play_round(scene: Node, action: String, name := "") -> void:
 	require(not scene.presentation.status_detail.visible and not scene.presentation.duel.visible, "Feedback must contain only the result picture and title")
 	require(scene.presentation.result_picture.visible, "Result must have a large picture")
 	require(not scene.presentation.choice_instruction.visible, "Do not ask a child to select a disabled card during feedback")
-	require(scene.presentation.lost_heart_picture.visible == (result != "empate"), "Draw must not show a lost-heart marker")
+	require(not scene.presentation.lost_heart_picture.visible, "Feedback must keep only the result; lost hearts animate in the life counter")
 	require(scene.presentation.guidance.last_spoken_key == {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result], "Spoken result does not match the round")
 	require(scene.presentation.guidance.voice.stream != null and scene.presentation.guidance.voice.stream.resource_path.ends_with("/%s.wav" % scene.presentation.guidance.last_spoken_key), "Result must use the recorded spoken clip")
 	if result == "empate":
@@ -126,26 +126,16 @@ func run_checks() -> void:
 	await play_round(jelly, "agarre", "lose")
 	var snake = await open_enemy(1)
 	await ready(snake)
-	var copies := 0
 	for i in range(60):
 		snake._prepare_enemy_turn()
-		copies += int(snake.snake_copying)
-		require(snake.planned_enemy_action == "agarre", "A non-copying snake may only grab")
-	require(copies > 0 and copies < 60, "Snake copying must occur randomly throughout the fight")
-	snake.snake_copying = true
-	await play_round(snake, "soco")
-	require(snake.last_round["result"] == "empate", "An imitation must copy the chosen action")
-	snake.snake_copying = false
+		require(snake.planned_enemy_action == "agarre" and not snake.snake_copying, "Snake must keep its single fixed grab")
 	await play_round(snake, "soco", "snake")
-	require(snake.last_round["enemy_action"] == "agarre", "Non-imitation must use grab")
-	snake.rounds_against_enemy = 8
-	snake.snake_copying = true
+	await play_round(snake, "chute")
 	await play_round(snake, "defesa")
-	require(snake.last_round["result"] == "empate", "Snake must still be able to imitate after the opening turns")
 	var dino = await open_enemy(2)
 	await ready(dino)
 	await play_round(dino, "soco", "dinosaur")
-	require(dino.last_round["enemy_action"] in ["soco", "chute"], "Dinosaur used an unsupported action")
+	require(dino.last_round["enemy_action"] == "chute", "Dinosaur used an unsupported action")
 	var bat = await open_enemy(3)
 	await ready(bat)
 	require(bat.presentation.card_order != [0, 1, 2, 3, 4], "Bat did not shuffle on entry")

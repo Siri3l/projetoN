@@ -38,6 +38,8 @@ var choice_instruction: Label
 var lost_heart_picture: TextureRect
 var belt_hud: Control
 var status_tween: Tween
+var bonus_button: Button
+var bonus_count: Label
 
 func _exit_tree() -> void:
 	if is_instance_valid(audio):
@@ -64,8 +66,8 @@ func build(controller: Control) -> void:
 	var card_tray := Control.new()
 	card_tray.name = "ActionCards"
 	overlay.add_child(card_tray)
-	card_tray.position = Vector2(24, 540)
-	card_tray.size = Vector2(1104, 164)
+	card_tray.position = Vector2(24, 496)
+	card_tray.size = Vector2(1104, 218)
 	card_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for i in range(5):
 		var card := preload("res://scenes/combat/action_card.gd").new()
@@ -73,9 +75,31 @@ func build(controller: Control) -> void:
 		card_tray.add_child(card)
 		card.pressed.connect(func(): game.choose_action(card.action_id))
 		cards.append(card)
-	choice_instruction = label(overlay, Rect2(24, 492, 1104, 40), "COMBAT_CHOOSE_CARD", 25)
+	choice_instruction = label(overlay, Rect2(340, 492, 300, 40), "COMBAT_CHOOSE_CARD", 22)
 	choice_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	choice_instruction.hide()
+	bonus_button = Button.new()
+	bonus_button.name = "BonusCard"
+	bonus_button.position = Vector2(118, 450)
+	bonus_button.size = Vector2(190, 42)
+	bonus_button.icon = preload("res://assets/combat/burst.svg")
+	bonus_button.expand_icon = true
+	bonus_button.add_theme_constant_override("icon_max_width", 24)
+	preload("res://menu/menu_look.gd").button(bonus_button, Color("#f5d478"))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var bonus_style := bonus_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		bonus_style.content_margin_top = 4
+		bonus_style.content_margin_bottom = 4
+		bonus_button.add_theme_stylebox_override(state, bonus_style)
+	bonus_button.tooltip_text = "COMBAT_BONUS_HINT"
+	bonus_button.toggle_mode = true
+	bonus_button.pressed.connect(game.use_bonus_card)
+	overlay.add_child(bonus_button)
+	bonus_button.add_theme_font_size_override("font_size", 18)
+	bonus_button.size = Vector2(190, 42)
+	bonus_count = label(bonus_button, Rect2(140, 1, 44, 24), "", 15)
+	bonus_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	refresh_bonus()
 	progress = label(overlay, Rect2(380, 24, 200, 48), "", 24)
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress.hide()
@@ -212,8 +236,12 @@ func _layout() -> void:
 	# forward the same actions to the existing controller.
 	game.get_node("CardArea").hide()
 	for card in cards:
-		card.custom_minimum_size = Vector2(176, 164)
-		card.size = Vector2(176, 164)
+		card.custom_minimum_size = Vector2(176, 218)
+		card.size = Vector2(176, 218)
+		card.picture.position = Vector2(12, 12)
+		card.picture.size = Vector2(152, 152)
+		card.caption.position = Vector2(8, 166)
+		card.caption.size = Vector2(160, 48)
 		card.pivot_offset = card.size / 2.0
 		card.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	set_card_order(card_order, false)
@@ -242,7 +270,7 @@ func set_enemy(index: int) -> void:
 		enemy.material = null
 	var dimensions := enemy.texture.get_size()
 	var extent := 290.0 if index == game.BOSS_INDEX else 190.0
-	enemy_home.y = 205.0 if index == game.BOSS_INDEX else 250.0
+	enemy_home.y = 185.0 if index == game.BOSS_INDEX else 230.0
 	game.get_node("Arena/EnemyArea/EnemyName").position.y = -16 if index == game.BOSS_INDEX else 0
 	game.get_node("Arena/EnemyArea/EnemyLives").position.y = 20 if index == game.BOSS_INDEX else 42
 	var factor: float = minf(extent / dimensions.x, extent / dimensions.y)
@@ -299,7 +327,8 @@ func _process(delta: float) -> void:
 
 func stage(value: String) -> void:
 	current_stage = value
-	choice_instruction.visible = value == "ready"
+	choice_instruction.hide()
+	refresh_bonus()
 	if value != "feedback":
 		lost_heart_picture.hide()
 	stage_changed.emit(value)
@@ -348,7 +377,7 @@ func play_sound(stream: AudioStream, pitch := 1.0) -> void:
 
 func set_card_order(order: Array, animate := true) -> void:
 	card_order.assign(order)
-	var start := (1104.0 - (176 * order.size() + 14 * (order.size() - 1))) / 2.0
+	var start := 0.0
 	var tween := create_tween().set_parallel()
 	for i in range(order.size()):
 		var card = cards[order[i]]
@@ -484,6 +513,8 @@ func play_contact(player_action: String, enemy_action: String) -> void:
 
 
 func _action_pose(action: String) -> Array:
+	if action not in ["pedra", "papel", "tesoura"]:
+		return preload("res://scenes/combat/avatar_art.gd").pose(action)
 	match action:
 		"soco", "pedra": return [.08, .4, -1.55, 0, 0, 0, 0]
 		"chute": return [-.12, 1.3, -1, 0, -1.35, 0, -10]
@@ -554,9 +585,6 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	status_detail.hide()
 	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
 	result_picture.show()
-	if result != "empate":
-		lost_heart_picture.position = Vector2(800 if result == "vitoria" else 300, 132)
-		lost_heart_picture.show()
 	for card in cards:
 		if card.selected:
 			card.add_theme_stylebox_override("disabled", card.box(color.lightened(.82), color, 5))
@@ -567,11 +595,25 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 
 
 func animate_lost_heart(heart: Control) -> void:
+	heart.texture = preload("res://assets/combat/heart_lost.svg")
 	heart.pivot_offset = heart.size / 2.0
-	var tween := create_tween().set_parallel()
-	tween.tween_property(heart, "scale", Vector2(.15, .15), .28)
-	tween.tween_property(heart, "modulate:a", 0.0, .28)
+	var tween := create_tween()
+	tween.tween_property(heart, "scale", Vector2(1.35, 1.35), .14)
+	tween.tween_property(heart, "rotation", -.2, .08)
+	tween.tween_property(heart, "rotation", .2, .08)
+	tween.tween_property(heart, "rotation", 0.0, .08)
+	tween.tween_property(heart, "scale", Vector2(.15, .15), .32)
+	tween.parallel().tween_property(heart, "modulate:a", 0.0, .32)
 	tween.chain().tween_callback(heart.hide)
+
+func refresh_bonus() -> void:
+	if not is_instance_valid(bonus_button):
+		return
+	bonus_button.visible = GameData.combat_bonus_cards > 0
+	bonus_button.disabled = current_stage != "ready" or game.round_processing
+	bonus_button.set_pressed_no_signal(game.bonus_armed)
+	bonus_button.text = tr("COMBAT_BONUS_DAMAGE")
+	bonus_count.text = "×%d" % GameData.combat_bonus_cards
 
 
 func ready_for_choice() -> void:

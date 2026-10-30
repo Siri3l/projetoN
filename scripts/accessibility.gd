@@ -1,4 +1,8 @@
 extends CanvasLayer
+
+func system_locale(language: String) -> String:
+	return {"pt": "pt_BR", "en": "en", "es": "es", "fr": "fr"}.get(language.left(2).to_lower(), "en")
+
 ## Persistent accessibility controls available from every screen (F2).
 signal changed
 
@@ -16,8 +20,9 @@ var saved_focus_modes: Dictionary = {}
 func _ready() -> void:
 	readable_font.font_names = PackedStringArray(["Segoe UI", "Arial", "sans-serif"])
 	var language_config := ConfigFile.new()
+	TranslationServer.set_locale(system_locale(OS.get_locale_language()))
 	if language_config.load("user://language.cfg") == OK:
-		var locale: String = str(language_config.get_value("interface", "locale", "pt_BR"))
+		var locale: String = str(language_config.get_value("interface", "locale", TranslationServer.get_locale()))
 		if locale in ["pt_BR", "en", "es", "fr"]:
 			TranslationServer.set_locale(locale)
 	layer = 100

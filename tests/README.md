@@ -101,9 +101,9 @@ As imagens são gravadas em `tmp/review/`. A inspeção visual complementa os te
 godot --headless --path . --script res://tests/combat_regression.gd
 ```
 
-Verifica a decisão do resultado antes da animação, bloqueio de cliques repetidos, embate no centro, dano aplicado uma vez, retorno dos personagens e liberação das cartas. Também cobre a imitação aleatória da cobra e seu agarrar, as ações do dinossauro, embaralhamento do morcego sem trocar a identidade das cartas, destruição de duas cartas pelo Rei Leão, vitória final, derrota, revanche e saída durante o embate.
+Verifica a decisão do resultado antes da animação, bloqueio de cliques repetidos, embate no centro, dano aplicado uma vez, retorno dos personagens e liberação das cartas. Também cobre o agarrar fixo da Cobra, o chute fixo do Dinossauro, embaralhamento do morcego sem trocar a identidade das cartas, destruição de duas cartas pelo Rei Leão, vitória final, derrota, revanche e saída durante o embate.
 
-Inclui dicas visuais curtas de poderes, ausência de prévia da jogada e de cartas recomendadas, som exclusivo de empate, falas locais de resultado nos quatro idiomas e marcador visual de coração perdido. O chefe é vencido com a vida normal do jogador usando as regras originais, sem aumentar a vida nem mostrar a resposta na interface.
+Inclui dicas visuais curtas de poderes, ausência de prévia da jogada e de cartas recomendadas, som exclusivo de empate, falas locais de resultado nos quatro idiomas e animação de coração perdido no contador de vida. O chefe é vencido com a vida normal do jogador usando as regras originais, sem aumentar a vida nem mostrar a resposta na interface.
 
 Adicione `-- --capture` com um renderizador gráfico para gerar as prévias dos resultados, inimigos e telas finais.
 
@@ -123,3 +123,12 @@ godot --headless --path . --script res://tests/gym_navigation_regression.gd
 ```
 
 Confere entrada Normal/Brincar livre, conclusão do normal com personagem salvo e confetes no pódio, continuação para Infinito/Menu e botão Créditos. Verifica os nomes confirmados, cartões de leitura com rolagem, ausência de perspectiva espacial e retorno ao menu. Com renderizador gráfico e `-- --capture`, salva as prévias em `tmp/review/`.
+
+
+## Bônus, ajuda e apresentação do combate
+
+```powershell
+godot --headless --path . --script res://tests/combat_updates_regression.gd
+```
+
+Confere duas derrotas reais e a ativação da ajuda na revanche, recomendações compatíveis com a inversão do Morcego, encerramento da ajuda na fase seguinte, prêmio por vitória sem dano, ausência de prêmio após dano, consumo único da carta bônus, seleção cancelável sem dano automático, dano de 2 apenas no acerto e ausência de dano no empate/derrota e avanço ao finalizar com bônus. Também cobre golpe único de cada adversário comum e três opções exclusivas do chefe, com as cartas abaixo à direita, roupa salva preservada nas duas modalidades, alinhamento do símbolo/texto de reiniciar, coração partido ao perder vida, cores de graduação, idioma inicial e área ampliada de tela cheia. Com renderizador gráfico e `-- --capture`, salva as novas telas em `tmp/review/update_*.png`.

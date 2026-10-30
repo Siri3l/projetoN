@@ -63,7 +63,12 @@ func _switch(panel: Control, node_name: String, row: int) -> CheckButton:
 	var check := CheckButton.new()
 	check.name = node_name
 	check.position = Vector2(620, 25 + row * 64)
-	check.size = Vector2(100, 46)
+	check.position.x = 410
+	check.size = Vector2(310, 64)
+	check.add_theme_constant_override("h_separation", 20)
+	for state in ["checked", "unchecked", "checked_disabled", "unchecked_disabled"]:
+		check.add_theme_icon_override(state, load("res://assets/ui/fullscreen_%s.svg" % ("on" if state.begins_with("checked") else "off")))
+	LOOK.button(check, Color("#d5e8df"))
 	check.tooltip_text = "KEY_FULLSCREEN" if node_name == "Fullscreen" else "MENU_MOTION"
 	panel.add_child(check)
 	return check

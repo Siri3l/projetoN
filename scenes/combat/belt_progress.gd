@@ -1,6 +1,17 @@
 extends Control
 
-const COLORS := [Color("#fffaf0"), Color("#f4cf63"), Color("#eaa05b"), Color("#78b68c"), Color("#69a6ce"), Color("#a18aca"), Color("#aa805f"), Color("#dc7d79"), Color("#344454")]
+# Each victory advances within the selected art's initial ranks.
+# Jiu-jitsu uses intermediate degrees to fit white through black into 8 wins.
+const JIU := ["#fffaf0", "#fffaf0", "#69a6ce", "#69a6ce", "#a18aca", "#a18aca", "#aa805f", "#aa805f", "#344454"]
+# ABADÁ: crua through verde, including the transitional two-color cords.
+const CORDS := [["#eee4cc", "#eee4cc"], ["#eee4cc", "#f4cf63"], ["#f4cf63", "#f4cf63"], ["#f4cf63", "#eaa05b"], ["#eaa05b", "#eaa05b"], ["#eaa05b", "#69a6ce"], ["#69a6ce", "#69a6ce"], ["#69a6ce", "#78b68c"], ["#78b68c", "#78b68c"]]
+
+static func rank_colors(at_level: int) -> Array[Color]:
+	var index := clampi(at_level, 0, 8)
+	if GameData.combat_style == "capoeira":
+		return [Color(CORDS[index][0]), Color(CORDS[index][1])]
+	return [Color(JIU[index]), Color(JIU[index])]
+
 var level := 0
 var caption: Label
 var promotion := 0.0
@@ -37,23 +48,33 @@ func _animate_promotion(value: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		caption.text = tr("COMBAT_BELT_LEVEL") % level
+		refresh()
 
 func _draw() -> void:
 	var ink := Color("#30465a")
-	var color: Color = COLORS[level]
+	var color: Color = rank_colors(level)[0]
+	var second: Color = rank_colors(level)[1]
 	if promotion > 0:
 		draw_circle(Vector2(199, 25), 30 + 10 * promotion, Color(1, .83, .42, promotion * .35))
 	draw_style_box(preload("res://menu/menu_look.gd").box(color, 4), Rect2(130, 10, 132, 18))
+	if GameData.combat_style == "capoeira":
+		draw_style_box(preload("res://menu/menu_look.gd").box(second, 4), Rect2(202, 10, 60, 18))
+		for i in range(14):
+			draw_line(Vector2(132 + i * 9, 12), Vector2(138 + i * 9, 26), ink.lightened(.55), 1.5, true)
+	else:
+		draw_rect(Rect2(233, 11, 24, 16), ink)
+		if level % 2 == 1:
+			for i in range(2):
+				draw_rect(Rect2(236 + i * 8, 12, 4, 14), Color.WHITE)
 	var tails := PackedVector2Array([Vector2(190, 21), Vector2(202, 23), Vector2(182, 47), Vector2(169, 39)])
 	draw_colored_polygon(tails, color)
 	draw_polyline(PackedVector2Array([tails[0], tails[1], tails[2], tails[3], tails[0]]), ink, 2, true)
 	var other := PackedVector2Array([Vector2(197, 21), Vector2(208, 18), Vector2(227, 38), Vector2(215, 46)])
-	draw_colored_polygon(other, color)
+	draw_colored_polygon(other, second)
 	draw_polyline(PackedVector2Array([other[0], other[1], other[2], other[3], other[0]]), ink, 2, true)
 	draw_style_box(preload("res://menu/menu_look.gd").box(color, 3), Rect2(188, 7, 20, 25))
-	for i in range(COLORS.size()):
+	for i in range(9):
 		var point := Vector2(17 + i * 32, 62)
 		draw_circle(point, 7.5 if i == level else 5.0, ink if i <= level else Color("#dbd8cf"))
 		if i <= level:
-			draw_circle(point, 5.5 if i == level else 3.5, COLORS[i])
+			draw_circle(point, 5.5 if i == level else 3.5, rank_colors(i)[0])

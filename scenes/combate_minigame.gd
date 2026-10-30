@@ -20,6 +20,8 @@ var current_enemy_index := 0
 var rounds_against_enemy := 0
 var planned_enemy_action := "soco"
 var snake_copying := false
+var took_damage := false
+var bonus_armed := false
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
 const BOSS_INDEX := ROSTER.BOSS_INDEX
 
@@ -71,7 +73,7 @@ func _ready():
 	move_child(presentation, 1)
 	presentation.build(self)
 	UISounds.connect_buttons(self)
-	CharacterData.apply_to_player($Arena/PlayerArea/Player)
+	preload("res://scenes/combat/avatar_art.gd").dress($Arena/PlayerArea/Player)
 	
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
@@ -119,12 +121,16 @@ func choose_action(player_action: String):
 	var permitted: Array = rps_actions if current_enemy_index == BOSS_INDEX else actions
 	if not permitted.has(player_action):
 		return
+	var boosted := bonus_armed and GameData.combat_bonus_cards > 0
+	if boosted:
+		GameData.combat_bonus_cards -= 1
+	bonus_armed = false
 
 	round_processing = true
 	presentation.set_cards_locked(true, player_action)
+	presentation.refresh_bonus()
 
-	# Copying is sampled each turn, with no fixed opening sequence.
-	var enemy_action: String = player_action if current_enemy_index == 1 and snake_copying else planned_enemy_action
+	var enemy_action: String = planned_enemy_action
 
 	rounds_against_enemy += 1
 
@@ -138,17 +144,18 @@ func choose_action(player_action: String):
 
 	var result := check_result(player_action, enemy_action)
 	# Keep the existing rules: the result is fixed before the central clash.
-	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "applied": false}
+	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "bonus": boosted, "applied": false}
 	round_prepared.emit(last_round.duplicate())
 	await presentation.play_contact(player_action, enemy_action)
 
 	match result:
 		"vitoria":
-			enemy_health -= 1
+			enemy_health = maxi(0, enemy_health - (2 if boosted else 1))
 			$Arena/ResultLabel.text = tr("COMBAT_ROUND_WIN")
 
 		"derrota":
 			player_health -= 1
+			took_damage = true
 			$Arena/ResultLabel.text = tr("COMBAT_ROUND_LOSE")
 
 		_:
@@ -159,21 +166,34 @@ func choose_action(player_action: String):
 	round_resolved.emit(result)
 	await presentation.play_result(result, player_action, enemy_action)
 
+	if await _finish_battle_if_needed():
+		return
+
+	if current_enemy_index == 3:
+		await presentation.shuffle_cards()
+	_prepare_enemy_turn()
+	round_processing = false
+	presentation.ready_for_choice()
+
+func _finish_battle_if_needed() -> bool:
 	if player_health <= 0:
 		combat_finished = true
+		GameData.record_combat_loss(current_enemy_index)
 		$Arena/ResultLabel.text = tr("COMBAT_PLAYER_DEFEATED")
-
-		await presentation.announce("COMBAT_TRY_NEXT", "COMBAT_DEFEAT_ENCOURAGE", presentation.LOSE)
+		presentation.guidance.stop_speech()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_defeat_screen.tscn"
 		)
-		return
+		return true
 
 	if enemy_health <= 0:
+		if not took_damage and ROSTER.ENEMIES[current_enemy_index].id not in GameData.combat_defeated_ids:
+			GameData.combat_bonus_cards += 1
+		GameData.combat_losses.erase(current_enemy_index)
 		GameData.record_combat_victory(ROSTER.ENEMIES[current_enemy_index].id)
 		if current_enemy_index == BOSS_INDEX:
 			await advance_enemy()
-			return
+			return true
 		var defeated_enemy := tr(
 			enemy_name_keys[current_enemy_index]
 		)
@@ -183,25 +203,19 @@ func choose_action(player_action: String):
 		)
 
 		await presentation.announce("COMBAT_SPOKEN_WIN", defeated_enemy, presentation.WIN)
-		advance_enemy()
-		return
+		await advance_enemy()
+		return true
+	return false
 
-	if current_enemy_index == 3:
-		await presentation.shuffle_cards()
-	_prepare_enemy_turn()
-	round_processing = false
-	presentation.ready_for_choice()
+func use_bonus_card() -> void:
+	if combat_finished or round_processing or GameData.combat_bonus_cards <= 0:
+		return
+	bonus_armed = not bonus_armed
+	presentation.refresh_bonus()
 
 func _prepare_enemy_turn() -> void:
-	match current_enemy_index:
-		0: planned_enemy_action = "soco"
-		1:
-			snake_copying = randf() < .4
-			planned_enemy_action = "agarre"
-		2: planned_enemy_action = ["soco", "chute"].pick_random()
-		3: planned_enemy_action = actions.pick_random()
-		BOSS_INDEX: planned_enemy_action = rps_actions.pick_random()
-		_: planned_enemy_action = actions.pick_random()
+	snake_copying = false
+	planned_enemy_action = ROSTER.possible_actions(current_enemy_index).pick_random()
 	presentation.guidance.update_turn()
 
 
@@ -233,6 +247,7 @@ func advance_enemy():
 	update_enemy_visual()
 	# Recupera a vida do jogador.
 	player_health = max_health
+	took_damage = false
 
 	# Define a vida do próximo adversário.
 	enemy_max_health = get_enemy_max_health()
@@ -273,6 +288,7 @@ func update_lives(container: HBoxContainer, health: int, animated := false):
 	for i in range(container.get_child_count()):
 		var heart = container.get_child(i)
 		if i < health:
+			heart.texture = preload("res://assets/icons/heart.svg")
 			heart.show()
 			heart.scale = Vector2.ONE
 			heart.modulate = Color.WHITE

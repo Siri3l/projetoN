@@ -169,10 +169,10 @@ COMBAT_STAR_HINT,Choose a card. The star helps!,¡Elige una carta! La estrella a
 COMBAT_NEXT_MOVE,Next move,Próxima jugada,Prochain geste,Próxima jogada
 COMBAT_COPY_SAFE,Copy = safe draw,Copia = empate seguro,Copie = égalité sans danger,Cópia = empate seguro
 COMBAT_HEAR_POWER,Listen to the power again,Escuchar el poder otra vez,Réécouter le pouvoir,Ouvir o poder novamente
-COMBAT_POWER_JELLY,Repeats its move,Repite su movimiento,Répète son geste,Repete o movimento
+COMBAT_POWER_JELLY,Only this move,Solo este golpe,Un seul geste,Só usa este golpe
 COMBAT_POWER_SNAKE,Sometimes copies you,A veces te imita,Parfois il t’imite,Às vezes imita você
 COMBAT_POWER_DINO,Two different moves,Dos movimientos distintos,Deux gestes différents,Varia entre dois golpes
-COMBAT_POWER_BAT,Shuffle + reverse,Mezcla e invierte,Mélange et inverse,Troca e inverte
+COMBAT_POWER_BAT,Shuffle + reverse · one move,Mezcla e invierte · un golpe,Mélange et inverse · un geste,Troca e inverte · um golpe
 COMBAT_POWER_BOSS,Three cards,Tres cartas,Trois cartes,Três cartas
 COMBAT_SPOKEN_WIN,You won!,¡Ganaste!,Gagné !,Venceu!
 COMBAT_SPOKEN_DRAW,Draw!,¡Empate!,Égalité !,Empatou!
@@ -274,7 +274,7 @@ COMBAT_STYLE_CAPOEIRA,Capoeira,Capoeira,Capoeira,Capoeira
 COMBAT_CHOOSE_CARD,Choose a card,Elige una carta,Choisis une carte,Escolha uma carta
 COMBAT_ENEMY_LION_KING,THE GREAT LION KING,EL GRAN REY LEÓN,LE GRAND ROI LION,O GRANDE REI LEÃO
 COMBAT_ENEMY_SPIDER,Spider-Man,Spider-Man,Spider-Man,Homem-Aranha
-COMBAT_ENEMY_PONY,My Little Pony,My Little Pony,My Little Pony,My Little Pony
+COMBAT_ENEMY_PONY,Goofy Pony,Poni Bromista,Poney Farceur,Pônei Gaiato
 COMBAT_ENEMY_CAPOEIRA,Capoeira fighter,Capoeirista,Capoeiriste,Lutador de capoeira
 GYM_HINT_TAP,Show the space,Mostrar el espacio,Montrer la case,Mostrar o espaço
 COMBAT_JIUJITSU_SOCO,Entry,Entrada,Entrée,Entrada
@@ -290,3 +290,20 @@ COMBAT_CAPOEIRA_AGARRE,Sweep,Barrido,Balayage,Rasteira
 COMBAT_BELT_LEVEL,Level %d,Nivel %d,Niveau %d,Nível %d
 COMBAT_AWARD_TITLE,Your champion's medal!,¡Tu medalla de campeón!,Ta médaille de champion !,Sua medalha de campeão!
 COMBAT_POWER_VARIETY,Varied movements,Movimientos variados,Gestes variés,Movimentos variados
+COMBAT_POWER_ONE_MOVE,Only this move,Solo este golpe,Un seul geste,Só usa este golpe
+COMBAT_BONUS_HINT,"Select the bonus, then choose a move. Your next attempt deals 2 damage only if it hits.",Selecciona el bono y luego un golpe. El próximo intento causa 2 de daño solo si acierta.,Sélectionne le bonus puis un geste. La prochaine tentative inflige 2 dégâts seulement si elle touche.,Selecione o bônus e escolha um golpe. A próxima tentativa causa 2 de dano somente se acertar.
+COMBAT_RANK_JIUJITSU_0,White,Blanco,Blanche,Branca
+COMBAT_RANK_JIUJITSU_1,Blue,Azul,Bleue,Azul
+COMBAT_RANK_JIUJITSU_2,Purple,Morado,Violette,Roxa
+COMBAT_RANK_JIUJITSU_3,Brown,Marrón,Marron,Marrom
+COMBAT_RANK_JIUJITSU_4,Black,Negro,Noire,Preta
+COMBAT_RANK_CAPOEIRA_0,Raw,Cruda,Écrue,Crua
+COMBAT_RANK_CAPOEIRA_1,Raw / yellow,Cruda / amarilla,Écrue / jaune,Crua / amarela
+COMBAT_RANK_CAPOEIRA_2,Yellow,Amarilla,Jaune,Amarela
+COMBAT_RANK_CAPOEIRA_3,Yellow / orange,Amarilla / naranja,Jaune / orange,Amarela / laranja
+COMBAT_RANK_CAPOEIRA_4,Orange,Naranja,Orange,Laranja
+COMBAT_RANK_CAPOEIRA_5,Orange / blue,Naranja / azul,Orange / bleue,Laranja / azul
+COMBAT_RANK_CAPOEIRA_6,Blue,Azul,Bleue,Azul
+COMBAT_RANK_CAPOEIRA_7,Blue / green,Azul / verde,Bleue / verte,Azul / verde
+COMBAT_RANK_CAPOEIRA_8,Green,Verde,Verte,Verde
+COMBAT_BONUS_DAMAGE,2 damage,2 de daño,2 dégâts,2 de dano

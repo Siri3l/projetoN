@@ -22,8 +22,8 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(176, 164)
 	picture = TextureRect.new()
 	add_child(picture)
-	picture.position = Vector2(48, 16)
-	picture.size = Vector2(80, 80)
+	picture.position = Vector2(26, 2)
+	picture.size = Vector2(124, 104)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,7 +78,7 @@ func configure(id: String, title: String) -> void:
 	modulate = Color.WHITE
 	accent = COLORS[id]
 	caption.text = preload("res://scenes/combat/card_theme.gd").title(id)
-	picture.texture = load(preload("res://scenes/combat/card_theme.gd").texture_path(id))
+	preload("res://scenes/combat/avatar_art.gd").attach(picture, id)
 	set_selected(false)
 
 

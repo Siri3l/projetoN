@@ -1,10 +1,13 @@
 extends Control
-## A short visual power hint; no future action or winning-card recommendation.
+## Short power pictures; winning choices appear only during retry assistance.
 var presentation: Control
 var game: Control
 var power_panel: Panel
 var power_title: Label
-var power_symbols: Array[TextureRect] = []
+var enemy_cards: Array = []
+var enemy_card_tray: Control
+var shown_enemy := -1
+var shown_style := ""
 var voice: AudioStreamPlayer
 var last_spoken_key := ""
 var last_recommendations: Array[String] = []
@@ -28,34 +31,72 @@ func build(host: Control) -> void:
 	power_panel = Panel.new()
 	power_panel.name = "EnemyPowerPictures"
 	power_panel.position = Vector2(414, 112)
-	power_panel.size = Vector2(324, 130)
+	power_panel.size = Vector2(324, 82)
 	power_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	power_panel.add_theme_stylebox_override("panel", host.box(Color("#eee8fa"), Color("#a38bc4")))
 	add_child(power_panel)
-	power_title = host.label(power_panel, Rect2(12, 8, 300, 46), "", 24)
+	power_title = host.label(power_panel, Rect2(12, 8, 300, 66), "", 22)
 	power_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	power_symbols.append(host.icon(power_panel, Rect2(126, 60, 72, 60), "power_repeat"))
+	enemy_card_tray = Control.new()
+	enemy_card_tray.name = "EnemyActionCards"
+	enemy_card_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(enemy_card_tray)
 	host.stage_changed.connect(_stage_changed)
 
 func _power_key() -> String:
 	match game.current_enemy_index:
 		0: return "COMBAT_POWER_JELLY"
-		1: return "COMBAT_POWER_SNAKE"
-		2: return "COMBAT_POWER_DINO"
+		1, 2: return "COMBAT_POWER_ONE_MOVE"
 		3: return "COMBAT_POWER_BAT"
-		4, 5, 6: return "COMBAT_POWER_VARIETY"
+		4: return "COMBAT_POWER_ONE_MOVE"
+		5, 6: return "COMBAT_POWER_ONE_MOVE"
 	return "COMBAT_POWER_BOSS"
 
 func update_turn() -> void:
 	power_title.text = _power_key()
-	var symbol: String = {0: "power_repeat", 1: "power_copy", 2: "power_repeat", 3: "power_reverse"}.get(game.current_enemy_index, "power_repeat")
-	power_symbols[0].texture = load("res://assets/combat/%s.svg" % symbol)
+	if shown_enemy != game.current_enemy_index or shown_style != GameData.combat_style:
+		_build_enemy_cards()
 	last_recommendations.clear()
 	for card in presentation.cards:
-		card.set_hint(false)
+		var result: String = game.check_result(card.action_id, game.planned_enemy_action) if card.visible else "derrota"
+		var recommended: bool = GameData.combat_help_active(game.current_enemy_index) and result == "vitoria" and not card.broken
+		card.set_hint(recommended)
+		if recommended:
+			last_recommendations.append(card.action_id)
+
+func possible_actions() -> Array:
+	return game.ROSTER.possible_actions(game.current_enemy_index)
+
+func _build_enemy_cards() -> void:
+	shown_enemy = game.current_enemy_index
+	shown_style = GameData.combat_style
+	for card in enemy_cards:
+		enemy_card_tray.remove_child(card)
+		card.queue_free()
+	enemy_cards.clear()
+	var options := possible_actions()
+	for i in range(options.size()):
+		var card := preload("res://scenes/combat/action_card.gd").new()
+		card.name = "EnemyCard_" + options[i]
+		enemy_card_tray.add_child(card)
+		card.configure(options[i], game.action_names[options[i]])
+		card.key_label.hide()
+		card.focus_mode = Control.FOCUS_NONE
+		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.set_locked(true)
+		card.size = Vector2(176, 164)
+		card.scale = Vector2(.75, .75)
+		card.position = Vector2(1140 - options.size() * 132 - (options.size() - 1) * 8 + i * 140, 432)
+		card.caption.add_theme_font_size_override("font_size", 24)
+		var enemy_style = card.box(Color("#ffe1e1"), Color("#c83142"), 7)
+		for state in ["normal", "disabled"]:
+			card.add_theme_stylebox_override(state, enemy_style)
+		card.caption.add_theme_color_override("font_color", Color("#9f2435"))
+		enemy_cards.append(card)
 
 func _stage_changed(stage: String) -> void:
 	power_panel.visible = stage in ["ready", "intro", "shuffle"]
+	enemy_card_tray.visible = stage in ["ready", "intro", "shuffle"]
 	if stage == "ready":
 		update_turn()
 		presentation.status_panel.hide()
