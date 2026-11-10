@@ -75,16 +75,25 @@ func run() -> void:
 	editor._choose_style("face_accessory", 2)
 	editor._choose_color("hair", 2)
 	require(player.eyes_index == 4 and player.hair_index == 6 and player.hair_accessory_index == 1, "All appearance options must remain freely combinable")
-	for page in range(4):
+	for page in range(editor.pages.size()):
 		editor.show_page(page)
 		await snapshot("page_%d" % page)
 	editor.show_page(1)
-	editor.pages[1].scroll_vertical = 250
 	await snapshot("hairstyles")
-	editor.pages[1].scroll_vertical = 10000
+	editor._change_group(3)
 	await snapshot("hair_accessories")
+	editor.show_page(4)
+	editor._choose_style("hat", 1)
+	require(player.hat.visible and player.hat.texture != null, "Hat must appear on the avatar")
+	await snapshot("hats")
+	for feature in ["eyes", "mouth", "nose"]:
+		var count: int = player.get(feature.to_upper() + "_COUNT")
+		editor._cycle(feature, -1, count)
+		editor._choose_style(feature, count)
+		var sprite := player.get_node("Skeleton2D/Body/Head/" + feature.capitalize()) as Sprite2D
+		require(sprite.texture.resource_path.ends_with("%s_%02d.svg" % [feature, count]), "The last face option must use its own texture")
 	editor.show_page(2)
-	editor.pages[2].scroll_vertical = 10000
+	editor._change_group(1)
 	await snapshot("glasses")
 	var access = root.get_node("Accessibility")
 	var original_large: bool = access.options.large_text
@@ -94,14 +103,17 @@ func run() -> void:
 			access.update_option("large_text", enlarged)
 			for window_size in [Vector2i(1024, 576), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 				root.size = window_size
-				for page in range(4):
+				for page in range(editor.pages.size()):
 					editor.show_page(page)
-					await process_frame
-					await process_frame
-					for button in editor.pages[page].find_children("*", "BaseButton", true, false):
-						var rect: Rect2 = button.get_global_rect()
-						var viewport_rect: Rect2 = editor.pages[page].get_global_rect()
-						require(rect.position.x >= viewport_rect.position.x - 1 and rect.end.x <= viewport_rect.end.x + 1, "Choices must fit horizontally: %s %s" % [locale, button.name])
+					for group in editor.groups[page].size():
+						editor.group_index = group
+						editor._update_group()
+						await process_frame
+						await process_frame
+						for button in editor.groups[page][group].find_children("*", "BaseButton", true, false):
+							var rect: Rect2 = button.get_global_rect()
+							var bounds: Rect2 = editor.pages[page].get_global_rect().grow(1)
+							require(bounds.encloses(rect), "Choices must fit without scrolling: %s %s" % [locale, button.name])
 	TranslationServer.set_locale("pt_BR")
 	root.size = Vector2i(1152, 720)
 	access.update_option("large_text", true)

@@ -1,5 +1,7 @@
 extends Control
 
+const SHAPES = preload("res://scripts/ui_shapes.gd")
+
 var elapsed := 0.0
 var duration := 6.0
 var transitioning := false
@@ -75,15 +77,16 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 1152, 720), Color("#edf4f0"))
 	draw_rect(Rect2(0, 166, 1152, 280), Color("#d8e8e7"))
 	for i in range(24):
-		draw_circle(Vector2(24 + i * 48, 203), 10, Color("#b2cbce"))
+		draw_texture_rect(SHAPES.DISK, Rect2(14 + i * 48, 193, 20, 20), false, Color("#b2cbce"))
 	draw_rect(Rect2(150, 636, 852, 12), Color("#66818a"))
 	draw_rect(Rect2(226, 530, 222, 106), Color("#c8d4de"))
 	draw_rect(Rect2(448, 485, 256, 151), Color("#f2cf70"))
 	draw_rect(Rect2(704, 548, 222, 88), Color("#d6aa83"))
 	if not Accessibility.options.reduced_motion:
-		for piece in confetti:
+		for i in confetti.size():
+			var piece := confetti[i]
 			draw_set_transform(piece.position, piece.rotation)
-			draw_rect(Rect2(-4, -7, 8, 14), piece.color)
+			draw_texture_rect([SHAPES.SQUARE, SHAPES.TRIANGLE, SHAPES.PENTAGON][i % 3], Rect2(-5, -7, 10, 14), false, piece.color)
 		draw_set_transform(Vector2.ZERO)
 
 func _process(delta: float) -> void:

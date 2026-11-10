@@ -69,7 +69,7 @@ func set_hint(recommended: bool, safe_draw := false) -> void:
 	tooltip_text = tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text))
 
 
-func configure(id: String, title: String) -> void:
+func configure(id: String, title: String, use_roster := false) -> void:
 	action_id = id
 	broken = false
 	show()
@@ -78,7 +78,7 @@ func configure(id: String, title: String) -> void:
 	modulate = Color.WHITE
 	accent = COLORS[id]
 	caption.text = preload("res://scenes/combat/card_theme.gd").title(id)
-	preload("res://scenes/combat/avatar_art.gd").attach(picture, id)
+	preload("res://scenes/combat/avatar_art.gd").attach(picture, id, use_roster)
 	set_selected(false)
 
 

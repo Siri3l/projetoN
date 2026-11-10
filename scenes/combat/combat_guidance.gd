@@ -65,7 +65,7 @@ func update_turn() -> void:
 			last_recommendations.append(card.action_id)
 
 func possible_actions() -> Array:
-	return game.ROSTER.possible_actions(game.current_enemy_index)
+	return game.enemy_actions()
 
 func _build_enemy_cards() -> void:
 	shown_enemy = game.current_enemy_index

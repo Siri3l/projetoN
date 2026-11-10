@@ -2,6 +2,9 @@ extends Control
 
 
 func _ready():
+	var back := find_child("BackButton") as Button
+	if back:
+		preload("res://menu/menu_look.gd").exit_button(back)
 	UISounds.connect_buttons(self)
 	BackgroundMusic.stop_music()
 	print("[Minigames] Tela de seleção carregada.")

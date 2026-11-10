@@ -166,7 +166,7 @@ func run_checks() -> void:
 		await save_preview("gym_all_correct")
 		Engine.time_scale = 15.0
 		require(await wait_for_phase(gym, gym.Phase.PERFORMING), "Correct sequence did not start the floor routine")
-		require(not gym.get_node("Timeline").visible and not gym.get_node("CardLayer").visible and not gym.get_node("BackButton").visible, "Editing interface remained visible during the performance")
+		require(not gym.get_node("Timeline").visible and not gym.get_node("CardLayer").visible and gym.get_node("BackButton").visible, "Editing interface remained visible during the performance")
 		Engine.time_scale = 1.0
 		await create_timer(.8).timeout
 		await save_preview("gym_floor_routine")

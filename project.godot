@@ -26,6 +26,7 @@ general/text_to_speech=true
 
 CharacterData="*uid://b8kcstwqfm02n"
 GameData="*res://scripts/core/GameData.gd"
+ArcadeHistory="*res://scripts/core/arcade_history.gd"
 UISounds="*uid://b2nan31f6j700"
 BackgroundMusic="*uid://iyaosk48kh55"
 Accessibility="*res://scripts/accessibility.gd"

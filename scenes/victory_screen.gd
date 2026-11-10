@@ -51,6 +51,7 @@ func _ready() -> void:
 	_refresh_language()
 	UISounds.connect_buttons(self)
 	endless.grab_focus()
+	preload("res://scenes/arcade_board.gd").offer_result(self)
 
 func _mode_card(button: Button, position_: Vector2, key: String, picture: String, color: Color, outline: Color) -> void:
 	button.text = ""

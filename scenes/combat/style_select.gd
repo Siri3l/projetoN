@@ -27,12 +27,11 @@ func _ready() -> void:
 	back.text = "KEY_BACK"
 	back.position = Vector2(446, 616)
 	back.size = Vector2(260, 60)
-	LOOK.button(back, Color("#f5c75b"))
+	LOOK.exit_button(back)
 	canvas.add_child(back)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/minigame_select.tscn"))
 	UISounds.connect_buttons(self)
 
 func _select(style: String) -> void:
 	GameData.combat_style = style
-	GameData.reset_combat_run()
-	get_tree().change_scene_to_file("res://scenes/combate_minigame.tscn")
+	get_tree().change_scene_to_file("res://scenes/combat/fighter_select.tscn")

@@ -1,5 +1,7 @@
 extends Control
 
+const SHAPES = preload("res://scripts/ui_shapes.gd")
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -21,8 +23,8 @@ func _draw() -> void:
 	draw_colored_polygon(mat, Color("#317d86"))
 	mat.append(mat[0])
 	draw_polyline(mat, Color("#fff0cc"), 8, true)
-	draw_arc(Vector2(60, 48), 22, 0, TAU, 40, Color("#347990"), 4, true)
-	draw_arc(Vector2(91, 48), 22, 0, TAU, 40, Color("#c59b3d"), 4, true)
+	draw_texture_rect(SHAPES.RING, Rect2(37, 25, 46, 46), false, Color("#347990"))
+	draw_texture_rect(SHAPES.RING, Rect2(68, 25, 46, 46), false, Color("#c59b3d"))
 	for x in [1050, 1095]:
 		draw_line(Vector2(x, 20), Vector2(x, 120), Color("#5d7782"), 4)
-		draw_arc(Vector2(x, 135), 15, 0, TAU, 32, Color("#cfaa61"), 5, true)
+		draw_texture_rect(SHAPES.RING, Rect2(x - 17, 118, 34, 34), false, Color("#cfaa61"))

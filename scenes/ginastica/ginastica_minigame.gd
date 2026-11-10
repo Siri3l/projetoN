@@ -23,70 +23,70 @@ var movements := {
 "cambalhota": {
 	"name": "MOVEMENT_CAMBALHOTA",
 	"emoji": "🤸",
-	"audio": "res://audio/professora/cambalhota.ogg",
+	"audio": "res://audio/professora/pt_BR/cambalhota.wav",
 	"image": "res://character/movimentos/cambalhota.jpg"
 },
 
 	"estrela": {
 		"name": "MOVEMENT_ESTRELA",
 		"emoji": "⭐",
-		"audio": "res://audio/professora/estrela.ogg",
+		"audio": "res://audio/professora/pt_BR/estrela.wav",
 		"image": "res://character/movimentos/estrelinha.png"
 	},
 
 	"equilibrio": {
 		"name": "MOVEMENT_EQUILIBRIO",
 		"emoji": "🧍",
-		"audio": "res://audio/professora/equilibrio.ogg",
+		"audio": "res://audio/professora/pt_BR/equilibrio.wav",
 		"image": "res://character/movimentos/equilibrio.png"
 	},
 
 	"giro": {
 		"name": "MOVEMENT_GIRO",
 		"emoji": "🔄",
-		"audio": "res://audio/professora/giro.ogg",
+		"audio": "res://audio/professora/pt_BR/giro.wav",
 		"image": "res://character/movimentos/giro.png"
 	},
 
 	"salto_dois_pes": {
 		"name": "MOVEMENT_SALTO_DOIS_PES",
 		"emoji": "🦘",
-		"audio": "res://audio/professora/salto_dois_pes.ogg",
+		"audio": "res://audio/professora/pt_BR/salto_dois_pes.wav",
 		"image": "res://character/movimentos/doispe.jpeg"
 	},
 
 	"salto_um_pe": {
 		"name": "MOVEMENT_SALTO_UM_PE",
 		"emoji": "🦶",
-		"audio": "res://audio/professora/salto_um_pe.ogg",
+		"audio": "res://audio/professora/pt_BR/salto_um_pe.wav",
 		"image": "res://character/movimentos/saltoumpe.jpg"
 	},
 
 	"ponte": {
 		"name": "MOVEMENT_PONTE",
 		"emoji": "🌉",
-		"audio": "res://audio/professora/ponte.ogg",
+		"audio": "res://audio/professora/pt_BR/ponte.wav",
 		"image": "res://character/movimentos/ponte.png"
 	},
 
 	"parada_tres_apoios": {
 		"name": "MOVEMENT_PARADA_TRES_APOIOS",
 		"emoji": "🙃",
-		"audio": "res://audio/professora/parada_tres_apoios.ogg",
+		"audio": "res://audio/professora/pt_BR/parada_tres_apoios.wav",
 		"image": "res://character/movimentos/paratresapoio.png"
 	},
 
 	"rolamento_lateral": {
 		"name": "MOVEMENT_ROLAMENTO_LATERAL",
 		"emoji": "🌀",
-		"audio": "res://audio/professora/rolamento_lateral.ogg",
+		"audio": "res://audio/professora/pt_BR/rolamento_lateral.wav",
 		"image": "res://character/movimentos/rolamentolateral.png"
 	},
 
 	"corrida_salto": {
 		"name": "MOVEMENT_CORRIDA_SALTO",
 		"emoji": "🏃",
-		"audio": "res://audio/professora/corrida_salto.ogg",
+		"audio": "res://audio/professora/pt_BR/corrida_salto.wav",
 		"image": "res://character/movimentos/corrida_salto.png"
 	}
 }
@@ -107,7 +107,19 @@ var heading: Label
 var wrong_attempts := 0
 var _moving_card := false
 
+var arcade_started := 0
+var arcade_moves := 0
+var arcade_sequences := 0
+var arcade_errors := 0
+var movement_voice: AudioStreamPlayer
+
 func _ready() -> void:
+	arcade_started = Time.get_ticks_msec()
+	movement_voice = AudioStreamPlayer.new()
+	movement_voice.name = "MovementVoice"
+	movement_voice.bus = &"SFX"
+	movement_voice.volume_db = -2.0
+	add_child(movement_voice)
 	var environment = preload("res://scenes/ginastica/gym_environment.gd").new()
 	add_child(environment)
 	move_child(environment, 1)
@@ -126,9 +138,10 @@ func _ready() -> void:
 	$Timeline/Hand.set_script(preload("res://scenes/ginastica/gym_hand.gd"))
 	$Timeline/Hand.mouse_filter = Control.MOUSE_FILTER_STOP
 	$CardLayer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	$BackButton.add_theme_font_override("font", Accessibility.interface_font)
-	$BackButton.add_theme_font_size_override("font_size", 22)
-	$BackButton.text = "GYM_BACK_OPTIONS"
+	$BackButton.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	$BackButton.position = Vector2(16, 652)
+	$BackButton.z_index = 25
+	preload("res://menu/menu_look.gd").close_button($BackButton, "GYM_BACK_OPTIONS")
 	for control in [$Timeline, $Timeline/HBoxContainer, $Timeline/Hand, $Professora/DialogPanel/TitleLabel, $Professora/DialogPanel/MovementContainer]:
 		control.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_ensure_slots()
@@ -149,13 +162,13 @@ func _ready() -> void:
 	judges = preload("res://scenes/ginastica/gym_judges.gd").new()
 	judges.name = "Judges"
 	add_child(judges)
+	move_child($BackButton, -1)
 	endless_mode = GameData.endless_mode
 	sandbox_mode = GameData.gym_sandbox_mode
 	GameData.endless_mode = false
 	GameData.gym_sandbox_mode = false
 	if endless_mode:
 		challenge_levels = range(clampi(GameData.gym_endless_size, 7, movements.size()), movements.size() + 1)
-		$BackButton.text = "GYM_BACK_OPTIONS"
 	UISounds.connect_buttons(self)
 	if sandbox_mode:
 		_start_sandbox()
@@ -316,6 +329,7 @@ func check_sequence() -> void:
 	UISounds.play_feedback(first_wrong == -1)
 	if first_wrong != -1:
 		wrong_attempts += 1
+		arcade_errors += 1
 		$Professora/DialogPanel.hide()
 		round_label.hide()
 		judges.give_hint(first_wrong, wrong_attempts, movements[sequence[first_wrong]])
@@ -330,6 +344,8 @@ func check_sequence() -> void:
 	_set_phase(Phase.PERFORMING)
 	_set_editing_visible(false)
 	await presentation.present(sequence, movements)
+	arcade_moves += sequence.size()
+	arcade_sequences += 1
 	_set_editing_visible(true)
 	_set_phase(Phase.COMPLETE)
 	clear_slots()
@@ -343,6 +359,7 @@ func check_sequence() -> void:
 		generate_new_sequence()
 	else:
 		GameData.gym_endless_size = 7
+		_queue_arcade_result()
 		get_tree().change_scene_to_file("res://scenes/ginastica/awards.tscn")
 
 func _set_phase(next_phase: int) -> void:
@@ -366,7 +383,7 @@ func _repeat_lesson() -> void:
 	replay_button.grab_focus()
 
 func _set_editing_visible(enabled: bool) -> void:
-	for node in [$Professora, $Timeline, $CardLayer, $BackButton, replay_button, instruction, hand_hint, round_label, heading]:
+	for node in [$Professora, $Timeline, $CardLayer, replay_button, instruction, hand_hint, round_label, heading]:
 		node.visible = enabled
 	instruction.hide()
 	hand_hint.hide()
@@ -443,7 +460,7 @@ func clear_movement_display() -> void:
 func add_movement_display(movement_id: String) -> void:
 	clear_movement_display()
 	var movement: Dictionary = movements[movement_id]
-	Accessibility.announce(str(movement.name))
+	var voice_duration := _speak_movement(movement_id)
 	var image := TextureRect.new()
 	image.custom_minimum_size = Vector2(100, 48) if _dense() else Vector2(160, 92)
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -459,8 +476,28 @@ func add_movement_display(movement_id: String) -> void:
 	label.add_theme_font_size_override("font_size", 28)
 	label.add_theme_color_override("font_color", Color("#193d50"))
 	$Professora/DialogPanel/MovementContainer.add_child(label)
-	await get_tree().create_timer(1.0).timeout
-	await get_tree().create_timer(2.0 if Accessibility.options.slow_teaching else .5).timeout
+	var reading_time := 5.0 if Accessibility.options.slow_teaching else 3.6
+	await get_tree().create_timer(maxf(reading_time, voice_duration + 0.8)).timeout
+
+func _speak_movement(movement_id: String) -> float:
+	DisplayServer.tts_stop()
+	movement_voice.stop()
+	for bus_name in ["Master", "SFX"]:
+		var bus := AudioServer.get_bus_index(bus_name)
+		if AudioServer.is_bus_mute(bus) or AudioServer.get_bus_volume_db(bus) <= -40.0:
+			return 0.0
+	var language := TranslationServer.get_locale().left(2)
+	var audio_path: String = movements[movement_id].audio
+	if language in ["en", "es", "fr"]:
+		audio_path = "res://audio/professora/%s/%s.wav" % [language, movement_id]
+	if not ResourceLoader.exists(audio_path, "AudioStream"):
+		return 0.0
+	var clip := load(audio_path) as AudioStream
+	if clip == null:
+		return 0.0
+	movement_voice.stream = clip
+	movement_voice.play()
+	return clip.get_length()
 
 func setup_hand() -> void:
 	for card in $Timeline/Hand.get_children():
@@ -512,7 +549,6 @@ func _start_sandbox() -> void:
 	$Timeline/HBoxContainer.hide()
 	replay_button.hide()
 	round_label.hide()
-	$BackButton.text = "GYM_BACK_OPTIONS"
 	$Timeline.position = Vector2(24, 432)
 	$Timeline.size = Vector2(1104, 216)
 	$Timeline/Hand.position = Vector2.ZERO
@@ -547,19 +583,29 @@ func _play_sandbox_movement(card) -> void:
 	sandbox_picture.texture = load(str(movements[movement_id].image))
 	sandbox_picture.show()
 	sandbox_played_movements.append(movement_id)
-	Accessibility.announce(sandbox_label.text)
+	var voice_end := get_tree().create_timer(_speak_movement(movement_id) + 0.08)
 	UISounds.play_click()
 	if Accessibility.options.reduced_motion:
 		await get_tree().create_timer(1.0).timeout
 	else:
 		await sandbox_athlete.play_movement(movement_id)
+	if voice_end.time_left > 0.0:
+		await voice_end.timeout
 	for item in $Timeline/Hand.get_children():
 		item.disabled = false
 		item.modulate.a = 1.0
 	_set_phase(Phase.ARRANGING)
 	card.grab_focus()
 
+func _queue_arcade_result() -> void:
+	if sandbox_mode or endless_mode or (arcade_sequences == 0 and arcade_errors == 0):
+		return
+	var elapsed_ms := Time.get_ticks_msec() - arcade_started
+	var points := arcade_moves * 100 + arcade_sequences * 200 - arcade_errors * 40 - elapsed_ms / 1000
+	ArcadeHistory.finish("gym_normal", points, elapsed_ms)
+
 func _on_back_button_pressed() -> void:
+	_queue_arcade_result()
 	GameData.endless_mode = false
 	GameData.gym_sandbox_mode = false
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn" if endless_mode else "res://scenes/ginastica/mode_select.tscn")
@@ -569,5 +615,9 @@ func _apply_gym_accessibility() -> void:
 	Accessibility.caption.hide()
 
 func _exit_tree() -> void:
+	if is_instance_valid(movement_voice):
+		movement_voice.stop()
+		movement_voice.stream = null
+	DisplayServer.tts_stop()
 	if is_instance_valid(Accessibility.caption):
 		Accessibility.caption.visible = bool(Accessibility.options.captions)

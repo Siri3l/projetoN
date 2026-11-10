@@ -9,6 +9,7 @@ func _ready():
 	ending.build(self, false)
 	UISounds.connect_buttons(self)
 	print("[Combate] Tela de derrota exibida.")
+	preload("res://scenes/arcade_board.gd").offer_result(self)
 
 func _on_retry_button_pressed():
 	print("[Combate] Reiniciando o combate.")

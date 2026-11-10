@@ -32,14 +32,6 @@ func _ready() -> void:
 		for key in options:
 			options[key] = config.get_value("accessibility", key, options[key])
 	voices = DisplayServer.tts_get_voices_for_language(TranslationServer.get_locale().left(2))
-	var open := Button.new()
-	open.text = "A11Y_OPEN"
-	open.add_theme_font_override("font", interface_font)
-	open.add_theme_font_size_override("font_size", 18)
-	open.position = Vector2(880, 8)
-	open.custom_minimum_size = Vector2(260, 44)
-	open.pressed.connect(toggle_menu)
-	add_child(open)
 	caption = Label.new()
 	caption.position = Vector2(280, 658)
 	caption.size = Vector2(580, 60)

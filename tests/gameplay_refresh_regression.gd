@@ -72,11 +72,26 @@ func run() -> void:
 		selector._select(style)
 		await process_frame
 		await process_frame
+		require(current_scene.scene_file_path == "res://scenes/combat/fighter_select.tscn", "Style selection must lead to the fighter mural")
+		var mural = current_scene
+		require(mural.choices.size() == 9, "Fighter mural must include the avatar and eight rivals")
+		if style == "capoeira":
+			for character in "UNLOCKEDALL":
+				var key := InputEventKey.new()
+				key.pressed = true
+				key.unicode = character.unicode_at(0)
+				data._input(key)
+		mural._select(5 if style == "capoeira" else -1)
+		await snapshot("fighter_mural_" + style)
+		mural._start()
+		await process_frame
+		await process_frame
 		var game = current_scene
 		await until_ready(game)
+		require(is_instance_valid(game.presentation.fighter_sprite) == (style == "capoeira"), "The selected roster fighter must appear in the arena")
 		require(data.combat_style == style, "Style selection must persist")
 		for card in game.presentation.cards:
-			require(card.picture.texture.resource_path.contains("/styles/" + style + "/"), "All five cards must use the chosen art")
+			require(card.caption.text.begins_with("COMBAT_" + style.to_upper() + "_"), "The player cards must use the selected style names")
 		for a in game.actions:
 			for b in game.actions:
 				var outcome: String = game.check_result(a, b)
@@ -85,6 +100,7 @@ func run() -> void:
 				else:
 					require(outcome == baseline[game.actions.find(a) * 5 + game.actions.find(b)], "Changing art must not change combat rules")
 		await snapshot("combat_" + style)
+	data.combat_fighter = -1
 	data.combat_current_enemy_index = 7
 	var boss = await open("res://scenes/combate_minigame.tscn")
 	await until_ready(boss)

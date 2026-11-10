@@ -1,5 +1,7 @@
 extends Control
 
+const SHAPES = preload("res://scripts/ui_shapes.gd")
+
 # Each victory advances within the selected art's initial ranks.
 # Jiu-jitsu uses intermediate degrees to fit white through black into 8 wins.
 const JIU := ["#fffaf0", "#fffaf0", "#69a6ce", "#69a6ce", "#a18aca", "#a18aca", "#aa805f", "#aa805f", "#344454"]
@@ -55,7 +57,8 @@ func _draw() -> void:
 	var color: Color = rank_colors(level)[0]
 	var second: Color = rank_colors(level)[1]
 	if promotion > 0:
-		draw_circle(Vector2(199, 25), 30 + 10 * promotion, Color(1, .83, .42, promotion * .35))
+		var glow := Vector2.ONE * (60 + 20 * promotion)
+		draw_texture_rect(SHAPES.DISK, Rect2(Vector2(199, 25) - glow / 2.0, glow), false, Color(1, .83, .42, promotion * .35))
 	draw_style_box(preload("res://menu/menu_look.gd").box(color, 4), Rect2(130, 10, 132, 18))
 	if GameData.combat_style == "capoeira":
 		draw_style_box(preload("res://menu/menu_look.gd").box(second, 4), Rect2(202, 10, 60, 18))
@@ -75,6 +78,8 @@ func _draw() -> void:
 	draw_style_box(preload("res://menu/menu_look.gd").box(color, 3), Rect2(188, 7, 20, 25))
 	for i in range(9):
 		var point := Vector2(17 + i * 32, 62)
-		draw_circle(point, 7.5 if i == level else 5.0, ink if i <= level else Color("#dbd8cf"))
+		var outer := Vector2.ONE * (15.0 if i == level else 10.0)
+		draw_texture_rect(SHAPES.DISK, Rect2(point - outer / 2.0, outer), false, ink if i <= level else Color("#dbd8cf"))
 		if i <= level:
-			draw_circle(point, 5.5 if i == level else 3.5, rank_colors(i)[0])
+			var inner := Vector2.ONE * (11.0 if i == level else 7.0)
+			draw_texture_rect(SHAPES.DISK, Rect2(point - inner / 2.0, inner), false, rank_colors(i)[0])

@@ -1,5 +1,7 @@
 extends Control
 
+const SHAPES = preload("res://scripts/ui_shapes.gd")
+
 signal movement_presented(movement_id: String)
 const PLAYER_SCENE := preload("res://character/player.tscn")
 var athlete: Node2D
@@ -45,7 +47,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1152, 720)), Color("#f5eddd"))
 	draw_rect(Rect2(0, 135, 1152, 100), Color("#c9dfe5"))
 	for i in range(12):
-		draw_circle(Vector2(48 + i * 96, 182), 12, Color("#9dbfc9"))
+		draw_texture_rect(SHAPES.DISK, Rect2(36 + i * 96, 170, 24, 24), false, Color("#9dbfc9"))
 	var floor_points := PackedVector2Array([Vector2(240, 250), Vector2(912, 250), Vector2(1080, 650), Vector2(72, 650)])
 	draw_colored_polygon(floor_points, Color("#71bdb3"))
 	var outline := floor_points.duplicate()
@@ -53,9 +55,7 @@ func _draw() -> void:
 	draw_polyline(outline, Color("#2d777d"), 8, true)
 	var inner := PackedVector2Array([Vector2(265, 275), Vector2(887, 275), Vector2(1030, 623), Vector2(122, 623), Vector2(265, 275)])
 	draw_polyline(inner, Color("#fff1cc"), 5, true)
-	draw_set_transform(Vector2(576, 603), 0, Vector2(1, .22))
-	draw_circle(Vector2.ZERO, 100, Color(0.1, .25, .3, .16))
-	draw_set_transform(Vector2.ZERO)
+	draw_texture_rect(SHAPES.DISK, Rect2(476, 581, 200, 44), false, Color(0.1, .25, .3, .16))
 
 
 func present(sequence: Array[String], movements: Dictionary) -> void:
@@ -69,14 +69,14 @@ func present(sequence: Array[String], movements: Dictionary) -> void:
 	for i in range(sequence.size()):
 		var movement_id: String = sequence[i]
 		movement_label.text = str(movements[movement_id]["name"])
-		Accessibility.announce(movement_label.text)
 		progress_label.text = "%d / %d" % [i + 1, sequence.size()]
 		played_movements.append(movement_id)
 		movement_presented.emit(movement_id)
 		if Accessibility.options.reduced_motion:
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(1.4).timeout
 		else:
 			await athlete.play_movement(movement_id)
+			await get_tree().create_timer(.25).timeout
 	await get_tree().create_timer(.35).timeout
 	fade = create_tween()
 	fade.tween_property(self, "modulate:a", 0.0, .01 if Accessibility.options.reduced_motion else .25)

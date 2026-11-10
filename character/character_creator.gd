@@ -69,6 +69,7 @@ func _ready():
 	$CustomizationPanel.hide()
 	var kids_ui := preload("res://character/kids_customization.gd").new()
 	kids_ui.name = "KidsCustomization"
+	kids_ui.z_index = 20
 	add_child(kids_ui)
 
 func get_available_hair_styles() -> Array[int]:

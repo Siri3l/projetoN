@@ -6,6 +6,7 @@ func _ready():
 	ending.name = "CombatAwards"
 	add_child(ending)
 	move_child(ending, 0)
+	ending.award_finished.connect(func(): preload("res://scenes/arcade_board.gd").offer_result(self))
 	ending.build(self)
 	UISounds.connect_buttons(self)
 	print("[Combate] Tela de vitória exibida!")

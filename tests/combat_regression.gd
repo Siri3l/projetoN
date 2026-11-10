@@ -156,7 +156,7 @@ func run_checks() -> void:
 		require(bat.presentation.cards[i].action_id == bat.actions[i], "Shuffle changed a card's identity")
 	var boss = await open_enemy(7)
 	require(boss.enemy_max_health == 3 and boss.enemy_health == 3, "Final boss should have three hearts")
-	require(await until(func(): return boss.presentation.current_stage == "boss_break"), "Lion King did not start the card destruction")
+	require(await until(func(): return boss.presentation.current_stage == "boss_break"), "Lion King did not start the roar and vortex")
 	require(boss.round_processing, "Boss accepted input during its entrance")
 	await create_timer(.65).timeout
 	await snapshot("combat_mufasa_break")
@@ -166,6 +166,11 @@ func run_checks() -> void:
 		if card.visible:
 			visible += 1
 	require(visible == 3 and boss.boss_intro_done, "Lion King did not leave exactly three cards")
+	var advertised: Array = boss.presentation.guidance.enemy_cards.map(func(card): return card.action_id)
+	require(advertised.size() == 2 and advertised == boss.boss_actions, "Lion King must show the two moves selected for the fight")
+	for i in range(20):
+		boss._prepare_enemy_turn()
+		require(boss.planned_enemy_action in advertised, "Boss must only use the two advertised moves")
 	for i in range(3):
 		require(boss.presentation.cards[i].action_id == boss.rps_actions[i], "Lion King has wrong remaining actions")
 	boss.choose_action("esquiva")

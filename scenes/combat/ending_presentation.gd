@@ -22,7 +22,7 @@ func build(screen: Control, _won: bool) -> void:
 	add_child(avatar)
 	avatar.position = Vector2(180, 350)
 	avatar.scale = Vector2(.36, .36)
-	preload("res://scenes/combat/avatar_art.gd").dress(avatar)
+	preload("res://scenes/combat/avatar_art.gd").dress_fighter(avatar)
 	var score := Label.new()
 	score.name = "ProgressScore"
 	screen.add_child(score)
@@ -59,7 +59,7 @@ func build(screen: Control, _won: bool) -> void:
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var menu := screen.get_node("MenuButton") as Button
 	place(menu, Rect2(565, 540, 360, 76))
-	look.button(menu, Color("#e2e6e4"))
+	look.exit_button(menu, "KEY_BACK_TO_MENU")
 	retry.grab_focus()
 	UISounds.connect_buttons(screen)
 

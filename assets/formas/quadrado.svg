@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="182.55177"
+   height="205.7661"
+   viewBox="0 0 182.55178 205.7661"
+   sodipodi:docname="formas.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   inkscape:export-batch-path="..\OneDrive\Imagens\formas"
+   inkscape:export-batch-name=""
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.46138722"
+     inkscape:cx="3045.1645"
+     inkscape:cy="391.21153"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g3">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="182.55177"
+       height="205.7661"
+       id="page1"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <g
+     id="g3"
+     inkscape:groupmode="layer"
+     inkscape:label=""
+     transform="translate(-2840.2784,-29.770768)">
+    <path
+       d="m 2842.6595,235.53686 c -6.4313,-37.81257 2.4478,-76.26494 0.2482,-114.37523 -5.1304,-35.768343 -1.6399,-83.672778 45.8356,-81.158471 38.796,-5.556368 78.6541,-0.923494 116.9553,-10.232391 37.405,20.016756 0.4172,70.304662 10.2024,103.244942 10.848,34.79132 12.9099,86.67305 -37.3086,85.55163 -41.8576,15.08041 -86.4132,11.64872 -129.6801,14.55761 z m 34.7724,-7.80654 c 46.2583,2.1553 92.6407,-7.20541 135.4444,-24.53335 10.2711,-33.42377 -7.7331,-67.97298 -0.7933,-102.076 8.4418,-29.945373 11.0329,-80.200155 -34.9777,-62.042884 -39.9653,7.809349 -86.7644,-7.114349 -121.1248,20.110758 -14.9548,24.088341 -5.8908,55.788336 -8.4175,83.100626 4.0637,27.59347 -7.2144,60.0961 5.951,84.28511 7.4261,3.80416 16.0398,1.74802 23.9179,1.15574 z"
+       style="fill:#000000"
+       id="path1-23"
+       inkscape:label="quadrado" />
+  </g>
+</svg>

@@ -102,7 +102,7 @@ func run() -> void:
 	var stages: Array[int] = []
 	gym.phase_changed.connect(func(value: int): stages.append(value))
 	await wait_ready(gym)
-	require(gym.get_node("BackButton").text == "GYM_BACK_OPTIONS", "Infinite exit must clearly return to the mode choices")
+	require(gym.get_node("BackButton/Icon").texture.resource_path.ends_with("menu_close.svg"), "The exit must use the main menu close icon")
 	for count in range(7, 11):
 		require(gym.endless_mode and gym.sequence.size() == count, "Infinite must progress through 7, 8, 9 and 10")
 		var slots: Array = gym.get_node("Timeline/HBoxContainer").get_children()
@@ -158,6 +158,7 @@ func run() -> void:
 	gym._on_back_button_pressed()
 	await process_frame
 	await process_frame
+	require(not current_scene.has_node("ArcadeBoard"), "Infinite mode must end without a score")
 	change_scene_to_file("res://scenes/ginastica/mode_select.tscn")
 	await process_frame
 	await process_frame
@@ -181,6 +182,7 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	require(current_scene.scene_file_path == "res://scenes/ginastica/mode_select.tscn", "Free play must return to the entry mode choices")
+	require(not current_scene.has_node("ArcadeBoard"), "Free play must end without a score")
 	current_scene.free()
 	access.update_option("large_text", original_large)
 	Input.set_custom_mouse_cursor(null)

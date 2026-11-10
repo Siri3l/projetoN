@@ -1,5 +1,7 @@
 extends Control
 
+const SHAPES = preload("res://scripts/ui_shapes.gd")
+
 signal stage_changed(stage: String)
 signal impact_reached
 
@@ -11,11 +13,18 @@ const POSITIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg")
 const NEGATIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
 const LEVEL_UP := preload("res://audio/ui/level_up.ogg")
 const DRAW_SOUND := preload("res://audio/combat/draw_chime.wav")
+const LION_ROAR := preload("res://audio/combat/lion_roar.wav")
+const ROARING_LION := preload("res://assets/enemies/lion_king_roar.svg")
+const VORTEX_CENTER := Vector2(620, 365)
+const VORTEX_SQUASH := Vector2(1.0, .56)
 
 var game: Control
 var cards: Array = []
 var card_order: Array[int] = [0, 1, 2, 3, 4]
 var hero: Node2D
+var fighter_sprite: Sprite2D
+var outdoor_arena := false
+var vortex_strength := 0.0
 var enemy: Sprite2D
 var hero_home: Vector2
 var enemy_home: Vector2
@@ -203,18 +212,10 @@ func _layout() -> void:
 	game.get_node("Background").color = Color("#fff6e6")
 	var top := game.get_node("TopBar") as HBoxContainer
 	top.custom_minimum_size.y = 60
-	rect(top, Rect2(24, 16, 820, 60))
+	rect(top, Rect2(24, 8, 1116, 64))
 	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
 	var back := game.get_node("TopBar/BackButton") as Button
-	back.custom_minimum_size = Vector2(240, 56)
-	back.add_theme_font_size_override("font_size", 20)
-	back.add_theme_color_override("font_color", INK)
-	back.add_theme_color_override("font_hover_color", INK)
-	back.add_theme_color_override("font_pressed_color", INK)
-	back.add_theme_color_override("font_focus_color", INK)
-	back.add_theme_stylebox_override("normal", box(Color("#e8e5dd")))
-	back.add_theme_stylebox_override("hover", box(Color("#dadfdc"), INK))
-	back.add_theme_stylebox_override("pressed", box(Color("#cbd8d1"), INK))
+	preload("res://menu/menu_look.gd").close_button(back, "KEY_COMBAT_QUIT")
 	rect(game.get_node("Arena"), Rect2(24, 96, 1104, 350))
 	for side in ["PlayerArea", "EnemyArea"]:
 		var area := game.get_node("Arena/" + side) as Control
@@ -247,15 +248,16 @@ func _layout() -> void:
 	set_card_order(card_order, false)
 
 
-func configure_actions() -> void:
+func configure_actions(classic_hand := false) -> void:
 	var boss: bool = game.current_enemy_index == game.BOSS_INDEX
+	var reveal_classics: bool = boss and (classic_hand or game.boss_intro_done)
 	for i in range(cards.size()):
-		var id: String = game.rps_actions[i] if boss and i < 3 else game.actions[i]
-		cards[i].configure(id, game.action_names[id])
-		if boss and i >= 3 and game.boss_intro_done:
+		var id: String = game.rps_actions[i] if reveal_classics and i < 3 else game.actions[i]
+		cards[i].configure(id, game.action_names[id], true)
+		if reveal_classics and i >= 3:
 			cards[i].broken = true
 			cards[i].hide()
-	set_card_order([0, 1, 2] if boss and game.boss_intro_done else [0, 1, 2, 3, 4], false)
+	set_card_order([0, 1, 2] if reveal_classics else [0, 1, 2, 3, 4], false)
 	set_cards_locked(game.round_processing)
 
 
@@ -284,6 +286,8 @@ func set_enemy(index: int) -> void:
 	hero.reset_pose()
 	hero_pose = [0, 0, 0, 0, 0, 0, 0]
 	var active: Array[int] = game.ROSTER.active_indices()
+	outdoor_arena = active.find(index) >= ceili(active.size() / 2.0)
+	queue_redraw()
 	progress.text = "%d / %d" % [active.find(index) + 1, active.size()]
 
 	hint.text = ""
@@ -293,11 +297,14 @@ func set_enemy(index: int) -> void:
 
 
 func _draw() -> void:
-	box(Color("#f5ead6")).draw(get_canvas_item(), Rect2(24, 96, 1104, 350))
-	draw_set_transform(Vector2(576, 407), 0, Vector2(1, .07))
-	draw_circle(Vector2.ZERO, 480, Color("#d9cbb0"))
-	draw_circle(Vector2.ZERO, 440, Color("#e7dcc7"))
-	draw_set_transform(Vector2.ZERO)
+	if outdoor_arena:
+		draw_texture_rect(preload("res://assets/combat/outdoor_mat.svg"), Rect2(24, 96, 1104, 350), false)
+	else:
+		box(Color("#f5ead6")).draw(get_canvas_item(), Rect2(24, 96, 1104, 350))
+		draw_texture_rect(SHAPES.DISK, Rect2(96, 373, 960, 68), false, Color("#d9cbb0"))
+		draw_texture_rect(SHAPES.DISK, Rect2(136, 376, 880, 62), false, Color("#e7dcc7"))
+	if vortex_strength > 0.0:
+		_draw_vortex()
 	if current_stage in ["approach", "windup"]:
 		draw_arc(Vector2(576, 282), 49, -PI / 2, -PI / 2 + TAU * pulse, 48, Color("#cfaa57"), 7, true)
 
@@ -350,8 +357,8 @@ func set_status(title_key: String, detail: String, color: Color) -> void:
 	status_detail.position = Vector2(14, 137)
 	status_detail.size = Vector2(404, 49)
 	result_picture.hide()
-	if current_stage in ["shuffle", "boss_break", "announcement"]:
-		var picture_name := "power_shuffle" if current_stage == "shuffle" else ("power_reverse" if current_stage == "boss_break" else ("result_win" if color == WIN else "result_lose"))
+	if current_stage in ["shuffle", "announcement"]:
+		var picture_name := "power_shuffle" if current_stage == "shuffle" else ("result_win" if color == WIN else "result_lose")
 		result_picture.texture = load("res://assets/combat/%s.svg" % picture_name)
 		result_picture.show()
 	status_panel.show()
@@ -407,8 +414,10 @@ func shuffle_cards() -> void:
 
 func enemy_intro(index: int) -> void:
 	stage("intro")
-
 	set_cards_locked(true)
+	if index == game.BOSS_INDEX:
+		await _boss_intro()
+		return
 	enemy.modulate.a = 0
 	enemy.position = enemy_home + Vector2(70, -35 if index == 3 else 0)
 	var entry := create_tween().set_parallel()
@@ -417,35 +426,85 @@ func enemy_intro(index: int) -> void:
 	await entry.finished
 	if index == 3:
 		await shuffle_cards()
-	elif index == game.BOSS_INDEX:
-		stage("boss_break")
-		set_status("COMBAT_MUFASA_ROAR", "COMBAT_MUFASA_BREAK", Color("#bb833b"))
-		play_sound(NEGATIVE, .7)
+
+
+func _boss_intro() -> void:
+	var reduced := bool(Accessibility.options.reduced_motion)
+	var resting_texture := enemy.texture
+	status_panel.hide()
+	enemy.modulate.a = 0.0
+	if not reduced:
+		enemy.position = enemy_home + Vector2(110, 18)
+		enemy.scale = enemy_scale * .72
+	var entrance := create_tween().set_parallel()
+	entrance.tween_property(enemy, "modulate:a", 1.0, .26 if reduced else .48)
+	if not reduced:
+		entrance.tween_property(enemy, "position", enemy_home, .54).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		entrance.tween_property(enemy, "scale", enemy_scale, .54).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await entrance.finished
+
+	stage("boss_break")
+	DisplayServer.tts_stop()
+	enemy.texture = ROARING_LION
+	play_sound(LION_ROAR)
+	if reduced:
+		await get_tree().create_timer(LION_ROAR.get_length()).timeout
+		configure_actions(true)
+	else:
 		var roar := create_tween()
-		roar.tween_property(enemy, "scale", enemy_scale * 1.18, .22)
-		roar.tween_property(enemy, "scale", enemy_scale, .3)
-		await roar.finished
-		for card in [cards[3], cards[4]]:
-			_shards(card.global_position + card.size / 2.0, card.accent)
-			card.shatter()
-		await get_tree().create_timer(.72).timeout
-		await set_card_order([0, 1, 2])
-		set_status("COMBAT_THREE_CARDS", "COMBAT_HINT_MUFASA", Color("#bb833b"))
-		await get_tree().create_timer(.55).timeout
+		roar.tween_property(enemy, "position", enemy_home + Vector2(-36, 0), .19).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		roar.parallel().tween_property(enemy, "scale", enemy_scale * Vector2(1.14, 1.06), .19)
+		roar.tween_property(enemy, "rotation", -.065, .11)
+		roar.tween_property(enemy, "rotation", .045, .11)
+		roar.tween_property(enemy, "rotation", 0.0, .14)
+		roar.parallel().tween_property(enemy, "position", enemy_home, .22)
+		roar.parallel().tween_property(enemy, "scale", enemy_scale, .22)
+		var swirl := create_tween()
+		swirl.tween_property(self, "vortex_strength", 1.0, .32)
+		await _move_vortex_hand(true)
+		configure_actions(true)
+		await _move_vortex_hand(false)
+		var calm := create_tween()
+		calm.tween_property(self, "vortex_strength", 0.0, .22)
+		await calm.finished
+	enemy.texture = resting_texture
+	set_status("COMBAT_THREE_CARDS", "COMBAT_HINT_MUFASA", Color("#bb833b"))
+	await get_tree().create_timer(.5).timeout
 
 
-func _shards(center: Vector2, color: Color) -> void:
-	for i in range(8):
-		var shard := Polygon2D.new()
-		overlay.add_child(shard)
-		shard.polygon = PackedVector2Array([Vector2(-16, -12), Vector2(18, -7), Vector2(8, 17), Vector2(-12, 9)])
-		shard.color = color
-		shard.position = center
-		var tween := create_tween().set_parallel()
-		tween.tween_property(shard, "position", center + Vector2((i - 3.5) * 30, 25 + absf(i - 3.5) * 12), .7)
-		tween.tween_property(shard, "rotation", (i - 3.5) * .6, .7)
-		tween.tween_property(shard, "modulate:a", 0.0, .7)
-		tween.chain().tween_callback(shard.queue_free)
+func _move_vortex_hand(inward: bool) -> void:
+	var motion := create_tween().set_parallel()
+	for i in range(card_order.size()):
+		var card := cards[card_order[i]] as Control
+		var center: Vector2 = card.get_parent().get_global_transform().affine_inverse() * (overlay.get_global_transform() * VORTEX_CENTER)
+		var slot := card.position
+		_vortex_card(0.0, card, slot, center, inward)
+		motion.tween_method(_vortex_card.bind(card, slot, center, inward), 0.0, 1.0, .98 if inward else .8).set_delay(i * .045).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await motion.finished
+
+
+func _vortex_card(weight: float, card: Control, slot: Vector2, center: Vector2, inward: bool) -> void:
+	var progress := weight if inward else 1.0 - weight
+	var spin := TAU * .63 * progress
+	var arm := (slot + card.pivot_offset - center) / VORTEX_SQUASH
+	card.position = center + arm.rotated(spin) * VORTEX_SQUASH * (1.0 - progress) - card.pivot_offset
+	card.rotation = spin
+	card.scale = Vector2.ONE * lerpf(1.0, .07, progress)
+	card.modulate.a = 1.0 - smoothstep(.63, 1.0, progress)
+
+
+func _draw_vortex() -> void:
+	var palette := [Color("#d27d35"), Color("#f7c652"), Color("#9670bb")]
+	for arm in range(palette.size()):
+		var points := PackedVector2Array()
+		for step in range(39):
+			var progress := step / 38.0
+			var angle := idle_time * 5.6 + arm * TAU / palette.size() + progress * TAU * 1.14
+			var radius := lerpf(8.0, 161.0, progress) * vortex_strength
+			points.append(VORTEX_CENTER + Vector2.from_angle(angle) * radius * VORTEX_SQUASH)
+		var tint: Color = palette[arm]
+		tint.a = vortex_strength * .88
+		draw_polyline(points, tint, 6.0, true)
 
 
 func play_contact(player_action: String, enemy_action: String) -> void:
@@ -526,6 +585,9 @@ func _action_pose(action: String) -> Array:
 
 func _pose(weight: float, from: Array, target: Array) -> void:
 	hero._blend_pose(weight, from, target, "combat")
+	if is_instance_valid(fighter_sprite):
+		fighter_sprite.rotation = lerpf(from[0], target[0], weight)
+		fighter_sprite.position.y = 318 + lerpf(from[6], target[6], weight)
 
 
 func _burst(center: Vector2) -> void:
@@ -540,15 +602,14 @@ func _burst(center: Vector2) -> void:
 
 
 func _ring(center: Vector2, color: Color) -> void:
-	var ring := Line2D.new()
+	var ring := Sprite2D.new()
+	ring.texture = SHAPES.RING
+	ring.scale = Vector2(140, 56) / ring.texture.get_size()
+	ring.modulate = color
 	overlay.add_child(ring)
 	ring.position = center
-	ring.width = 6
-	ring.default_color = color
-	for i in range(33):
-		ring.add_point(Vector2(cos(i * TAU / 32) * 70, sin(i * TAU / 32) * 28))
 	var tween := create_tween().set_parallel()
-	tween.tween_property(ring, "scale", Vector2(.7, 1), .4)
+	tween.tween_property(ring, "scale:x", ring.scale.x * .7, .4)
 	tween.tween_property(ring, "modulate:a", 0.0, .5)
 	tween.chain().tween_callback(ring.queue_free)
 

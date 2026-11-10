@@ -122,7 +122,7 @@ func run() -> void:
 		await snapshot("enemy_%d" % index)
 	for index in [1, 2, 5, 6, 7]:
 		game = await open_enemy(index)
-		var expected: int = 3 if index == 7 else 1
+		var expected: int = 2 if index == 7 else 1
 		require(game.presentation.guidance.enemy_cards.size() == expected, "Enemy must show all possible cards")
 		for card in game.presentation.guidance.enemy_cards:
 			require(card.position.x >= 576 and card.position.y >= 432 and card.position.x + card.size.x * card.scale.x <= 1140.1, "Enemy cards must sit on the right below the enemy")

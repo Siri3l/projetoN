@@ -42,6 +42,31 @@ static func button(node: Button, color: Color, radius: int = 20) -> void:
 		node.add_theme_color_override(state, INK)
 	node.add_theme_font_size_override("font_size", 26)
 
+static func close_button(button_: Button, key: String) -> void:
+	button_.text = ""
+	button_.tooltip_text = key
+	button_.icon = null
+	button_.custom_minimum_size = Vector2(64, 64)
+	button_.size = Vector2(64, 64)
+	button(button_, PAPER, 32)
+	var picture := TextureRect.new()
+	picture.name = "Icon"
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.texture = preload("res://assets/ui/menu_close.svg")
+	picture.position = Vector2(12, 12)
+	picture.size = Vector2(40, 40)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button_.add_child(picture)
+
+static func exit_button(button_: Button, key := "KEY_BACK") -> void:
+	button_.text = key
+	button_.tooltip_text = key
+	button_.icon = preload("res://assets/ui/mode_back.svg")
+	button_.expand_icon = true
+	button_.add_theme_constant_override("icon_max_width", 34)
+	button(button_, Color("#e4edf1"))
+	button_.add_theme_font_size_override("font_size", 21)
+
 static func label(parent: Node, text: String, rect: Rect2, font_size: int = 28) -> Label:
 	var node := Label.new()
 	node.text = text
@@ -60,8 +85,9 @@ static func fit(root: Control, canvas: Control) -> void:
 	canvas.scale = Vector2(factor, factor)
 	canvas.position = (root.size - Vector2(1152, 720) * factor) / 2.0
 
-static func canvas(root: Control) -> Control:
+static func canvas(root: Control, animated_backdrop := false) -> Control:
 	var background := preload("res://menu/menu_backdrop.gd").new()
+	background.animated = animated_backdrop
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(background)
