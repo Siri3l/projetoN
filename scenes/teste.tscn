@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://11mb8ahssn2x"]
-
-[ext_resource type="Script" uid="uid://dnetpysp6junq" path="res://scenes/teste.gd" id="1_kta4m"]
-
-[node name="Teste" type="Node2D" unique_id=2101116073]
-script = ExtResource("1_kta4m")

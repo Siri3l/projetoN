@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360">
+<g stroke="#684d79" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- A soft, round pony silhouette with four separate legs. -->
+<path d="M309 190C354 158 386 186 376 222C370 247 348 251 357 274C324 268 325 243 339 225C350 211 338 203 319 218Z" fill="#ac8bdf"/>
+<path d="M344 198C371 193 368 215 354 230" fill="none" stroke="#e4b8ed" stroke-width="10"/>
+<path d="M187 226L184 297Q184 312 203 312Q218 312 217 298L224 233M274 229L277 297Q276 312 295 312Q312 312 308 296L311 223" fill="#d89fc7"/>
+<path d="M183 293H217V303Q215 314 199 314Q182 314 183 303ZM277 293H309L310 303Q308 314 292 314Q276 314 277 303Z" fill="#9473b5"/>
+<path d="M151 184C181 162 238 161 282 174C313 183 334 202 323 231C313 257 277 267 236 258L176 247C145 239 130 211 151 184Z" fill="#f2bfdb"/>
+<path d="M162 226L154 299Q151 315 171 315Q191 316 190 301L198 244M255 245L250 300Q247 316 267 316Q287 316 285 300L292 242" fill="#f2bfdb"/>
+<path d="M153 296H190L189 307Q186 318 169 318Q151 318 152 307ZM250 296H285V307Q283 318 266 318Q248 318 249 307Z" fill="#b294d0"/>
+<!-- Neck and head meet in one continuous contour. -->
+<path d="M179 225C151 238 120 222 112 194L95 173C65 183 42 172 43 152C42 139 54 127 70 122C69 102 75 84 91 72L85 35Q105 29 119 67L140 60Q159 64 168 85C183 106 174 143 166 164L185 194Q193 215 179 225Z" fill="#f2bfdb"/>
+<path d="M94 44L99 69L109 65Z" fill="#e58ebc" stroke="none"/>
+<!-- Swept forelock and wavy mane behind the cheek. -->
+<path d="M84 89C74 58 105 47 126 58C153 34 184 66 172 89C195 107 190 135 172 148C196 161 193 188 177 201Q172 215 182 228C143 226 141 197 151 181C128 168 132 148 145 137C129 125 128 106 139 94Q120 105 106 82Q100 97 84 99Z" fill="#a68bd5"/>
+<path d="M155 83Q171 110 157 128M159 156Q177 172 164 190" fill="none" stroke="#d9c5ee" stroke-width="8"/>
+<!-- Big expressive eye, clear muzzle, and a cheeky smile. -->
+<ellipse cx="108" cy="126" rx="18" ry="25" fill="#fffaf2"/>
+<ellipse cx="103" cy="129" rx="10" ry="17" fill="#7652a2" stroke="none"/>
+<ellipse cx="100" cy="131" rx="5" ry="12" fill="#342b50" stroke="none"/>
+<circle cx="101" cy="120" r="5" fill="white" stroke="none"/>
+<path d="M94 105L88 100M102 102L100 95" fill="none"/>
+<ellipse cx="65" cy="153" rx="3.5" ry="4.5" fill="#805775" stroke="none"/>
+<ellipse cx="104" cy="162" rx="12" ry="7" fill="#eb98bf" stroke="none"/>
+<path d="M64 172Q82 182 92 168" fill="none"/>
+<path d="M286 193L291 206L305 207L294 216L297 230L285 222L273 230L277 216L266 207L280 206Z" fill="#ffdf83" stroke="#c38bb4" stroke-width="3"/>
+<circle cx="317" cy="198" r="4" fill="#ffdf83" stroke="none"/>
+</g></svg>

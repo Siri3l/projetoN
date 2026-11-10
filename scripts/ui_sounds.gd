@@ -6,9 +6,13 @@ const SLIDER_SOUND: AudioStream = preload("res://audio/ui/slider.ogg")
 
 var click_player: AudioStreamPlayer
 var slider_player: AudioStreamPlayer
+var feedback_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	feedback_player = AudioStreamPlayer.new()
+	feedback_player.bus = "SFX"
+	add_child(feedback_player)
 	# Som dos botões
 	click_player = AudioStreamPlayer.new()
 	click_player.name = "ClickPlayer"
@@ -76,3 +80,13 @@ func connect_sliders(root: Node) -> void:
 
 func _on_slider_drag_ended(_changed: bool) -> void:
 	play_slider()
+
+func play_feedback(correct: bool) -> void:
+	feedback_player.stream = load("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg" if correct else "res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
+	feedback_player.play()
+
+func _exit_tree() -> void:
+	for player in [click_player, slider_player, feedback_player]:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null

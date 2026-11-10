@@ -2,6 +2,9 @@ extends Control
 
 
 func _ready():
+	var back := find_child("BackButton") as Button
+	if back:
+		preload("res://menu/menu_look.gd").exit_button(back)
 	UISounds.connect_buttons(self)
 	BackgroundMusic.stop_music()
 	print("[Minigames] Tela de seleção carregada.")
@@ -9,7 +12,7 @@ func _ready():
 
 func _on_ginastica_button_pressed():
 	print("[Minigames] Ginástica selecionada.")
-	get_tree().change_scene_to_file("res://scenes/balatro/GinasticaMinigame.tscn")
+	get_tree().change_scene_to_file("res://scenes/ginastica/mode_select.tscn")
 
 
 func _on_combate_button_pressed():
@@ -18,7 +21,7 @@ func _on_combate_button_pressed():
 	BackgroundMusic.stop_music()
 	print("[Combate] Nova partida iniciada.")
 	get_tree().change_scene_to_file(
-        "res://scenes/combate_minigame.tscn"
+        "res://scenes/combat/style_select.tscn"
 	)
 
 

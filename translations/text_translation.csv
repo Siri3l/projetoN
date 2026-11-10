@@ -6,8 +6,8 @@ KEY_FRANCE,French,Francés,Français,Francês
 KEY_HELLO,Hello!,¡Hola!,Bonjour !,Olá!
 KEY_PUSH_ME,Push Me!,¡Empújame!,Poussez-moi !,Me Empurre!
 KEY_PERSONALIZE,Personalize,Personalizar,Personnaliser,PERSONALIZAR
-KEY_RANDOM, Random, Aleatório, Aleatório, Aleatório
-KEY_SAVE, Save, Salvar, Salvar, Salvar
+KEY_RANDOM,Random,Aleatorio,Aléatoire,Aleatório
+KEY_SAVE,Save,Guardar,Enregistrer,Salvar
 KEY_TEXT,This is a text,Esto es un texto,Ceci est un texte,Isto é um texto
 KEY_START,Start,Inicio,Démarrer,INICIAR
 KEY_SETTINGS,Settings,Ajustes,Paramètres,CONFIGURAÇÕES
@@ -29,7 +29,6 @@ KEY_HAIR,Hair,Cabello,Cheveux,Cabelo
 KEY_EYES,Eyes,Ojos,Yeux,Olhos
 KEY_NOSE,Nose,Nariz,Nez,Nariz
 KEY_MOUTH,Mouth,Boca,Bouche,Boca
-KEY_BACK,Back,Volver,Retour,Voltar
 KEY_GYMNASTICS,Gymnastics,Gimnasia,Gymnastique,Ginástica
 KEY_COMBAT,Combat,Combate,Combat,Combate
 KEY_BACK_TO_MENU,Back to menu,Volver al menú,Retour au menu,Voltar ao menu
@@ -43,7 +42,7 @@ MOVEMENT_EQUILIBRIO,One-foot balance,Equilibrio sobre un pie,Équilibre sur un p
 MOVEMENT_GIRO,Spin,Giro,Rotation,Giro
 MOVEMENT_SALTO_DOIS_PES,Two-foot jump,Salto con los dos pies,Saut à deux pieds,Salto com os dois pés
 MOVEMENT_SALTO_UM_PE,One-foot jump,Salto con un pie,Saut sur un pied,Salto com um pé
-MOVEMENT_PONTE,Bridge,P uente,Pont,Ponte
+MOVEMENT_PONTE,Bridge,Puente,Pont,Ponte
 MOVEMENT_PARADA_TRES_APOIOS,Three-point headstand,Parada de tres apoyos,Équilibre sur trois appuis,Parada de três apoios
 MOVEMENT_ROLAMENTO_LATERAL,Side roll,Voltereta lateral,Roulade latérale,Rolamento lateral
 MOVEMENT_CORRIDA_SALTO,Running jump,Salto con carrera,Saut avec élan,Corrida com salto
@@ -83,3 +82,249 @@ COMBAT_ENEMY_DINOSAUR,Dinosaur,Dinosaurio,Dinosaure,Dinossauro
 COMBAT_ENEMY_BAT,Bat,Murciélago,Chauve-souris,Morcego
 COMBAT_ENEMY_MUFASA,Mufasa,Mufasa,Mufasa,Mufasa
 COMBAT_DEFEAT_RETRY,Try Again,Intentar de nuevo,Réessayer,Tentar novamente
+
+KEY_JOGADOR,Player,Jugador,Joueur,Jogador
+KEY_CHOOSE_YOUR_MOVEMENT,Choose your movement,Elige tu movimiento,Choisis ton mouvement,Escolha seu movimento
+GYM_SEQUENCE_INCOMPLETE,Fill all spaces first,Completa todos los espacios primero,Remplis toutes les cases,Preencha todos os espaços
+GYM_SEQUENCE_RETRY,Try again! Click a card to change it,¡Inténtalo de nuevo! Pulsa una carta para cambiarla,Réessaie ! Clique sur une carte pour la changer,Tente de novo! Clique na carta para trocar
+CUSTOM_TITLE,Create your athlete,Crea tu atleta,Crée ton athlète,Monte seu atleta
+CUSTOM_BODY,Body,Cuerpo,Corps,Corpo
+CUSTOM_FACE,Face,Cara,Visage,Rosto
+CUSTOM_OUTFIT,Outfit,Ropa,Tenue,Roupa
+CUSTOM_SKIN_HINT,Choose your skin color,Elige tu color de piel,Choisis ta couleur de peau,Escolha a cor da pele
+CUSTOM_COLOR,Color,Color,Couleur,Cor
+CUSTOM_TOP,Top,Camiseta,Haut,Camisa
+CUSTOM_BOTTOM,Bottom,Pantalón,Bas,Calça
+CUSTOM_SHOES,Shoes,Zapatos,Chaussures,Tênis
+CUSTOM_SURPRISE,Surprise me!,¡Sorpresa!,Surprise !,Surpresa!
+CUSTOM_DONE,Ready!,¡Listo!,C'est prêt !,Pronto!
+GYM_PERFORMANCE_TITLE,Your floor routine,Tu presentación de suelo,Ta présentation au sol,Sua apresentação no solo
+GYM_JUDGE_BRAVO,Bravo!,¡Bravo!,Bravo !,Muito bem!
+GYM_JUDGE_GREAT,Great moves!,¡Qué movimientos!,Quels mouvements !,Que movimentos!
+GYM_JUDGE_STAR,You are a star!,¡Eres una estrella!,Tu es une star !,Você brilhou!
+CUSTOM_BAREFOOT,Barefoot,Descalzo,Pieds nus,Descalço
+COMBAT_READY_CUE,Get ready!,¡Prepárate!,Prépare-toi !,Prepare-se!
+COMBAT_CLASH_CUE,Clash!,¡Encuentro!,Face-à-face !,Embate!
+COMBAT_WATCH_OPPONENT,Watch your opponent,Observa al oponente,Observe ton adversaire,Observe o adversário
+COMBAT_YOU,You,Tú,Toi,Você
+COMBAT_OPPONENT,Opponent,Oponente,Adversaire,Adversário
+COMBAT_HINT_JELLY,Jellyfish always uses Punch,La medusa siempre usa Puño,La méduse utilise toujours Poing,A água-viva sempre usa Soco
+COMBAT_HINT_SNAKE,Snake copies three moves then uses Grab,La serpiente copia tres movimientos y luego usa Agarre,Le serpent copie trois mouvements puis utilise Saisie,A cobra copia três movimentos e depois usa Agarre
+COMBAT_HINT_DINO,Dinosaur uses Punch or Kick,El dinosaurio usa Puño o Patada,Le dinosaure utilise Poing ou Pied,O dinossauro usa Soco ou Chute
+COMBAT_HINT_BAT,Bat shuffles the cards and reverses the results,El murciélago mezcla las cartas e invierte los resultados,La chauve-souris mélange les cartes et inverse les résultats,O morcego mistura as cartas e inverte os resultados
+COMBAT_HINT_MUFASA,Rock · paper · scissors,Piedra · papel · tijeras,Pierre · feuille · ciseaux,Pedra · papel · tesoura
+COMBAT_BAT_SHUFFLE,Card shuffle!,¡Mezcla de cartas!,Les cartes changent !,Troca de cartas!
+COMBAT_BAT_REMEMBER,Follow the symbols on the cards,Sigue los símbolos de las cartas,Suis les symboles sur les cartes,Observe os símbolos nas cartas
+COMBAT_MUFASA_ROAR,THE GREAT LION KING,EL GRAN REY LEÓN,LE GRAND ROI LION,O GRANDE REI LEÃO
+COMBAT_MUFASA_BREAK,He is changing the fight!,¡Va a cambiar el combate!,Il transforme le combat !,Ele vai mudar o combate!
+COMBAT_THREE_CARDS,Three cards remain!,¡Quedan tres cartas!,Il reste trois cartes !,Agora são três!
+COMBAT_TRY_NEXT,Try the next move!,¡Prueba otro movimiento!,Essaie un autre mouvement !,Na próxima!
+COMBAT_PAIR_FEEDBACK,%s versus %s,%s contra %s,%s contre %s,%s contra %s
+COMBAT_DRAW_SAFE,Nobody lost a heart,Nadie perdió un corazón,Personne ne perd de cœur,Ninguém perdeu vida
+COMBAT_BAT_INVERTED,The bat reversed the moves!,¡El murciélago invirtió los golpes!,La chauve-souris inverse les coups !,O morcego inverteu os golpes!
+COMBAT_DEFEAT_ENCOURAGE,Watch your opponent and try another move,Observa al oponente y prueba otro movimiento,Observe ton adversaire et essaie un autre mouvement,Observe o adversário e tente outra ação
+COMBAT_NEXT_CHALLENGER,Get ready for the next opponent,Prepárate para el siguiente oponente,Prépare-toi pour le prochain adversaire,Prepare-se para o próximo adversário
+COMBAT_END_VICTORY,You won the combat!,¡Ganaste el combate!,Tu as gagné le combat !,Você venceu o combate!
+COMBAT_END_DEFEAT,Shall we try again?,¿Lo intentamos de nuevo?,On réessaie ?,Vamos tentar de novo?
+COMBAT_END_CELEBRATE,You beat all five opponents!,¡Superaste a los cinco oponentes!,Tu as vaincu les cinq adversaires !,Você superou os cinco adversários!
+COMBAT_PROGRESS_FEEDBACK,Opponents beaten: %d / %d,Oponentes vencidos: %d / %d,Adversaires vaincus : %d / %d,Adversários vencidos: %d / %d
+COMBAT_PLAY_AGAIN,Play again,Jugar de nuevo,Rejouer,Jogar de novo
+
+CUSTOM_PICK_HAIR,Pick your hairstyle,Elige tu peinado,Choisis ta coiffure,Escolha seu cabelo
+CUSTOM_HAIR_ACCESSORY,Bows and decorations,Lazos y adornos,Nœuds et décorations,Laços e enfeites
+CUSTOM_ACCESSORY_COLOR,Decoration color,Color del adorno,Couleur du décor,Cor do enfeite
+CUSTOM_GLASSES,Glasses,Gafas,Lunettes,Óculos
+CUSTOM_READY_OUTFITS,Ready to play!,¡Listo para jugar!,Prêt à jouer !,Conjuntos prontos!
+CUSTOM_GYM_SUIT,Gymnastics,Gimnasia,Gymnastique,Ginástica
+CUSTOM_KIMONO,Kimono,Kimono,Kimono,Kimono
+CUSTOM_BALLET,Ballet,Ballet,Ballet,Balé
+CUSTOM_TAP_HINT,Tap to choose!,¡Toca para elegir!,Touche pour choisir !,Toque para escolher!
+CUSTOM_NONE,None,Ninguno,Aucun,Sem enfeite
+CUSTOM_PREVIOUS,Previous option,Opción anterior,Choix précédent,Opção anterior
+CUSTOM_NEXT,Next option,Opción siguiente,Choix suivant,Próxima opção
+CUSTOM_HAIR_01,Spiky,De punta,En épis,Espetado
+CUSTOM_HAIR_02,Fringe,Flequillo,Frange,Franja
+CUSTOM_HAIR_03,Curly,Rizado,Bouclé,Cacheado
+CUSTOM_HAIR_04,Puffs,Moños,Chignons,Pufes
+CUSTOM_HAIR_05,Bun,Moño,Chignon,Coque
+CUSTOM_HAIR_06,Braid,Trenza,Tresse,Trança
+CUSTOM_HAIR_07,Long,Largo,Long,Longo
+CUSTOM_HAIR_08,Two buns,Dos moños,Deux chignons,Dois coques
+CUSTOM_HAIR_09,Ponytail,Cola,Queue de cheval,Rabo de cavalo
+CUSTOM_HAIR_10,Waves,Ondas,Ondulations,Ondulado
+CUSTOM_HAIR_ACCESSORY_01,Bow,Lazo,Nœud,Laço
+CUSTOM_HAIR_ACCESSORY_02,Flower,Flor,Fleur,Flor
+CUSTOM_HAIR_ACCESSORY_03,Tiara,Tiara,Diadème,Tiara
+CUSTOM_FACE_ACCESSORY_01,Round,Redondas,Rondes,Redondos
+CUSTOM_FACE_ACCESSORY_02,Cat eye,Mariposa,Papillon,Gatinho
+CUSTOM_FACE_ACCESSORY_03,Sport,Deportivas,Sport,Esportivos
+CUSTOM_FACE_ACCESSORY_04,Hearts,Corazones,Cœurs,Corações
+
+CUSTOM_SPORTS,Sports,Deporte,Sport,Esporte
+CUSTOM_CASUAL,Everyday,Día a día,Quotidien,Dia a dia
+CUSTOM_HAIR_11,Very short,Muy corto,Très court,Bem curto
+CUSTOM_HAIR_12,Short curls,Rizos cortos,Boucles courtes,Cacheado curto
+
+COMBAT_STAR_HINT,Choose a card. The star helps!,¡Elige una carta! La estrella ayuda.,Choisis une carte. L’étoile aide !,Escolha uma carta. A estrela ajuda!
+COMBAT_NEXT_MOVE,Next move,Próxima jugada,Prochain geste,Próxima jogada
+COMBAT_COPY_SAFE,Copy = safe draw,Copia = empate seguro,Copie = égalité sans danger,Cópia = empate seguro
+COMBAT_HEAR_POWER,Listen to the power again,Escuchar el poder otra vez,Réécouter le pouvoir,Ouvir o poder novamente
+COMBAT_POWER_JELLY,Only this move,Solo este golpe,Un seul geste,Só usa este golpe
+COMBAT_POWER_SNAKE,Sometimes copies you,A veces te imita,Parfois il t’imite,Às vezes imita você
+COMBAT_POWER_DINO,Two different moves,Dos movimientos distintos,Deux gestes différents,Varia entre dois golpes
+COMBAT_POWER_BAT,Shuffle + reverse · one move,Mezcla e invierte · un golpe,Mélange et inverse · un geste,Troca e inverte · um golpe
+COMBAT_POWER_BOSS,Uses two moves,Usa dos golpes,Utilise deux gestes,Usa dois golpes
+COMBAT_SPOKEN_WIN,You won!,¡Ganaste!,Gagné !,Venceu!
+COMBAT_SPOKEN_DRAW,Draw!,¡Empate!,Égalité !,Empatou!
+COMBAT_SPOKEN_LOSE,You lost!,¡Perdiste!,Perdu !,Perdeu!
+COMBAT_TEACH_JELLY,The jellyfish always punches. The star shows a good choice.,La medusa siempre usa puño. La estrella muestra una buena opción.,La méduse utilise le poing. L’étoile montre un bon choix.,A água-viva sempre usa soco. A estrela mostra uma boa escolha.
+COMBAT_TEACH_SNAKE,The snake copies 3 moves. Draws keep your hearts safe. Then it grabs.,La serpiente copia 3 movimientos. Empatar no quita corazones. Después usa agarre.,Le serpent copie 3 gestes. L’égalité garde les cœurs. Puis il saisit.,A cobra copia 3 movimentos. Empate não tira coração. Depois usa agarrar.
+COMBAT_TEACH_DINO,The dinosaur punches or kicks. Look at the next move and follow the star.,El dinosaurio usa puño o patada. Mira la próxima jugada y sigue la estrella.,Le dinosaure frappe ou donne un coup de pied. Suis l’étoile.,O dinossauro usa soco ou chute. Veja a próxima jogada e siga a estrela.
+COMBAT_TEACH_BAT,The bat shuffles cards and reverses moves. Follow the picture with a star.,El murciélago mezcla cartas e invierte golpes. Sigue el dibujo con estrella.,La chauve-souris mélange les cartes et inverse les coups. Suis l’étoile.,O morcego troca as cartas e inverte os golpes. Siga o desenho com estrela.
+COMBAT_TEACH_BOSS,The final boss has 3 hearts. Look at its next move and follow the star.,El jefe final tiene 3 corazones. Mira su próxima jugada y sigue la estrella.,Le boss final a 3 cœurs. Regarde son prochain geste et suis l’étoile.,O chefe final tem 3 corações. Veja a próxima jogada e siga a estrela.
+
+GYM_HEADER,GYMNASTICS · WATCH AND PLAY,GIMNASIA · OBSERVA Y JUEGA,GYMNASTIQUE · OBSERVE ET JOUE,GINÁSTICA · OBSERVE E BRINQUE
+GYM_ROUND_SIZE,Sequence with %d cards,Secuencia de %d cartas,Séquence de %d cartes,Sequência com %d cartas
+GYM_INFINITE,Infinite mode,Modo infinito,Mode infini,Modo infinito
+GYM_CLICK_DRAG,Arrange the cards,Ordena las cartas,Place les cartes,Organize as cartas
+GYM_CARD_RETURN,Try another space,Prueba otro espacio,Essaie une autre case,Tente outro espaço
+GYM_HAND,Your hand · drop cards here to take them back,Tu mano · suelta aquí para recuperar cartas,Ta main · dépose ici pour récupérer les cartes,Sua mão · solte aqui para retirar uma carta
+GYM_REPEAT,Replay,Repetir,Revoir,Repetir
+GYM_HINT_TITLE,A little hint,Una pista,Un petit indice,Uma dica
+GYM_SUBTLE_HINT,Look at space %d again. Tap the wrong card to take it back.,Mira el espacio %d otra vez. Toca la carta incorrecta para retirarla.,Regarde la case %d. Touche la mauvaise carte pour la reprendre.,Olhe de novo o espaço %d. Toque na carta errada para retirar.
+GYM_OPTIONS_TITLE,What shall we play next?,¿A qué jugamos ahora?,À quoi joue-t-on maintenant ?,Como vamos brincar agora?
+GYM_OPTIONS_INFO,Infinite mode continues with %d cards up to %d movements. Then new sequences keep coming at that size!,El modo infinito sigue con %d cartas hasta %d movimientos. ¡Después continúan nuevas secuencias de ese tamaño!,Le mode infini continue avec %d cartes jusqu’à %d gestes. Puis de nouvelles séquences continuent à cette taille !,"O infinito continua com %d cartas até %d movimentos. Depois, novas sequências continuam com esse tamanho!"
+GYM_CONTINUE_INFINITE,Continue infinite · %d cards,Seguir en infinito · %d cartas,Continuer en infini · %d cartes,Continuar no infinito · %d cartas
+GYM_SANDBOX_BUTTON,Free play · choose the movements,Juego libre · elige los movimientos,Jeu libre · choisis les gestes,Brincar livre · escolher os movimentos
+GYM_SANDBOX_TITLE,GYMNASTICS · FREE PLAY,GIMNASIA · JUEGO LIBRE,GYMNASTIQUE · JEU LIBRE,GINÁSTICA · BRINCAR LIVRE
+GYM_SANDBOX_HINT,Tap a card to watch the movement!,¡Toca una carta para ver el movimiento!,Touche une carte pour voir le geste !,Toque em uma carta para ver o movimento!
+GYM_BACK_OPTIONS,Back to choices,Volver a las opciones,Retour aux choix,Voltar às opções
+
+GYM_CARD_CAMBALHOTA,Forward roll,Voltereta,Roulade,Cambalhota
+GYM_CARD_ESTRELA,Cartwheel,Rueda,Roue,Estrela
+GYM_CARD_EQUILIBRIO,Balance,Equilibrio,Équilibre,Equilíbrio
+GYM_CARD_GIRO,Turn,Giro,Tour,Giro
+GYM_CARD_SALTO_DOIS_PES,2-foot jump,Salto · 2 pies,Saut · 2 pieds,Salto · 2 pés
+GYM_CARD_SALTO_UM_PE,1-foot jump,Salto · 1 pie,Saut · 1 pied,Salto · 1 pé
+GYM_CARD_PONTE,Bridge,Puente,Pont,Ponte
+GYM_CARD_PARADA_TRES_APOIOS,3 supports,3 apoyos,3 appuis,3 apoios
+GYM_CARD_ROLAMENTO_LATERAL,Side roll,Giro lateral,Roulade côté,Rolamento
+GYM_CARD_CORRIDA_SALTO,Run + jump,Correr + saltar,Course + saut,Corrida + salto
+
+KEY_GAME_TITLE,NDC GAME,JUEGO NDC,JEU NDC,JOGO NDC
+KEY_PRESENTED_BY,PRESENTED BY,REALIZACIÓN,RÉALISATION,REALIZAÇÃO
+GYM_MODE_PICK,Let’s play!,¡Vamos a jugar!,On joue ?,Vamos brincar?
+GYM_MODE_INFINITE,Infinite,Infinito,Infini,Infinito
+GYM_MODE_FREE,Free play,Juego libre,Jeu libre,Brincar livre
+GYM_MODE_TAP,Tap and watch,Toca y mira,Touche et regarde,Toque e veja
+GYM_MODE_MENU,Menu,Menú,Menu,Menu
+GYM_MODE_INFINITE_HELP,"Continue with %d cards, up to 10. New sequences keep coming.","Sigue con %d cartas, hasta 10. Después continúan nuevas secuencias.","Continue avec %d cartes, jusqu’à 10. Puis les séquences continuent.","Continue com %d cartas até 10. Depois, novas sequências continuam."
+GYM_MODE_FREE_HELP,Choose a card to see its movement. Play as many times as you want.,Elige una carta para ver el movimiento. Repite cuando quieras.,Choisis une carte pour voir le geste. Rejoue autant que tu veux.,Escolha uma carta para ver o movimento. Repita quantas vezes quiser.
+A11Y_OPEN,Accessibility · F2,Accesibilidad · F2,Accessibilité · F2,Acessibilidade · F2
+A11Y_TITLE,Accessibility,Accesibilidad,Accessibilité,Acessibilidade
+A11Y_PALETTE_DEFAULT,Default colors,Colores originales,Couleurs par défaut,Cores padrão
+A11Y_PALETTE_PROTAN,Protanopia · blue / yellow,Protanopía · azul / amarillo,Protanopie · bleu / jaune,Protanopia · azul / amarelo
+A11Y_PALETTE_DEUTER,Deuteranopia · blue / orange,Deuteranopía · azul / naranja,Deutéranopie · bleu / orange,Deuteranopia · azul / laranja
+A11Y_PALETTE_TRITAN,Tritanopia · purple / green,Tritanopía · morado / verde,Tritanopie · violet / vert,Tritanopia · roxo / verde
+A11Y_CONTRAST,High contrast,Alto contraste,Contraste élevé,Alto contraste
+A11Y_NARRATION,Read aloud when navigating,Leer en voz alta al navegar,Lecture à voix haute,Ler em voz alta ao navegar
+A11Y_COMBAT_VOICE,Combat voices and tips,Voces y pistas del combate,Voix et conseils du combat,Falas e dicas do combate
+A11Y_CAPTIONS,Sound and movement captions,Subtítulos de sonidos y movimientos,Sous-titres des sons et gestes,Legendas dos sons e movimentos
+A11Y_REDUCED_MOTION,Reduce gymnastics motion,Reducir movimiento en gimnasia,Réduire les animations de gym,Reduzir movimento na ginástica
+A11Y_LARGE_TEXT,Larger text,Texto ampliado,Texte agrandi,Texto ampliado
+A11Y_SIMPLE_FONT,Simple readable font,Fuente sencilla y legible,Police simple et lisible,Fonte simples e legível
+A11Y_SLOW_TEACHING,More time to learn the sequence,Más tiempo para aprender la secuencia,Plus de temps pour apprendre,Mais tempo para aprender a sequência
+A11Y_NAV_HELP,Tab: navigate · Enter/Space: choose · F2/Esc: close · F3: read the screen. Speech uses system voices.,Tab: navegar · Intro/Espacio: elegir · F2/Esc: cerrar · F3: leer la pantalla. La lectura usa voces del sistema.,Tab : naviguer · Entrée/Espace : choisir · F2/Échap : fermer · F3 : lire l’écran. Voix du système requises.,Tab: navegar · Enter/Espaço: escolher · F2/Esc: fechar · F3: ler a tela. A leitura usa vozes do sistema.
+A11Y_TEST_VOICE,Test voice,Probar voz,Tester la voix,Ouvir teste de voz
+A11Y_TEST_PHRASE,Reading aloud is ready.,La lectura en voz alta está lista.,La lecture à voix haute est prête.,A leitura em voz alta está pronta.
+A11Y_CLOSE,Save and return to game,Guardar y volver al juego,Enregistrer et revenir au jeu,Salvar e voltar ao jogo
+A11Y_NO_VOICE,No voice is available in this language. Install one in your system settings.,No hay voz para este idioma. Instala una en los ajustes del sistema.,Aucune voix pour cette langue. Installe une voix dans les réglages du système.,Nenhuma voz disponível neste idioma. Instale uma voz nas configurações do sistema.
+
+GYM_MODE_NORMAL,Normal,Normal,Normal,Normal
+GYM_MODE_NORMAL_HELP,"Learn sequences from 2 to 6 cards, then celebrate on the podium.",Aprende secuencias de 2 a 6 cartas y celebra en el podio.,"Apprends des séquences de 2 à 6 cartes, puis fête sur le podium.",Aprenda sequências de 2 a 6 cartas e comemore no pódio.
+GYM_AWARD_TITLE,"Well done, athlete!","¡Muy bien, atleta!","Bravo, athlète !","Parabéns, atleta!"
+GYM_AWARD_FINISHED,You completed gymnastics!,¡Completaste la gimnasia!,Tu as terminé la gymnastique !,Você completou a ginástica!
+KEY_CREDITS,Credits,Créditos,Crédits,Créditos
+CREDITS_TITLE,CREDITS,CRÉDITOS,CRÉDITS,CRÉDITOS
+CREDITS_CREATION,Creation and development,Creación y desarrollo,Création et développement,Criação e desenvolvimento
+CREDITS_COAUTHORSHIP,Co-authorship,Coautoría,Co-création,Coautoria
+CREDITS_CHILDREN,The participating children,Las niñas y los niños participantes,Les enfants participants,As crianças participantes
+CREDITS_GUIDANCE,Guidance and support,Orientación y apoyo,Encadrement et soutien,Orientação e apoio
+CREDITS_PROJECT,Project,Proyecto,Projet,Projeto
+CREDITS_PROJECT_TITLE,TECNOLOGIAS DIGITAIS NA EDUCAÇÃO INFANTIL: LUDICIDADE E APRENDIZAGEM,TECNOLOGIAS DIGITAIS NA EDUCAÇÃO INFANTIL: LUDICIDADE E APRENDIZAGEM,TECNOLOGIAS DIGITAIS NA EDUCAÇÃO INFANTIL: LUDICIDADE E APRENDIZAGEM,TECNOLOGIAS DIGITAIS NA EDUCAÇÃO INFANTIL: LUDICIDADE E APRENDIZAGEM
+CREDITS_THANKS,Special thanks,Agradecimientos,Remerciements,Agradecimentos
+CREDITS_THANKS_TEXT,"Thank you for supporting play, learning and imagination.","Gracias por apoyar el juego, el aprendizaje y la imaginación.","Merci de soutenir le jeu, l’apprentissage et l’imagination.","Obrigado pelo apoio à brincadeira, à aprendizagem e à imaginação."
+CREDITS_ENGINE,Game engine,Motor del juego,Moteur de jeu,Motor do jogo
+CREDITS_END,Thank you for playing!,¡Gracias por jugar!,Merci d’avoir joué !,Obrigado por jogar!
+CREDITS_PAUSE,Pause,Pausar,Pause,Pausar
+CREDITS_RESUME,Resume,Continuar,Reprendre,Continuar
+CREDITS_RESTART,Restart,Reiniciar,Recommencer,Recomeçar
+CREDITS_STATIC,Read without motion,Leer sin movimiento,Lire sans mouvement,Ler sem movimento
+CREDITS_CRAWL,Animated credits,Créditos animados,Crédits animés,Créditos animados
+CREDITS_CONTROLS,Space: pause · Esc: back,Espacio: pausa · Esc: volver,Espace : pause · Échap : retour,Espaço: pausar · Esc: voltar
+GYM_AWARD_CONTINUE,Continue,Continuar,Continuer,Continuar
+MENU_PLAY,PLAY,JUGAR,JOUER,JOGAR
+MENU_CLICK_ME,CLICK ME,HAZ CLIC EN MÍ,CLIQUE SUR MOI,CLICA EM MIM
+MENU_INVITE,Choose your look. Let's play!,¡Elige tu estilo y juega!,Choisis ton style et joue !,Escolha seu estilo e venha brincar!
+MENU_VOLUME,Volume,Volumen,Volume,Volume
+MENU_MOTION,Less animation,Menos animación,Moins d’animations,Menos animação
+COMBAT_PICK_STYLE,Choose your martial art,Elige tu arte marcial,Choisis ton art martial,Escolha sua luta
+COMBAT_STYLE_JIUJITSU,Jiu-jitsu,Jiu-jitsu,Jiu-jitsu,Jiu-jitsu
+COMBAT_STYLE_CAPOEIRA,Capoeira,Capoeira,Capoeira,Capoeira
+COMBAT_CHOOSE_CARD,Choose a card,Elige una carta,Choisis une carte,Escolha uma carta
+COMBAT_ENEMY_LION_KING,THE GREAT LION KING,EL GRAN REY LEÓN,LE GRAND ROI LION,O GRANDE REI LEÃO
+COMBAT_ENEMY_SPIDER,Spider-Man,Spider-Man,Spider-Man,Homem-Aranha
+COMBAT_ENEMY_PONY,Goofy Pony,Poni Bromista,Poney Farceur,Pônei Gaiato
+COMBAT_ENEMY_CAPOEIRA,Capoeira fighter,Capoeirista,Capoeiriste,Lutador de capoeira
+GYM_HINT_TAP,Show the space,Mostrar el espacio,Montrer la case,Mostrar o espaço
+COMBAT_JIUJITSU_SOCO,Entry,Entrada,Entrée,Entrada
+COMBAT_JIUJITSU_CHUTE,Takedown,Derribo,Projection,Queda
+COMBAT_JIUJITSU_DEFESA,Guard,Guardia,Garde,Guarda
+COMBAT_JIUJITSU_ESQUIVA,Escape,Escape,Sortie,Saída
+COMBAT_JIUJITSU_AGARRE,Grip,Agarre,Saisie,Pegada
+COMBAT_CAPOEIRA_SOCO,Ginga,Ginga,Ginga,Ginga
+COMBAT_CAPOEIRA_CHUTE,Half moon,Media luna,Demi-lune,Meia-lua
+COMBAT_CAPOEIRA_DEFESA,Cocorinha,Cocorinha,Cocorinha,Cocorinha
+COMBAT_CAPOEIRA_ESQUIVA,Dodge,Esquiva,Esquive,Esquiva
+COMBAT_CAPOEIRA_AGARRE,Sweep,Barrido,Balayage,Rasteira
+COMBAT_BELT_LEVEL,Level %d,Nivel %d,Niveau %d,Nível %d
+COMBAT_AWARD_TITLE,Your champion's medal!,¡Tu medalla de campeón!,Ta médaille de champion !,Sua medalha de campeão!
+COMBAT_POWER_VARIETY,Varied movements,Movimientos variados,Gestes variés,Movimentos variados
+COMBAT_POWER_ONE_MOVE,Only this move,Solo este golpe,Un seul geste,Só usa este golpe
+COMBAT_BONUS_HINT,"Select the bonus, then choose a move. Your next attempt deals 2 damage only if it hits.",Selecciona el bono y luego un golpe. El próximo intento causa 2 de daño solo si acierta.,Sélectionne le bonus puis un geste. La prochaine tentative inflige 2 dégâts seulement si elle touche.,Selecione o bônus e escolha um golpe. A próxima tentativa causa 2 de dano somente se acertar.
+COMBAT_RANK_JIUJITSU_0,White,Blanco,Blanche,Branca
+COMBAT_RANK_JIUJITSU_1,Blue,Azul,Bleue,Azul
+COMBAT_RANK_JIUJITSU_2,Purple,Morado,Violette,Roxa
+COMBAT_RANK_JIUJITSU_3,Brown,Marrón,Marron,Marrom
+COMBAT_RANK_JIUJITSU_4,Black,Negro,Noire,Preta
+COMBAT_RANK_CAPOEIRA_0,Raw,Cruda,Écrue,Crua
+COMBAT_RANK_CAPOEIRA_1,Raw / yellow,Cruda / amarilla,Écrue / jaune,Crua / amarela
+COMBAT_RANK_CAPOEIRA_2,Yellow,Amarilla,Jaune,Amarela
+COMBAT_RANK_CAPOEIRA_3,Yellow / orange,Amarilla / naranja,Jaune / orange,Amarela / laranja
+COMBAT_RANK_CAPOEIRA_4,Orange,Naranja,Orange,Laranja
+COMBAT_RANK_CAPOEIRA_5,Orange / blue,Naranja / azul,Orange / bleue,Laranja / azul
+COMBAT_RANK_CAPOEIRA_6,Blue,Azul,Bleue,Azul
+COMBAT_RANK_CAPOEIRA_7,Blue / green,Azul / verde,Bleue / verte,Azul / verde
+COMBAT_RANK_CAPOEIRA_8,Green,Verde,Verte,Verde
+COMBAT_BONUS_DAMAGE,2 damage,2 de daño,2 dégâts,2 de dano
+CUSTOM_HATS,Hats,Sombreros,Chapeaux,Chapéus
+CUSTOM_HAT_01,Cap,Gorra,Casquette,Boné
+CUSTOM_HAT_02,Beanie,Gorro,Bonnet,Gorro
+CUSTOM_HAT_03,Crown,Corona,Couronne,Coroa
+COMBAT_PICK_FIGHTER,Choose your fighter,Elige tu luchador,Choisis ton combattant,Escolha seu lutador
+COMBAT_CUSTOM_FIGHTER,Your character,Tu personaje,Ton personnage,Seu personagem
+COMBAT_FIGHT,Fight!,¡A luchar!,Au combat !,Lutar!
+ARCADE_TITLE,Records,Récords,Records,Recordes
+ARCADE_INITIALS,Initials,Iniciales,Initiales,Sigla
+ARCADE_POINTS,Points,Puntos,Points,Pontos
+ARCADE_TIME,Time,Tiempo,Temps,Tempo
+ARCADE_CONTINUE,Continue,Continuar,Continuer,Continuar
+ARCADE_RESULT,%d points  ·  %s,%d puntos  ·  %s,%d points  ·  %s,%d pontos  ·  %s
+ARCADE_ENTER_INITIALS,Enter 3 letters,Escribe 3 letras,Tape 3 lettres,Digite 3 letras
+ARCADE_SAVE,Save score,Guardar récord,Enregistrer le score,Salvar pontuação
+ARCADE_SAVE_ERROR,Could not save the score,No se pudo guardar el récord,Impossible d’enregistrer le score,Não foi possível salvar a pontuação
+ARCADE_SAVED,Score saved!,¡Récord guardado!,Score enregistré !,Pontuação salva!
+ARCADE_EMPTY,No scores yet,Todavía no hay récords,Aucun score pour le moment,Nenhuma pontuação ainda
+COMBAT_LOCKED_FIGHTER,Beat this fighter to unlock,Vence a este luchador para desbloquearlo,Bats ce combattant pour le débloquer,Vença este lutador para liberar
+COMBAT_LOCKED_BOSS,Finish the campaign to unlock,Completa la campaña para desbloquearlo,Termine la campagne pour le débloquer,Zere a campanha para liberar
+COMBAT_CHEAT_ACTIVE,All fighters unlocked,Todos los luchadores desbloqueados,Tous les combattants sont débloqués,Todos os lutadores liberados

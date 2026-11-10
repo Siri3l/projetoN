@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://brah1hacp5stb"]
+
+[ext_resource type="Script" uid="uid://gbmpvi7s3uma" path="res://scenes/intro/intro_ndc.gd" id="1_4e7bi"]
+[ext_resource type="Texture2D" uid="uid://dfu6d1r5qww21" path="res://images/ndc_logo.png" id="1_n768l"]
+
+[sub_resource type="Animation" id="Animation_4e7bi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_746nf"]
+resource_name = "intro"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0.21176471), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r4b26"]
+_data = {
+&"RESET": SubResource("Animation_4e7bi"),
+&"intro": SubResource("Animation_746nf")
+}
+
+[node name="IntroNdc" type="Control" unique_id=2136847078]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4e7bi")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2006768470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1726458083]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -191.5
+offset_top = -173.0
+offset_right = 191.5
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "KEY_PRESENTED_BY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1271985077]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.5
+offset_top = -178.0
+offset_right = 223.5
+offset_bottom = 269.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6575166, 0.6575166)
+pivot_offset = Vector2(221.28717, 227.37068)
+texture = ExtResource("1_n768l")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=759253698]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1643427867]
+libraries/ = SubResource("AnimationLibrary_r4b26")
+autoplay = &"intro"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -26,13 +26,17 @@ color = Color(1, 0.9607843, 0.8745098, 1)
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=2115118987]
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = -1
 anchor_right = 1.0
-offset_bottom = 44.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 76.0
 grow_horizontal = 2
 
 [node name="Title" type="Label" parent="TopBar" unique_id=1081987472]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "KEY_MODE_COMBAT"
@@ -42,26 +46,24 @@ layout_mode = 2
 text = "KEY_COMBAT_QUIT"
 
 [node name="Arena" type="Control" parent="." unique_id=1877563596]
-custom_minimum_size = Vector2(1104, 360)
 layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 88.0
+offset_top = 96.0
 offset_right = -24.0
-offset_bottom = -200.0
+offset_bottom = 476.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PlayerArea" type="Control" parent="Arena" unique_id=323038896]
 custom_minimum_size = Vector2(540, 340)
-anchors_preset = 0
+layout_mode = 1
 offset_right = 540.0
-offset_bottom = 340.0
+offset_bottom = 320.0
 
 [node name="Player" parent="Arena/PlayerArea" unique_id=456309838 instance=ExtResource("2_x0qw3")]
-position = Vector2(113, 139)
+position = Vector2(155, 170)
+scale = Vector2(0.27, 0.27)
 
 [node name="PlayerName" type="Label" parent="Arena/PlayerArea" unique_id=867470720]
 custom_minimum_size = Vector2(240, 32)
@@ -81,9 +83,14 @@ vertical_alignment = 1
 
 [node name="PlayerLives" type="HBoxContainer" parent="Arena/PlayerArea" unique_id=1534265877]
 custom_minimum_size = Vector2(160, 32)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 42.0
+offset_right = 100.0
+offset_bottom = 74.0
 theme_override_constants/separation = 8
 alignment = 1
 
@@ -110,11 +117,10 @@ stretch_mode = 5
 
 [node name="EnemyArea" type="Control" parent="Arena" unique_id=2043903898]
 custom_minimum_size = Vector2(540, 340)
-anchors_preset = 0
+layout_mode = 1
 offset_left = 564.0
-offset_top = 26.0
 offset_right = 1104.0
-offset_bottom = 366.0
+offset_bottom = 320.0
 
 [node name="EnemyVisual" type="Sprite2D" parent="Arena/EnemyArea" unique_id=14863328]
 texture_filter = 1
@@ -137,28 +143,16 @@ text = "COMBAT_ENEMY_NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnemyAction" type="Label" parent="Arena/EnemyArea" unique_id=933356855]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -148.0
-offset_top = -28.0
-offset_right = 148.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "COMBAT_ENEMY_ACTION"
-
 [node name="EnemyLives" type="HBoxContainer" parent="Arena/EnemyArea" unique_id=198508406]
 custom_minimum_size = Vector2(160, 32)
-layout_mode = 0
-offset_left = 52.0
-offset_top = -5.0
-offset_right = 92.0
-offset_bottom = 35.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 42.0
+offset_right = 100.0
+offset_bottom = 74.0
 theme_override_constants/separation = 8
 alignment = 1
 
@@ -183,119 +177,4 @@ texture = ExtResource("3_crt0y")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Heart4" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=55567781]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("3_crt0y")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Heart5" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=1895337766]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("3_crt0y")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ResultLabel" type="Label" parent="Arena" unique_id=1074794368]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -103.0
-offset_top = -14.0
-offset_right = 103.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "COMBAT_RESULT"
-
-[node name="CardArea" type="Control" parent="." unique_id=1879938524]
-custom_minimum_size = Vector2(1104, 180)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 19.0
-offset_top = 448.0
-offset_right = -29.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Instruction" type="Label" parent="CardArea" unique_id=356921903]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -185.5
-offset_right = 185.5
-offset_bottom = 32.0
-grow_horizontal = 2
-text = "KEY_CHOOSE_YOUR_MOVEMENT"
-horizontal_alignment = 1
-
-[node name="Cards" type="VBoxContainer" parent="CardArea" unique_id=1774587716]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -402.0
-offset_top = -160.0
-offset_right = 402.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 8
-
-[node name="TopRow" type="HBoxContainer" parent="CardArea/Cards" unique_id=330054244]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="SocoButton" type="Button" parent="CardArea/Cards/TopRow" unique_id=483494432]
-custom_minimum_size = Vector2(190, 76)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "COMBAT_SOCO"
-
-[node name="ChuteButton" type="Button" parent="CardArea/Cards/TopRow" unique_id=1763060213]
-custom_minimum_size = Vector2(190, 76)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "COMBAT_CHUTE"
-
-[node name="DefesaButton" type="Button" parent="CardArea/Cards/TopRow" unique_id=323611110]
-custom_minimum_size = Vector2(190, 76)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "COMBAT_DEFESA"
-
-[node name="BottomRow" type="HBoxContainer" parent="CardArea/Cards" unique_id=633270208]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="EsquivaButton" type="Button" parent="CardArea/Cards/BottomRow" unique_id=31702798]
-custom_minimum_size = Vector2(190, 76)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "COMBAT_ESQUIVA"
-
-[node name="AgarreButton" type="Button" parent="CardArea/Cards/BottomRow" unique_id=1420627224]
-custom_minimum_size = Vector2(190, 76)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "COMBAT_AGARRE"
-
 [connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="CardArea/Cards/TopRow/SocoButton" to="." method="_on_soco_button_pressed"]
-[connection signal="pressed" from="CardArea/Cards/TopRow/ChuteButton" to="." method="_on_chute_button_pressed"]
-[connection signal="pressed" from="CardArea/Cards/TopRow/DefesaButton" to="." method="_on_defesa_button_pressed"]
-[connection signal="pressed" from="CardArea/Cards/BottomRow/EsquivaButton" to="." method="_on_esquiva_button_pressed"]
-[connection signal="pressed" from="CardArea/Cards/BottomRow/AgarreButton" to="." method="_on_agarre_button_pressed"]
