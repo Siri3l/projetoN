@@ -6,7 +6,7 @@ func system_locale(language: String) -> String:
 ## Persistent accessibility controls available from every screen (F2).
 signal changed
 
-var options := {"palette": 0, "contrast": false, "narration": false, "captions": true, "reduced_motion": false, "large_text": false, "slow_teaching": false, "readable_font": false, "combat_voice": true}
+var options := {"palette": 0, "contrast": false, "narration": false, "captions": true, "reduced_motion": false, "large_text": false, "slow_teaching": false, "readable_font": false}
 var readable_font := SystemFont.new()
 var interface_font: Font = preload("res://tema_principal.tres").default_font
 var root_theme: Theme = preload("res://tema_principal.tres").duplicate()
@@ -18,6 +18,8 @@ var shade: ColorRect
 var saved_focus_modes: Dictionary = {}
 
 func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.set_custom_mouse_cursor(load("res://scenes/shared/visuals/cursor.png"))
 	readable_font.font_names = PackedStringArray(["Segoe UI", "Arial", "sans-serif"])
 	var language_config := ConfigFile.new()
 	TranslationServer.set_locale(system_locale(OS.get_locale_language()))
@@ -79,7 +81,7 @@ func _ready() -> void:
 	palette.selected = int(options.palette)
 	palette.item_selected.connect(func(index: int): update_option("palette", index))
 	box.add_child(palette)
-	var names := {"contrast": "A11Y_CONTRAST", "narration": "A11Y_NARRATION", "combat_voice": "A11Y_COMBAT_VOICE", "captions": "A11Y_CAPTIONS", "reduced_motion": "A11Y_REDUCED_MOTION", "large_text": "A11Y_LARGE_TEXT", "readable_font": "A11Y_SIMPLE_FONT", "slow_teaching": "A11Y_SLOW_TEACHING"}
+	var names := {"contrast": "A11Y_CONTRAST", "narration": "A11Y_NARRATION", "captions": "A11Y_CAPTIONS", "reduced_motion": "A11Y_REDUCED_MOTION", "large_text": "A11Y_LARGE_TEXT", "readable_font": "A11Y_SIMPLE_FONT", "slow_teaching": "A11Y_SLOW_TEACHING"}
 	for key in names:
 		var check := CheckButton.new()
 		check.text = names[key]
@@ -208,7 +210,10 @@ func read_screen() -> void:
 		return
 	for node in root.find_children("*", "Control", true, false):
 		if node.is_visible_in_tree() and (node is Label or node is RichTextLabel or node is BaseButton):
-			var text := tr(str(node.text))
+			var text := str(node.text)
+			if text.is_empty() and node is BaseButton:
+				text = node.tooltip_text
+			text = tr(text)
 			if not text.is_empty() and not texts.has(text):
 				texts.append(text)
 	speak(". ".join(texts), true)
@@ -233,3 +238,7 @@ func speak(text: String, force: bool = false) -> void:
 			caption.text = "A11Y_NO_VOICE"
 		return
 	DisplayServer.tts_speak(text, voices[0], 80, 1.0, 1.0, 0, true)
+
+func _exit_tree() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.set_custom_mouse_cursor(null)

@@ -1,10 +1,10 @@
 # Combate
 
-A escolha entre Jiu-jitsu e Capoeira mantém os cinco identificadores internos e a tabela de resultados. As cartas desenham o personagem salvo (pele, cabelo, rosto, acessórios e roupas) em poses da modalidade. Escolher uma arte marcial altera os nomes e a representação dos golpes; a roupa escolhida permanece igual na arena, nas cartas e na derrota. O chefe mantém pedra, papel e tesoura.
+A escolha entre Jiu-jitsu e Capoeira mantém os cinco identificadores internos e a tabela de resultados. As cartas desenham o personagem salvo (pele, cabelo, rosto, acessórios e roupas) em poses da modalidade. Escolher uma arte marcial altera os nomes e a representação dos golpes; a roupa escolhida permanece igual na arena, nas cartas e na derrota. O jogador usa pedra, papel e tesoura no chefe. O rugido puxa as cartas anteriores para um vórtice e devolve a mão clássica.
 
-A campanha possui oito adversários: Água-viva, Cobra, Dinossauro, Morcego, Homem-Aranha, Pônei Gaiato, Capoeirista e O GRANDE REI LEÃO. Cada inimigo comum usa um único golpe fixo: Água-viva soco; Cobra agarrar; Dinossauro chute; Morcego chute; Homem-Aranha agarrar; Pônei Gaiato esquiva; Capoeirista chute. A Cobra não imita mais. Somente o Rei Leão alterna entre pedra, papel e tesoura.
+A campanha possui oito adversários: Água-viva, Cobra, Dinossauro, Morcego, Homem-Aranha, Pônei Gaiato, Capoeirista e O GRANDE REI LEÃO. Cada inimigo comum usa um único golpe fixo: Água-viva soco; Cobra agarrar; Dinossauro chute; Morcego chute; Homem-Aranha agarrar; Pônei Gaiato esquiva; Capoeirista chute. A Cobra não imita mais. O Rei Leão sorteia dois dos três golpes clássicos por luta.
 
-À direita, abaixo do inimigo, aparece sua única cartinha de golpe. Apenas o chefe mostra três opções, sem destacar a próxima escolha. O Morcego mantém o embaralhamento e a inversão dos resultados.
+À direita, abaixo do inimigo, aparece sua única cartinha de golpe. As duas cartas vermelhas do chefe indicam o par disponível durante a luta. O Morcego mantém o embaralhamento e a inversão dos resultados.
 
 Após duas derrotas contra o mesmo adversário, as cartas vencedoras recebem uma indicação visual, respeitando inclusive a inversão do Morcego. A ajuda continua nas tentativas daquele adversário e termina ao vencê-lo; a contagem recomeça no próximo.
 

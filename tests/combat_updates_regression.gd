@@ -89,7 +89,6 @@ func run() -> void:
 	game.use_bonus_card()
 	require(not game.bonus_armed and data.combat_bonus_cards == 1, "Bonus selection should be cancellable before choosing a move")
 	game.use_bonus_card()
-	game.snake_copying = false
 	game.planned_enemy_action = "agarre"
 	game.choose_action("soco")
 	game.choose_action("soco")
@@ -98,7 +97,6 @@ func run() -> void:
 	require(game.enemy_health == 1 and game.player_health == health and not game.bonus_armed, "Bonus must deal exactly 2 damage only on a successful move")
 	# Finish a damaged stage: no extra card, even with a remaining bonus finisher.
 	game.took_damage = true
-	game.snake_copying = false
 	game.planned_enemy_action = "agarre"
 	game.choose_action("soco")
 	await until(ready)

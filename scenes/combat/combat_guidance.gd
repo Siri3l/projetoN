@@ -21,7 +21,6 @@ func build(host: Control) -> void:
 	Accessibility.caption.size = Vector2(1104, 36)
 	Accessibility.caption.hide()
 	Accessibility.changed.connect(_hide_duplicate_caption)
-	host.hint.hide()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	voice = AudioStreamPlayer.new()
@@ -79,7 +78,7 @@ func _build_enemy_cards() -> void:
 		var card := preload("res://scenes/combat/action_card.gd").new()
 		card.name = "EnemyCard_" + options[i]
 		enemy_card_tray.add_child(card)
-		card.configure(options[i], game.action_names[options[i]])
+		card.configure(options[i])
 		card.key_label.hide()
 		card.focus_mode = Control.FOCUS_NONE
 		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,10 +99,9 @@ func _stage_changed(stage: String) -> void:
 	if stage == "ready":
 		update_turn()
 		presentation.status_panel.hide()
-		presentation.duel.hide()
 		Accessibility.caption.text = ""
 
-func speak(key: String, caption_key: String) -> float:
+func speak(key: String) -> float:
 	if key not in ["win", "lose", "draw"]:
 		return 0.0
 	last_spoken_key = key
@@ -123,7 +121,7 @@ func speak(key: String, caption_key: String) -> float:
 
 func play_result(result: String) -> float:
 	var key: String = {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result]
-	return speak(key, "")
+	return speak(key)
 
 func _hide_duplicate_caption() -> void:
 	# The result card already displays every spoken word.

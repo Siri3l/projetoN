@@ -12,23 +12,22 @@ config_version=5
 
 config/name="projetoN"
 run/main_scene="res://scenes/intro/intro_ndc.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [audio]
 
-buses/default_bus_layout="uid://csm8ydpe01q5e"
 general/text_to_speech=true
 
 [autoload]
 
-CharacterData="*uid://b8kcstwqfm02n"
+CharacterData="*res://character/character_data.gd"
 GameData="*res://scripts/core/GameData.gd"
 ArcadeHistory="*res://scripts/core/arcade_history.gd"
-UISounds="*uid://b2nan31f6j700"
-BackgroundMusic="*uid://iyaosk48kh55"
+UISounds="*res://scripts/ui_sounds.gd"
+BackgroundMusic="*res://scripts/background_music.gd"
 Accessibility="*res://scripts/accessibility.gd"
 
 [display]
@@ -37,11 +36,6 @@ window/size/viewport_height=720
 window/size/window_width_override=1152
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-mouse_cursor/custom_image="uid://csog6h34i6a71"
-
-[gui]
-
-theme/custom="uid://df1usxpmj0slp"
 
 [internationalization]
 
@@ -54,4 +48,5 @@ locale/translations=PackedStringArray("res://translations/text_translation.en.tr
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

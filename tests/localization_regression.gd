@@ -74,13 +74,13 @@ func run() -> void:
 	access.update_option("large_text", true)
 	await snapshot("large")
 	access.update_option("large_text", original_large)
-	change_scene_to_file("res://menu/language_settings.tscn")
+	change_scene_to_file("res://menu/main_menu.tscn")
 	await process_frame
 	await process_frame
-	current_scene.get_node("Settings/English").pressed.emit()
+	current_scene.language_buttons[1].pressed.emit()
 	var config := ConfigFile.new()
 	require(config.load("user://language.cfg") == OK and config.get_value("interface", "locale") == "en", "Language choice must persist")
-	current_scene.get_node("Settings/Portuguese").pressed.emit()
+	current_scene.language_buttons[0].pressed.emit()
 	access.update_option("readable_font", original_simple)
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)

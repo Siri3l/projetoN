@@ -6,8 +6,8 @@ var failures: Array[String] = []
 var capture := false
 var paths := [
 	"res://menu/main_menu.tscn", "res://menu/settings_menu.tscn",
-	"res://menu/audio_settings.tscn", "res://menu/video_settings.tscn",
-	"res://menu/language_settings.tscn", "res://character/character_creator.tscn",
+	"res://character/character_creator.tscn", "res://scenes/combat/style_select.tscn",
+	"res://scenes/combat/fighter_select.tscn",
 	"res://scenes/minigame_select.tscn", "res://scenes/combate_minigame.tscn",
 	"res://scenes/victory_screen.tscn", "res://scenes/combate_defeat_screen.tscn",
 	"res://scenes/combate_victory_screen.tscn", "res://scenes/ginastica/mode_select.tscn",
@@ -107,7 +107,7 @@ func run_checks() -> void:
 	combat.enemy_health = combat.enemy_max_health
 	combat.setup_enemy_controls()
 	combat.update_health()
-	require(combat.enemy_max_health == 3 and not combat.get_node("Arena/EnemyArea/EnemyLives/Heart5").visible, "Boss must show only three hearts")
+	require(combat.enemy_max_health == 3 and combat.get_node("Arena/EnemyArea/EnemyLives").get_child_count() == 3, "Boss must show only three hearts")
 	await save_preview("combat_boss")
 	var gym = await open_scene("res://scenes/ginastica/GinasticaMinigame.tscn")
 	for movement in gym.movements.values():

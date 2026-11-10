@@ -33,18 +33,11 @@ var overlay: Control
 var status_panel: Panel
 var status_title: Label
 var status_detail: Label
-var hint: Label
-var progress: Label
-var duel: Control
-var your_choice: TextureRect
-var their_choice: TextureRect
 var cue: Label
 var audio: AudioStreamPlayer
 var guidance: Control
 var result_picture: TextureRect
 var last_result_sound: AudioStream
-var choice_instruction: Label
-var lost_heart_picture: TextureRect
 var belt_hud: Control
 var status_tween: Tween
 var bonus_button: Button
@@ -84,9 +77,6 @@ func build(controller: Control) -> void:
 		card_tray.add_child(card)
 		card.pressed.connect(func(): game.choose_action(card.action_id))
 		cards.append(card)
-	choice_instruction = label(overlay, Rect2(340, 492, 300, 40), "COMBAT_CHOOSE_CARD", 22)
-	choice_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	choice_instruction.hide()
 	bonus_button = Button.new()
 	bonus_button.name = "BonusCard"
 	bonus_button.position = Vector2(118, 450)
@@ -109,14 +99,9 @@ func build(controller: Control) -> void:
 	bonus_count = label(bonus_button, Rect2(140, 1, 44, 24), "", 15)
 	bonus_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	refresh_bonus()
-	progress = label(overlay, Rect2(380, 24, 200, 48), "", 24)
-	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	progress.hide()
 	belt_hud = preload("res://scenes/combat/belt_progress.gd").new()
 	belt_hud.position = Vector2(290, 8)
 	overlay.add_child(belt_hud)
-	hint = label(overlay, Rect2(48, 451, 1056, 40), "", 18)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_panel = Panel.new()
 	overlay.add_child(status_panel)
 	status_panel.position = Vector2(360, 242)
@@ -125,8 +110,6 @@ func build(controller: Control) -> void:
 	status_panel.add_theme_stylebox_override("panel", box(Color("#fffdfa"), Color("#d8caa9")))
 	result_picture = icon(status_panel, Rect2(158, 4, 116, 87), "result_draw")
 	result_picture.hide()
-	lost_heart_picture = icon(overlay, Rect2(300, 132, 52, 52), "heart_lost")
-	lost_heart_picture.hide()
 	status_title = label(status_panel, Rect2(12, 91, 408, 44), "COMBAT_RESULT", 32)
 	status_title.add_theme_font_override("font", Accessibility.interface_font)
 	status_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -138,18 +121,6 @@ func build(controller: Control) -> void:
 	status_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_detail.clip_text = true
 	status_detail.max_lines_visible = 2
-	duel = Control.new()
-	overlay.add_child(duel)
-	duel.position = Vector2(400, 104)
-	duel.size = Vector2(352, 106)
-	duel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	your_choice = icon(duel, Rect2(24, 8, 72, 72), "soco")
-	their_choice = icon(duel, Rect2(256, 8, 72, 72), "soco")
-	var vs := label(duel, Rect2(126, 20, 100, 48), "VS", 28)
-	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label(duel, Rect2(0, 79, 120, 28), "COMBAT_YOU", 16).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label(duel, Rect2(204, 79, 176, 28), "COMBAT_OPPONENT", 16).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	duel.hide()
 	cue = label(overlay, Rect2(546, 249, 60, 66), "", 32)
 	cue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cue.hide()
@@ -231,11 +202,6 @@ func _layout() -> void:
 	enemy.position = Vector2(200, 250)
 	hero_home = hero.position
 	enemy_home = enemy.position
-	game.get_node("Arena/EnemyArea/EnemyAction").hide()
-	game.get_node("Arena/ResultLabel").hide()
-	# Retain the original controls and paths for compatibility; the visual cards
-	# forward the same actions to the existing controller.
-	game.get_node("CardArea").hide()
 	for card in cards:
 		card.custom_minimum_size = Vector2(176, 218)
 		card.size = Vector2(176, 218)
@@ -253,7 +219,7 @@ func configure_actions(classic_hand := false) -> void:
 	var reveal_classics: bool = boss and (classic_hand or game.boss_intro_done)
 	for i in range(cards.size()):
 		var id: String = game.rps_actions[i] if reveal_classics and i < 3 else game.actions[i]
-		cards[i].configure(id, game.action_names[id], true)
+		cards[i].configure(id, true)
 		if reveal_classics and i >= 3:
 			cards[i].broken = true
 			cards[i].hide()
@@ -288,10 +254,7 @@ func set_enemy(index: int) -> void:
 	var active: Array[int] = game.ROSTER.active_indices()
 	outdoor_arena = active.find(index) >= ceili(active.size() / 2.0)
 	queue_redraw()
-	progress.text = "%d / %d" % [active.find(index) + 1, active.size()]
 
-	hint.text = ""
-	duel.hide()
 	result_picture.hide()
 	set_status("COMBAT_RESULT", "COMBAT_WATCH_OPPONENT", Color("#c7b987"))
 
@@ -334,10 +297,7 @@ func _process(delta: float) -> void:
 
 func stage(value: String) -> void:
 	current_stage = value
-	choice_instruction.hide()
 	refresh_bonus()
-	if value != "feedback":
-		lost_heart_picture.hide()
 	stage_changed.emit(value)
 
 
@@ -507,13 +467,10 @@ func _draw_vortex() -> void:
 		draw_polyline(points, tint, 6.0, true)
 
 
-func play_contact(player_action: String, enemy_action: String) -> void:
+func play_contact(player_action: String) -> void:
 	stage("approach")
 	result_picture.hide()
 	status_panel.hide()
-	duel.hide()
-	your_choice.texture = load("res://assets/combat/%s.svg" % player_action)
-	their_choice.texture = load("res://assets/combat/%s.svg" % enemy_action)
 	cue.text = "COMBAT_READY_CUE"
 	cue.show()
 	pulse = 0
@@ -614,7 +571,7 @@ func _ring(center: Vector2, color: Color) -> void:
 	tween.chain().tween_callback(ring.queue_free)
 
 
-func play_result(result: String, player_action: String, enemy_action: String) -> void:
+func play_result(result: String) -> void:
 	stage("reaction")
 	var victim: Node2D = enemy if result == "vitoria" else hero
 	var reaction := create_tween()
@@ -641,7 +598,6 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	stage("feedback")
 	var color := Accessibility.feedback_color(result == "vitoria") if result != "empate" else DRAW
 	var title_key: String = {"vitoria": "COMBAT_SPOKEN_WIN", "derrota": "COMBAT_SPOKEN_LOSE", "empate": "COMBAT_SPOKEN_DRAW"}[result]
-	duel.hide()
 	set_status(title_key, "", color)
 	status_detail.hide()
 	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])

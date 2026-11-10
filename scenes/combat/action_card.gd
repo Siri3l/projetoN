@@ -69,7 +69,7 @@ func set_hint(recommended: bool, safe_draw := false) -> void:
 	tooltip_text = tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text))
 
 
-func configure(id: String, title: String, use_roster := false) -> void:
+func configure(id: String, use_roster := false) -> void:
 	action_id = id
 	broken = false
 	show()
@@ -121,25 +121,3 @@ func _hover(inside: bool) -> void:
 	pivot_offset = size / 2.0
 	hover_tween = create_tween()
 	hover_tween.tween_property(self, "scale", Vector2.ONE * (1.045 if inside else 1.0), .12)
-
-
-func shatter() -> void:
-	broken = true
-	set_locked(true)
-	var crack := Line2D.new()
-	add_child(crack)
-	crack.width = 5
-	crack.default_color = Color("#26374b")
-	crack.points = PackedVector2Array([Vector2(90, 0), Vector2(65, 50), Vector2(115, 75), Vector2(65, 115), Vector2(90, 164)])
-	var shake := create_tween()
-	shake.tween_property(self, "rotation", -.07, .07)
-	shake.tween_property(self, "rotation", .07, .07)
-	shake.tween_property(self, "rotation", -.05, .07)
-	shake.tween_property(self, "rotation", 0.0, .07)
-	await shake.finished
-	var burst := create_tween().set_parallel()
-	burst.tween_property(self, "modulate:a", 0.0, .35)
-	burst.tween_property(self, "scale", Vector2(.75, .75), .35)
-	await burst.finished
-	hide()
-	crack.queue_free()

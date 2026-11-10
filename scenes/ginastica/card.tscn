@@ -36,10 +36,6 @@ shader_parameter/inset = 0.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsth3"]
 size = Vector2(130, 175)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_face"]
-resource_local_to_scene = true
-viewport_path = NodePath("ContentViewport")
-
 [node name="Card" type="Button" unique_id=438833582]
 material = SubResource("ShaderMaterial_3ph3s")
 custom_minimum_size = Vector2(152, 207)
@@ -106,7 +102,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("ViewportTexture_face")
 expand_mode = 1
 mouse_filter = 2
 

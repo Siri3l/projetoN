@@ -56,8 +56,7 @@ func play_round(scene: Node, action: String, name := "") -> void:
 	var before_enemy: int = scene.enemy_health
 	var previewed_action: String = scene.planned_enemy_action
 	scene.choose_action(action)
-	if scene.current_enemy_index != 1 or not scene.snake_copying:
-		require(scene.last_round["enemy_action"] == previewed_action, "Enemy changed its internally planned move")
+	require(scene.last_round["enemy_action"] == previewed_action, "Enemy changed its internally planned move")
 	require(scene.last_round.get("player_action", "") == action, "Card triggered a different action")
 	require(not scene.last_round.get("applied", true), "Damage was applied before the clash")
 	require(scene.player_health == before_player and scene.enemy_health == before_enemy, "Health changed before contact")
@@ -81,10 +80,8 @@ func play_round(scene: Node, action: String, name := "") -> void:
 	require(await until(func(): return scene.presentation.current_stage == "feedback"), "Result feedback never appeared")
 	Engine.time_scale = 1.0
 	var result: String = frozen["result"]
-	require(not scene.presentation.status_detail.visible and not scene.presentation.duel.visible, "Feedback must contain only the result picture and title")
+	require(not scene.presentation.status_detail.visible, "Feedback must contain only the result picture and title")
 	require(scene.presentation.result_picture.visible, "Result must have a large picture")
-	require(not scene.presentation.choice_instruction.visible, "Do not ask a child to select a disabled card during feedback")
-	require(not scene.presentation.lost_heart_picture.visible, "Feedback must keep only the result; lost hearts animate in the life counter")
 	require(scene.presentation.guidance.last_spoken_key == {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result], "Spoken result does not match the round")
 	require(scene.presentation.guidance.voice.stream != null and scene.presentation.guidance.voice.stream.resource_path.ends_with("/%s.wav" % scene.presentation.guidance.last_spoken_key), "Result must use the recorded spoken clip")
 	if result == "empate":
@@ -116,10 +113,10 @@ func run_checks() -> void:
 			var clip: AudioStream = load("res://audio/combat/%s/%s.wav" % [folder, key])
 			require(clip != null and clip.get_length() > .1, "Recorded combat speech missing: " + folder + "/" + key)
 	var access = root.get_node("Accessibility")
-	var original_combat_voice: bool = access.options.combat_voice
-	access.update_option("combat_voice", false)
-	require(jelly.presentation.guidance.speak("win", "COMBAT_SPOKEN_WIN") > 0.0, "Result speech must play independently of tutorial voice options")
-	access.update_option("combat_voice", original_combat_voice)
+	var original_narration: bool = access.options.narration
+	access.update_option("narration", false)
+	require(jelly.presentation.guidance.speak("win") > 0.0, "Recorded result speech must play independently of screen narration")
+	access.update_option("narration", original_narration)
 	await snapshot("combat_action_cards")
 	await play_round(jelly, "chute", "win")
 	await play_round(jelly, "soco", "draw")
@@ -128,7 +125,7 @@ func run_checks() -> void:
 	await ready(snake)
 	for i in range(60):
 		snake._prepare_enemy_turn()
-		require(snake.planned_enemy_action == "agarre" and not snake.snake_copying, "Snake must keep its single fixed grab")
+		require(snake.planned_enemy_action == "agarre", "Snake must keep its single fixed grab")
 	await play_round(snake, "soco", "snake")
 	await play_round(snake, "chute")
 	await play_round(snake, "defesa")

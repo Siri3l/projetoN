@@ -1,4 +1,3 @@
-
 extends Control
 
 var player_health := 3
@@ -19,13 +18,12 @@ signal campaign_completed
 var current_enemy_index := 0
 var rounds_against_enemy := 0
 var planned_enemy_action := "soco"
-var snake_copying := false
 var took_damage := false
 var bonus_armed := false
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
 const BOSS_INDEX := ROSTER.BOSS_INDEX
 
-var rps_actions := ["pedra", "papel", "tesoura"]
+var rps_actions := ROSTER.possible_actions(BOSS_INDEX)
 var boss_actions: Array = []
 
 var actions := [
@@ -36,16 +34,6 @@ var actions := [
 	"agarre"
 ]
 
-var action_names := {
-	"soco": "COMBAT_SOCO",
-	"chute": "COMBAT_CHUTE",
-	"defesa": "COMBAT_DEFESA",
-	"esquiva": "COMBAT_ESQUIVA",
-	"agarre": "COMBAT_AGARRE",
-	"pedra": "COMBAT_BUTTON_ROCK",
-	"papel": "COMBAT_BUTTON_PAPER",
-	"tesoura": "COMBAT_BUTTON_SCISSORS"
-}
 
 var victories := {
 	"soco": ["agarre", "esquiva"],
@@ -54,17 +42,6 @@ var victories := {
 	"esquiva": ["chute", "defesa"],
 	"agarre": ["chute", "esquiva"]
 }
-
-var enemy_name_keys := [
-	"COMBAT_ENEMY_JELLYFISH",
-	"COMBAT_ENEMY_SNAKE",
-	"COMBAT_ENEMY_DINOSAUR",
-	"COMBAT_ENEMY_BAT",
-	"COMBAT_ENEMY_SPIDER",
-	"COMBAT_ENEMY_PONY",
-	"COMBAT_ENEMY_CAPOEIRA",
-	"COMBAT_ENEMY_LION_KING"
-]
 
 
 var arcade_started := 0
@@ -91,7 +68,7 @@ func _ready():
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
 		0,
-		enemy_name_keys.size() - 1
+		ROSTER.ENEMIES.size() - 1
 	)
 	if not ROSTER.ENEMIES[current_enemy_index].enabled:
 		current_enemy_index = BOSS_INDEX
@@ -102,14 +79,12 @@ func _ready():
 	enemy_max_health = get_enemy_max_health()
 	enemy_health = enemy_max_health
 
-	$Arena/EnemyArea/EnemyName.text = tr(
-		enemy_name_keys[current_enemy_index]
-	)
+	$Arena/EnemyArea/EnemyName.text = ROSTER.ENEMIES[current_enemy_index].name
 
 	setup_enemy_controls()
 	update_health()
 
-	print("[Combate] Adversário: ", enemy_name_keys[current_enemy_index])
+	print("[Combate] Adversário: ", ROSTER.ENEMIES[current_enemy_index].name)
 	_start_enemy_entry()
 
 
@@ -148,11 +123,6 @@ func choose_action(player_action: String):
 
 	rounds_against_enemy += 1
 
-	$Arena/EnemyArea/EnemyAction.text = (
-		tr("COMBAT_OPPONENT_ACTION")
-		+ tr(action_names[enemy_action])
-	)
-
 	print("[Combate] Jogador: ", player_action)
 	print("[Combate] Adversário: ", enemy_action)
 
@@ -160,7 +130,7 @@ func choose_action(player_action: String):
 	# Keep the existing rules: the result is fixed before the central clash.
 	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "bonus": boosted, "applied": false}
 	round_prepared.emit(last_round.duplicate())
-	await presentation.play_contact(player_action, enemy_action)
+	await presentation.play_contact(player_action)
 	if await _apply_enemy_skip():
 		return
 
@@ -168,21 +138,16 @@ func choose_action(player_action: String):
 		"vitoria":
 			GameData.combat_round_wins += 1
 			enemy_health = maxi(0, enemy_health - (2 if boosted else 1))
-			$Arena/ResultLabel.text = tr("COMBAT_ROUND_WIN")
 
 		"derrota":
 			player_health -= 1
 			took_damage = true
-			$Arena/ResultLabel.text = tr("COMBAT_ROUND_LOSE")
-
-		_:
-			$Arena/ResultLabel.text = tr("COMBAT_ROUND_DRAW")
 
 	arcade_rounds += 1
 	last_round["applied"] = true
 	update_health(true)
 	round_resolved.emit(result)
-	await presentation.play_result(result, player_action, enemy_action)
+	await presentation.play_result(result)
 	if await _apply_enemy_skip():
 		return
 
@@ -202,7 +167,6 @@ func _finish_battle_if_needed() -> bool:
 		combat_finished = true
 		GameData.record_combat_loss(current_enemy_index)
 		_queue_arcade_result()
-		$Arena/ResultLabel.text = tr("COMBAT_PLAYER_DEFEATED")
 		presentation.guidance.stop_speech()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_defeat_screen.tscn"
@@ -218,14 +182,7 @@ func _finish_battle_if_needed() -> bool:
 		if current_enemy_index == BOSS_INDEX:
 			await advance_enemy()
 			return true
-		var defeated_enemy := tr(
-			enemy_name_keys[current_enemy_index]
-		)
-
-		$Arena/ResultLabel.text = (
-			tr("COMBAT_ENEMY_DEFEATED") % [defeated_enemy]
-		)
-
+		var defeated_enemy := tr(ROSTER.ENEMIES[current_enemy_index].name)
 		await presentation.announce("COMBAT_SPOKEN_WIN", defeated_enemy, presentation.WIN)
 		await advance_enemy()
 		return true
@@ -246,7 +203,6 @@ func enemy_actions() -> Array:
 	return boss_actions
 
 func _prepare_enemy_turn() -> void:
-	snake_copying = false
 	planned_enemy_action = enemy_actions().pick_random()
 	presentation.guidance.update_turn()
 
@@ -281,11 +237,10 @@ func advance_enemy():
 	var go_to_boss := requested_skip == current_enemy_index and skip_to_boss
 	requested_skip = -1
 	skip_to_boss = false
-	if current_enemy_index >= enemy_name_keys.size() - 1:
+	if current_enemy_index >= ROSTER.ENEMIES.size() - 1:
 		if combat_finished:
 			return
 		combat_finished = true
-		$Arena/ResultLabel.text = tr("COMBAT_ALL_ENEMIES_DEFEATED")
 
 		presentation.stage("complete")
 		presentation.guidance.stop_speech()
@@ -313,18 +268,14 @@ func advance_enemy():
 	# Reinicia as rodadas contra o adversário.
 	rounds_against_enemy = 0
 
-	$Arena/EnemyArea/EnemyName.text = tr(
-		enemy_name_keys[current_enemy_index]
-	)
-	$Arena/EnemyArea/EnemyAction.text = tr("COMBAT_ENEMY_ACTION")
-	$Arena/ResultLabel.text = ""
+	$Arena/EnemyArea/EnemyName.text = ROSTER.ENEMIES[current_enemy_index].name
 
 	setup_enemy_controls()
 	update_health()
 
 	await _start_enemy_entry()
 
-	print("[Combate] Próximo adversário: ", enemy_name_keys[current_enemy_index])
+	print("[Combate] Próximo adversário: ", ROSTER.ENEMIES[current_enemy_index].name)
 
 
 func update_health(animated := false):
@@ -387,59 +338,12 @@ func check_result(
 	return "derrota"
 
 
-func setup_enemy_controls():
-	var is_mufasa := current_enemy_index == BOSS_INDEX
-
-	if is_mufasa:
-		$CardArea/Cards/TopRow/SocoButton.text = tr("COMBAT_BUTTON_ROCK")
-		$CardArea/Cards/TopRow/ChuteButton.text = tr("COMBAT_BUTTON_PAPER")
-		$CardArea/Cards/TopRow/DefesaButton.text = tr("COMBAT_BUTTON_SCISSORS")
-
-		$CardArea/Cards/BottomRow/EsquivaButton.hide()
-		$CardArea/Cards/BottomRow/AgarreButton.hide()
-	else:
-		$CardArea/Cards/TopRow/SocoButton.text = tr("COMBAT_SOCO")
-		$CardArea/Cards/TopRow/ChuteButton.text = tr("COMBAT_CHUTE")
-		$CardArea/Cards/TopRow/DefesaButton.text = tr("COMBAT_DEFESA")
-		$CardArea/Cards/BottomRow/EsquivaButton.text = tr("COMBAT_ESQUIVA")
-		$CardArea/Cards/BottomRow/AgarreButton.text = tr("COMBAT_AGARRE")
-
-		$CardArea/Cards/BottomRow/EsquivaButton.show()
-		$CardArea/Cards/BottomRow/AgarreButton.show()
+func setup_enemy_controls() -> void:
 	presentation.configure_actions()
 
 
 func get_enemy_max_health() -> int:
 	return 3
-
-
-func _on_soco_button_pressed():
-	if current_enemy_index == BOSS_INDEX:
-		choose_action("pedra")
-	else:
-		choose_action("soco")
-
-
-func _on_chute_button_pressed():
-	if current_enemy_index == BOSS_INDEX:
-		choose_action("papel")
-	else:
-		choose_action("chute")
-
-
-func _on_defesa_button_pressed():
-	if current_enemy_index == BOSS_INDEX:
-		choose_action("tesoura")
-	else:
-		choose_action("defesa")
-
-
-func _on_esquiva_button_pressed():
-	choose_action("esquiva")
-
-
-func _on_agarre_button_pressed():
-	choose_action("agarre")
 
 
 func _queue_arcade_result(remaining_lives := 0) -> void:
