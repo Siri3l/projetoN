@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+  <g stroke="#342639" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="perna_traseira">
+      <path d="M188 223 Q211 221 226 240 L244 289 L305 327 Q313 333 309 346 L294 358 Q284 358 278 350 L224 324 Q208 316 200 301 L168 258Z" fill="#c8d9df" />
+      <path d="M286 354 Q298 357 309 343 L312 359 Q313 367 324 370 L334 373 Q341 378 336 383 Q333 386 325 386 H288 Q280 385 280 378 L281 367Z" fill="#a96341" />
+      <path d="M325 372 Q322 377 325 382" fill="none" stroke-width="3" />
+      <path d="M228 307 Q261 325 282 334" fill="none" stroke="#8ca7b8" stroke-width="4" />
+    </g>
+  </g>
+</svg>

@@ -79,7 +79,7 @@ COMBAT_OPPONENT_ACTION,Opponent: ,Oponente: ,Adversaire : ,Adversário:
 COMBAT_ENEMY_JELLYFISH,Jellyfish,Medusa,Méduse,Água-viva
 COMBAT_ENEMY_SNAKE,Snake,Serpiente,Serpent,Cobra
 COMBAT_ENEMY_DINOSAUR,Dinosaur,Dinosaurio,Dinosaure,Dinossauro
-COMBAT_ENEMY_BAT,Bat,Murciélago,Chauve-souris,Morcego
+COMBAT_ENEMY_BAT,Bat Cat,Gato Murciélago,Chat Chauve-souris,Gato Morcego
 COMBAT_ENEMY_MUFASA,Mufasa,Mufasa,Mufasa,Mufasa
 COMBAT_DEFEAT_RETRY,Try Again,Intentar de nuevo,Réessayer,Tentar novamente
 
@@ -273,8 +273,12 @@ COMBAT_STYLE_JIUJITSU,Jiu-jitsu,Jiu-jitsu,Jiu-jitsu,Jiu-jitsu
 COMBAT_STYLE_CAPOEIRA,Capoeira,Capoeira,Capoeira,Capoeira
 COMBAT_CHOOSE_CARD,Choose a card,Elige una carta,Choisis une carte,Escolha uma carta
 COMBAT_ENEMY_LION_KING,THE GREAT LION KING,EL GRAN REY LEÓN,LE GRAND ROI LION,O GRANDE REI LEÃO
-COMBAT_ENEMY_SPIDER,Spider-Man,Spider-Man,Spider-Man,Homem-Aranha
-COMBAT_ENEMY_PONY,Goofy Pony,Poni Bromista,Poney Farceur,Pônei Gaiato
+COMBAT_ENEMY_MOUSE,Biting Mouse,Ratón Mordedor,Souris Mordeuse,Rato Mordedor
+COMBAT_ENEMY_SLIME,The Grabbing Slime,La Baba Agarradora,La Gelée Attrapeuse,A Gosma Pegadora
+COMBAT_ENEMY_CHICKEN,Powerful Chicken,Gallina Poderosa,Poule Puissante,Galinha Poderosa
+COMBAT_CARD_RULES,Which card wins?,¿Qué carta gana?,Quelle carte gagne ?,Qual carta ganha?
+COMBAT_CARD_BEATS,beats,gana a,bat,vence
+COMBAT_CLOSE_RULES,Close help,Cerrar ayuda,Fermer l’aide,Fechar ajuda
 COMBAT_ENEMY_CAPOEIRA,Capoeira fighter,Capoeirista,Capoeiriste,Lutador de capoeira
 GYM_HINT_TAP,Show the space,Mostrar el espacio,Montrer la case,Mostrar o espaço
 COMBAT_JIUJITSU_SOCO,Entry,Entrada,Entrée,Entrada
@@ -307,10 +311,6 @@ COMBAT_RANK_CAPOEIRA_6,Blue,Azul,Bleue,Azul
 COMBAT_RANK_CAPOEIRA_7,Blue / green,Azul / verde,Bleue / verte,Azul / verde
 COMBAT_RANK_CAPOEIRA_8,Green,Verde,Verte,Verde
 COMBAT_BONUS_DAMAGE,2 damage,2 de daño,2 dégâts,2 de dano
-CUSTOM_HATS,Hats,Sombreros,Chapeaux,Chapéus
-CUSTOM_HAT_01,Cap,Gorra,Casquette,Boné
-CUSTOM_HAT_02,Beanie,Gorro,Bonnet,Gorro
-CUSTOM_HAT_03,Crown,Corona,Couronne,Coroa
 COMBAT_PICK_FIGHTER,Choose your fighter,Elige tu luchador,Choisis ton combattant,Escolha seu lutador
 COMBAT_CUSTOM_FIGHTER,Your character,Tu personaje,Ton personnage,Seu personagem
 COMBAT_FIGHT,Fight!,¡A luchar!,Au combat !,Lutar!

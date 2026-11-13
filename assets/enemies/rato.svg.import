@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d48cmje13r18"
-path="res://.godot/imported/spider_man.svg-8579b043b656e9d97820b98495bd42e4.ctex"
+uid="uid://dgy0wblft3nep"
+path="res://.godot/imported/rato.svg-96d87894b6f45391c1152627cd1b6aa4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/spider_man.svg"
-dest_files=["res://.godot/imported/spider_man.svg-8579b043b656e9d97820b98495bd42e4.ctex"]
+source_file="res://assets/enemies/rato.svg"
+dest_files=["res://.godot/imported/rato.svg-96d87894b6f45391c1152627cd1b6aa4.ctex"]
 
 [params]
 

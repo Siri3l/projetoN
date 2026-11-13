@@ -82,10 +82,7 @@ func run() -> void:
 	await snapshot("hairstyles")
 	editor._change_group(3)
 	await snapshot("hair_accessories")
-	editor.show_page(4)
-	editor._choose_style("hat", 1)
-	require(player.hat.visible and player.hat.texture != null, "Hat must appear on the avatar")
-	await snapshot("hats")
+	require(editor.pages.size() == 4 and not player.has_node("Skeleton2D/Body/Head/Hat"), "Hat customization must be removed")
 	for feature in ["eyes", "mouth", "nose"]:
 		var count: int = player.get(feature.to_upper() + "_COUNT")
 		editor._cycle(feature, -1, count)

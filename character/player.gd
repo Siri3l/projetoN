@@ -81,14 +81,9 @@ var hair_accessory_index := 0
 var accessory_color_index := 6
 var face_accessory: Sprite2D
 var hair_accessory: Sprite2D
-const HAT_COUNT := 3
 const EYES_COUNT := 8
 const MOUTH_COUNT := 8
 const NOSE_COUNT := 7
-const HAT_OFFSET_Y := -150.0
-const HAT_BRIM_Y := 66.0
-var hat_index := 0
-var hat: Sprite2D
 var skirt: Sprite2D
 
 const CLOTHING_COLORS: Array[Color] = [
@@ -306,7 +301,6 @@ func change_hair(index: int):
 			tint.shader = preload("res://character/hair/hair_tint.gdshader")
 			hair.material = tint
 		set_hair_color(hair_color_index)
-		_update_hat_hairline()
 
 func change_eyes(index: int):
 	eyes_index = index
@@ -385,12 +379,6 @@ func _create_accessories() -> void:
 	hair_accessory.name = "HairAccessory"
 	$Skeleton2D/Body/Head.add_child(hair_accessory)
 	hair_accessory.z_index = 5
-	hat = Sprite2D.new()
-	hat.name = "Hat"
-	$Skeleton2D/Body/Head.add_child(hat)
-	hat.position = head_skin.position + Vector2(0, HAT_OFFSET_Y)
-	hat.z_index = 6
-	hat.hide()
 	# New layers share the existing bones; original drawings and animations stay intact.
 	waistband = Sprite2D.new()
 	waistband.name = "Waistband"
@@ -426,24 +414,6 @@ func change_hair_accessory(index: int) -> void:
 		hair_accessory.position = Vector2(105, -91) if index == 1 else (Vector2(-105, -76) if index == 2 else Vector2(0, -108))
 		_fit_piece(hair_accessory, Vector2(280, 100) if index == 3 else Vector2(108, 88))
 	set_accessory_color(accessory_color_index)
-
-func change_hat(index: int) -> void:
-	hat_index = clampi(index, 0, HAT_COUNT)
-	hat.visible = hat_index > 0
-	if hat.visible:
-		hat.texture = load_texture_if_exists("res://character/accessories/hat_%02d.svg" % hat_index)
-		hat.scale = Vector2.ONE * (head_skin.texture.get_width() / float(hat.texture.get_width()))
-	_update_hat_hairline()
-
-func _update_hat_hairline() -> void:
-	if not is_instance_valid(hat) or not hair.material is ShaderMaterial:
-		return
-	var cutoff := 0.0
-	if hat.visible:
-		var hair_height := hair.texture.get_height() * hair.scale.y
-		var brim_y := hat.position.y + HAT_BRIM_Y * hat.scale.y
-		cutoff = clampf((brim_y - hair.position.y) / hair_height + 0.5, 0.0, 1.0)
-	hair.material.set_shader_parameter("hat_hairline", cutoff)
 
 func set_accessory_color(index: int) -> void:
 	accessory_color_index = clampi(index, 0, CLOTHING_COLORS.size() - 1)

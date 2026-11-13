@@ -44,9 +44,9 @@ func _ready() -> void:
 	tab_row.position = Vector2(16, 16)
 	tab_row.size = Vector2(632, 68)
 	tab_row.add_theme_constant_override("separation", 8)
-	for key in ["CUSTOM_BODY", "KEY_HAIR", "CUSTOM_FACE", "CUSTOM_OUTFIT", "CUSTOM_HATS"]:
+	for key in ["CUSTOM_BODY", "KEY_HAIR", "CUSTOM_FACE", "CUSTOM_OUTFIT"]:
 		var index := tabs.size()
-		var tab := _button(key, Vector2(120, 64))
+		var tab := _button(key, Vector2(152, 64))
 		tab.add_theme_font_size_override("font_size", 21)
 		tab_row.add_child(tab)
 		tab.pressed.connect(show_page.bind(index))
@@ -89,9 +89,6 @@ func _ready() -> void:
 	hair = _group(1, "CUSTOM_ACCESSORY_COLOR")
 	_label(hair, "CUSTOM_ACCESSORY_COLOR", Rect2(), 28)
 	_palette(hair, player.CLOTHING_COLORS, "accessory", 8)
-	var hats := _group(4, "CUSTOM_HATS")
-	_label(hats, "CUSTOM_HATS", Rect2(), 28)
-	_gallery(hats, "hat", player.HAT_COUNT, true)
 	var face := _group(2, "CUSTOM_FACE")
 	_selector(face, "KEY_EYES", "eyes", player.EYES_COUNT)
 	_selector(face, "KEY_MOUTH", "mouth", player.MOUTH_COUNT)
@@ -223,7 +220,6 @@ func _path(part: String, index: int) -> String:
 	match part:
 		"hair": return "res://character/hair/hair_%02d.svg" % index
 		"face_accessory": return "res://character/accessories/face_%02d.svg" % index
-		"hat": return "res://character/accessories/hat_%02d.svg" % index
 		"hair_accessory": return "res://character/accessories/hair_%02d.svg" % index
 		"eyes", "mouth", "nose": return "res://character/face/%s/%s_%02d.svg" % [part, part, index]
 		"shirt": return "res://character/wardrobe/top_%02d.svg" % index
@@ -350,7 +346,6 @@ func randomize_character() -> void:
 	player.change_shoe(randi_range(0, player.SHOE_STYLE_COUNT))
 	player.change_face_accessory(randi_range(0, player.FACE_ACCESSORY_COUNT))
 	player.change_hair_accessory(randi_range(0, player.HAIR_ACCESSORY_COUNT))
-	player.change_hat(randi_range(0, player.HAT_COUNT))
 	player.set_accessory_color(randi_range(0, player.CLOTHING_COLORS.size() - 1))
 	for part in ["shirt", "pants", "shoe"]:
 		player.set_clothing_color(part, randi_range(0, player.CLOTHING_COLORS.size() - 1))

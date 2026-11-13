@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diyq8axvimwo1"
-path="res://.godot/imported/hat_03.svg-88eafd2ef2caf513c87d5162cc250417.ctex"
+uid="uid://bnn4l3dw2qqby"
+path="res://.godot/imported/capoeirista_braco_frontal.svg-910eb035504f171508ea4bd82675e25f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://character/accessories/hat_03.svg"
-dest_files=["res://.godot/imported/hat_03.svg-88eafd2ef2caf513c87d5162cc250417.ctex"]
+source_file="res://assets/enemies/animacao/capoeirista_braco_frontal.svg"
+dest_files=["res://.godot/imported/capoeirista_braco_frontal.svg-910eb035504f171508ea4bd82675e25f.ctex"]
 
 [params]
 

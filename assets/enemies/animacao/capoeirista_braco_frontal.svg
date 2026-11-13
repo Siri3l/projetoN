@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+  <g stroke="#342639" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="braco_frontal">
+      <path d="M130 156 Q113 152 101 172 L83 200 L58 187 Q50 171 39 175 Q34 177 35 185 Q22 182 18 189 Q13 201 33 210 L82 235 Q97 242 107 230 L145 189Z" fill="#c98759" />
+      <path d="M127 144 Q109 146 99 168 L124 192 Q144 188 153 174 Q156 156 142 148Z" fill="#ffe58f" />
+      <path d="M105 166 L128 184" fill="none" stroke="#16836a" stroke-width="5" />
+    </g>
+  </g>
+</svg>

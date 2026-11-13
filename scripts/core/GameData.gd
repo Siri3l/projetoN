@@ -45,9 +45,9 @@ func _ready() -> void:
 func is_fighter_unlocked(index: int) -> bool:
 	if index == -1:
 		return true
-	if index < 0 or index >= ROSTER.ENEMIES.size() or not ROSTER.ENEMIES[index].enabled:
+	if index < 0 or index >= ROSTER.ENEMIES.size() or not ROSTER.entry(index, combat_style).enabled:
 		return false
-	return unlock_cheat or ROSTER.ENEMIES[index].id in unlocked_fighters
+	return unlock_cheat or ROSTER.entry(index, combat_style).id in unlocked_fighters
 
 func _unlock_fighter(enemy_id: String) -> void:
 	if enemy_id in unlocked_fighters:
@@ -106,6 +106,12 @@ func reset_combat_run() -> void:
 func record_combat_loss(index: int) -> void:
 	combat_losses[index] = int(combat_losses.get(index, 0)) + 1
 
+func offer_combat_score() -> void:
+	var points := combat_defeated_ids.size() * 1000 + combat_round_wins * 60
+	points += combat_lives_saved * 40
+	points -= combat_time_ms / 1000
+	ArcadeHistory.finish("combat_" + combat_style, points, combat_time_ms)
+
 func combat_help_active(index: int) -> bool:
 	return int(combat_losses.get(index, 0)) >= 2
 
@@ -115,8 +121,8 @@ func record_combat_victory(enemy_id: String) -> void:
 	combat_defeated_ids.append(enemy_id)
 	combat_belt_level = mini(8, combat_defeated_ids.size())
 	combat_progress_changed.emit()
-	if enemy_id == ROSTER.ENEMIES[ROSTER.BOSS_INDEX].id:
+	if enemy_id == ROSTER.entry(ROSTER.BOSS_INDEX, combat_style).id:
 		for index in ROSTER.active_indices():
-			if ROSTER.ENEMIES[index].id not in combat_defeated_ids:
+			if ROSTER.entry(index, combat_style).id not in combat_defeated_ids:
 				return
 	_unlock_fighter(enemy_id)

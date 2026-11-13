@@ -1,5 +1,7 @@
 extends Button
 
+const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
+
 var action_id := "soco"
 var accent := Color("#7dc8d5")
 var caption: Label
@@ -9,6 +11,7 @@ var selected := false
 var broken := false
 var hover_tween: Tween
 var hint_badge: TextureRect
+var style_icon: TextureRect
 
 const COLORS := {
 	"soco": Color("#efaaa0"), "chute": Color("#f1cf82"),
@@ -27,6 +30,15 @@ func _ready() -> void:
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	style_icon = TextureRect.new()
+	style_icon.name = "StyleIcon"
+	style_icon.position = Vector2(120, 57)
+	style_icon.size = Vector2(48, 48)
+	style_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	style_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	style_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	style_icon.hide()
+	add_child(style_icon)
 	caption = Label.new()
 	add_child(caption)
 	caption.position = Vector2(8, 100)
@@ -77,8 +89,11 @@ func configure(id: String, use_roster := false) -> void:
 	scale = Vector2.ONE
 	modulate = Color.WHITE
 	accent = COLORS[id]
-	caption.text = preload("res://scenes/combat/card_theme.gd").title(id)
+	caption.text = CARD_THEME.title(id)
 	preload("res://scenes/combat/avatar_art.gd").attach(picture, id, use_roster)
+	style_icon.visible = use_roster and GameData.combat_fighter < 0 and not CARD_THEME.is_classic(id)
+	style_icon.texture = load(CARD_THEME.texture_path(id)) if style_icon.visible else null
+	picture.position.x = 14 if style_icon.visible else 26
 	set_selected(false)
 
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+  <g stroke="#342639" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="braco_traseiro">
+      <path d="M184 139 Q207 130 226 149 L253 171 L281 146 Q288 129 300 133 Q308 136 306 145 Q320 136 325 144 Q329 151 319 162 L275 208 Q261 223 242 211 L198 185Z" fill="#b9774d" />
+      <path d="M193 139 Q216 134 237 161 L219 190 Q195 185 177 164Z" fill="#ffd96b" />
+    </g>
+  </g>
+</svg>

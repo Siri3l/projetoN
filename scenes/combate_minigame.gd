@@ -45,7 +45,6 @@ var victories := {
 
 
 var arcade_started := 0
-var arcade_rounds := 0
 var requested_skip := -1
 var skip_to_boss := false
 
@@ -63,14 +62,14 @@ func _ready():
 		GameData.combat_fighter = -1
 	presentation.fighter_sprite = preload("res://scenes/combat/avatar_art.gd").dress_fighter($Arena/PlayerArea/Player)
 	if GameData.combat_fighter >= 0:
-		$Arena/PlayerArea/PlayerName.text = ROSTER.ENEMIES[GameData.combat_fighter].name
+		$Arena/PlayerArea/PlayerName.text = ROSTER.entry(GameData.combat_fighter, GameData.combat_style).name
 	
 	current_enemy_index = clampi(
 		GameData.combat_current_enemy_index,
 		0,
 		ROSTER.ENEMIES.size() - 1
 	)
-	if not ROSTER.ENEMIES[current_enemy_index].enabled:
+	if not enemy_entry().enabled:
 		current_enemy_index = BOSS_INDEX
 	GameData.combat_current_enemy_index = current_enemy_index
 	update_enemy_visual()
@@ -79,12 +78,12 @@ func _ready():
 	enemy_max_health = get_enemy_max_health()
 	enemy_health = enemy_max_health
 
-	$Arena/EnemyArea/EnemyName.text = ROSTER.ENEMIES[current_enemy_index].name
+	$Arena/EnemyArea/EnemyName.text = enemy_entry().name
 
 	setup_enemy_controls()
 	update_health()
 
-	print("[Combate] Adversário: ", ROSTER.ENEMIES[current_enemy_index].name)
+	print("[Combate] Adversário: ", enemy_entry().name)
 	_start_enemy_entry()
 
 
@@ -143,11 +142,10 @@ func choose_action(player_action: String):
 			player_health -= 1
 			took_damage = true
 
-	arcade_rounds += 1
 	last_round["applied"] = true
 	update_health(true)
 	round_resolved.emit(result)
-	await presentation.play_result(result)
+	await presentation.play_result(result, player_action, enemy_action)
 	if await _apply_enemy_skip():
 		return
 
@@ -166,7 +164,7 @@ func _finish_battle_if_needed() -> bool:
 	if player_health <= 0:
 		combat_finished = true
 		GameData.record_combat_loss(current_enemy_index)
-		_queue_arcade_result()
+		_record_combat_time()
 		presentation.guidance.stop_speech()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_defeat_screen.tscn"
@@ -174,15 +172,15 @@ func _finish_battle_if_needed() -> bool:
 		return true
 
 	if enemy_health <= 0:
-		if not took_damage and ROSTER.ENEMIES[current_enemy_index].id not in GameData.combat_defeated_ids:
+		if not took_damage and enemy_entry().id not in GameData.combat_defeated_ids:
 			GameData.combat_bonus_cards += 1
 		GameData.combat_losses.erase(current_enemy_index)
 		GameData.combat_lives_saved += player_health
-		GameData.record_combat_victory(ROSTER.ENEMIES[current_enemy_index].id)
+		GameData.record_combat_victory(enemy_entry().id)
 		if current_enemy_index == BOSS_INDEX:
 			await advance_enemy()
 			return true
-		var defeated_enemy := tr(ROSTER.ENEMIES[current_enemy_index].name)
+		var defeated_enemy := tr(enemy_entry().name)
 		await presentation.announce("COMBAT_SPOKEN_WIN", defeated_enemy, presentation.WIN)
 		await advance_enemy()
 		return true
@@ -194,9 +192,13 @@ func use_bonus_card() -> void:
 	bonus_armed = not bonus_armed
 	presentation.refresh_bonus()
 
+func enemy_entry() -> Dictionary:
+	return ROSTER.entry(current_enemy_index, GameData.combat_style)
+
+
 func enemy_actions() -> Array:
 	if current_enemy_index != BOSS_INDEX:
-		return ROSTER.possible_actions(current_enemy_index)
+		return ROSTER.possible_actions(current_enemy_index, GameData.combat_style)
 	if boss_actions.is_empty():
 		boss_actions = rps_actions.duplicate()
 		boss_actions.remove_at(randi_range(0, boss_actions.size() - 1))
@@ -208,7 +210,7 @@ func _prepare_enemy_turn() -> void:
 
 
 func update_enemy_visual():
-	var entry: Dictionary = ROSTER.ENEMIES[current_enemy_index]
+	var entry: Dictionary = enemy_entry()
 	$Arena/EnemyArea/EnemyVisual.texture = load("res://assets/enemies/%s.svg" % entry.texture)
 	presentation.set_enemy(current_enemy_index)
 
@@ -244,7 +246,8 @@ func advance_enemy():
 
 		presentation.stage("complete")
 		presentation.guidance.stop_speech()
-		_queue_arcade_result()
+		_record_combat_time()
+		GameData.offer_combat_score()
 		campaign_completed.emit()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_victory_screen.tscn"
@@ -252,7 +255,7 @@ func advance_enemy():
 		return
 
 	current_enemy_index = BOSS_INDEX if go_to_boss else current_enemy_index + 1
-	while current_enemy_index < BOSS_INDEX and not ROSTER.ENEMIES[current_enemy_index].enabled:
+	while current_enemy_index < BOSS_INDEX and not enemy_entry().enabled:
 		current_enemy_index += 1
 	boss_intro_done = false
 	GameData.combat_current_enemy_index = current_enemy_index
@@ -268,14 +271,14 @@ func advance_enemy():
 	# Reinicia as rodadas contra o adversário.
 	rounds_against_enemy = 0
 
-	$Arena/EnemyArea/EnemyName.text = ROSTER.ENEMIES[current_enemy_index].name
+	$Arena/EnemyArea/EnemyName.text = enemy_entry().name
 
 	setup_enemy_controls()
 	update_health()
 
 	await _start_enemy_entry()
 
-	print("[Combate] Próximo adversário: ", ROSTER.ENEMIES[current_enemy_index].name)
+	print("[Combate] Próximo adversário: ", enemy_entry().name)
 
 
 func update_health(animated := false):
@@ -346,20 +349,11 @@ func get_enemy_max_health() -> int:
 	return 3
 
 
-func _queue_arcade_result(remaining_lives := 0) -> void:
-	if arcade_rounds == 0:
-		return
-	arcade_rounds = 0
+func _record_combat_time() -> void:
 	GameData.combat_time_ms += Time.get_ticks_msec() - arcade_started
-	var points := GameData.combat_defeated_ids.size() * 1000 + GameData.combat_round_wins * 60
-	points += (GameData.combat_lives_saved + remaining_lives) * 40
-	points -= GameData.combat_time_ms / 1000
-	ArcadeHistory.finish("combat_" + GameData.combat_style, points, GameData.combat_time_ms)
 
 func _on_back_button_pressed():
-	_queue_arcade_result(player_health)
-	# Reinicia o progresso ao sair do combate.
-	GameData.combat_current_enemy_index = 0
+	GameData.reset_combat_run()
 
 	print("[Combate] Jogador saiu do combate.")
 

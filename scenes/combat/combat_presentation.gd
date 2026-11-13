@@ -1,6 +1,9 @@
 extends Control
 
 const SHAPES = preload("res://scripts/ui_shapes.gd")
+const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
+const ACTION_CARD = preload("res://scenes/combat/action_card.gd")
+const ENEMY_MOTION = preload("res://scenes/combat/enemy_motion.gd")
 
 signal stage_changed(stage: String)
 signal impact_reached
@@ -26,6 +29,8 @@ var fighter_sprite: Sprite2D
 var outdoor_arena := false
 var vortex_strength := 0.0
 var enemy: Sprite2D
+var enemy_motion: Node2D
+var fighter_motion: Node2D
 var hero_home: Vector2
 var enemy_home: Vector2
 var enemy_scale: Vector2
@@ -37,6 +42,8 @@ var cue: Label
 var audio: AudioStreamPlayer
 var guidance: Control
 var result_picture: TextureRect
+var comparison: Control
+var comparison_cards: Array[Panel] = []
 var last_result_sound: AudioStream
 var belt_hud: Control
 var status_tween: Tween
@@ -121,6 +128,7 @@ func build(controller: Control) -> void:
 	status_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_detail.clip_text = true
 	status_detail.max_lines_visible = 2
+	_build_comparison()
 	cue = label(overlay, Rect2(546, 249, 60, 66), "", 32)
 	cue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cue.hide()
@@ -187,6 +195,7 @@ func _layout() -> void:
 	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
 	var back := game.get_node("TopBar/BackButton") as Button
 	preload("res://menu/menu_look.gd").close_button(back, "KEY_COMBAT_QUIT")
+	preload("res://scenes/combat/combat_rules.gd").install(game, top, back)
 	rect(game.get_node("Arena"), Rect2(24, 96, 1104, 350))
 	for side in ["PlayerArea", "EnemyArea"]:
 		var area := game.get_node("Arena/" + side) as Control
@@ -228,14 +237,15 @@ func configure_actions(classic_hand := false) -> void:
 
 
 func set_enemy(index: int) -> void:
-	# The original jellyfish drawing includes white paper. Cut that paper out
-	# at display time so it cannot cover the athlete during a close clash.
-	if index == 0:
-		var cutout := ShaderMaterial.new()
-		cutout.shader = preload("res://scenes/combat/paper_cutout.gdshader")
-		enemy.material = cutout
-	else:
-		enemy.material = null
+	if is_instance_valid(enemy_motion):
+		enemy_motion.hide()
+		enemy_motion.queue_free()
+		enemy_motion = null
+	enemy.self_modulate = Color.WHITE
+	enemy_motion = ENEMY_MOTION.attach(enemy, game.enemy_entry().id, true)
+	if is_instance_valid(fighter_sprite) and not is_instance_valid(fighter_motion):
+		var fighter: Dictionary = game.ROSTER.entry(GameData.combat_fighter, GameData.combat_style)
+		fighter_motion = ENEMY_MOTION.attach(fighter_sprite, fighter.id, false)
 	var dimensions := enemy.texture.get_size()
 	var extent := 290.0 if index == game.BOSS_INDEX else 190.0
 	enemy_home.y = 185.0 if index == game.BOSS_INDEX else 230.0
@@ -288,8 +298,8 @@ func _process(delta: float) -> void:
 			2:
 				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.5) * .018)
 			3:
-				enemy.position.y = enemy_home.y - 20 + sin(idle_time * 6.0) * 10
-				enemy.scale.x = enemy_scale.x * (.95 + sin(idle_time * 9.0) * .1)
+				var bob := sin(idle_time * 5.5) * 8 if not Accessibility.options.reduced_motion else 0.0
+				enemy.position.y = enemy_home.y - 20 + bob
 			_:
 				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.6) * .025)
 	queue_redraw()
@@ -297,6 +307,9 @@ func _process(delta: float) -> void:
 
 func stage(value: String) -> void:
 	current_stage = value
+	for motion in [enemy_motion, fighter_motion]:
+		if is_instance_valid(motion):
+			motion.attacking = value in ["approach", "windup", "impact"]
 	refresh_bonus()
 	stage_changed.emit(value)
 
@@ -313,7 +326,11 @@ func set_cards_locked(locked: bool, selected_action := "") -> void:
 func set_status(title_key: String, detail: String, color: Color) -> void:
 	if current_stage != "feedback":
 		Accessibility.announce(tr(title_key) + (". " + tr(detail) if not detail.is_empty() else ""))
+	status_panel.position = Vector2(360, 242)
+	status_panel.size.x = 432
 	status_title.size = Vector2(408, 44)
+	status_title.position = Vector2(12, 91)
+	rect(result_picture, Rect2(158, 4, 116, 87))
 	status_detail.position = Vector2(14, 137)
 	status_detail.size = Vector2(404, 49)
 	result_picture.hide()
@@ -477,23 +494,40 @@ func play_contact(player_action: String) -> void:
 	var approach := create_tween().set_parallel()
 	approach.tween_property(hero, "position", hero_home + Vector2(280, 0), .65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	approach.tween_property(self, "pulse", 1.0, .65)
-	var target := enemy_home + Vector2(-250, -30 if game.current_enemy_index == 3 else 0)
+	var enemy_id: String = game.enemy_entry().id
+	var target := enemy_home + Vector2(-250, -30 if enemy_id == "bat" else 0)
 	var enemy_track := create_tween()
-	match game.current_enemy_index:
-		0:
+	match enemy_id:
+		"jellyfish":
 			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125, -50), .3)
 			enemy_track.tween_property(enemy, "position", target, .35)
-		1:
+		"snake":
 			for i in range(4):
 				var wave := 0 if i == 3 else (9 if i % 2 == 0 else -9)
 				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-62.5 * (i + 1), wave), .1625)
-		2:
+		"dinosaur":
 			for i in range(2):
 				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * i - 62.5, -22), .16)
 				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * (i + 1), 0), .165)
-		3:
-			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-130, -90), .3)
+		"bat":
+			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-105, -102), .28).set_trans(Tween.TRANS_SINE)
+			enemy_track.parallel().tween_property(enemy, "rotation", .15, .28)
+			enemy_track.tween_property(enemy, "position", target, .37).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			enemy_track.parallel().tween_property(enemy, "rotation", -.22, .37)
+		"rato":
+			enemy_track.tween_property(enemy, "position", target, .65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		"gosma":
+			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-95, -65), .26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			enemy_track.tween_property(enemy, "position", target, .39).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		"galinha":
+			for step in range(2):
+				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * step - 65, -16), .15)
+				enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-125 * (step + 1), 0), .175)
+		"capoeirista":
+			enemy_track.tween_property(enemy, "position", enemy_home + Vector2(-100, 12), .3)
+			enemy_track.parallel().tween_property(enemy, "rotation", .14, .3)
 			enemy_track.tween_property(enemy, "position", target, .35)
+			enemy_track.parallel().tween_property(enemy, "rotation", -.18, .35)
 		_:
 			enemy_track.tween_property(enemy, "position", target, .65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await approach.finished
@@ -508,16 +542,24 @@ func play_contact(player_action: String) -> void:
 	attack.tween_method(_pose.bind(hero_pose.duplicate(), pose), 0.0, 1.0, .22)
 	hero_pose = pose
 	attack.tween_property(hero, "position:x", hero.position.x + 24, .22)
-	match game.current_enemy_index:
-		0:
+	match enemy_id:
+		"jellyfish":
 			attack.tween_property(enemy, "scale", enemy_scale * Vector2(1.25, .8), .22)
-		1:
+		"snake":
 			attack.tween_property(enemy, "scale", enemy_scale * Vector2(1.25, .8), .22)
 			_ring(hero.global_position + Vector2(85, 125), Color("#78b78d"))
-		2:
+		"dinosaur":
 			attack.tween_property(enemy, "rotation", -.18, .22)
-		3:
+		"bat":
 			attack.tween_property(enemy, "rotation", -.3, .22)
+		"rato":
+			attack.tween_property(enemy, "rotation", -.13, .22)
+		"gosma":
+			attack.tween_property(enemy, "scale", enemy_scale * Vector2(1.26, .76), .22)
+		"galinha":
+			attack.tween_property(enemy, "rotation", -.27, .22)
+		"capoeirista":
+			attack.tween_property(enemy, "rotation", .25, .22)
 		_:
 			attack.tween_property(enemy, "scale", enemy_scale * 1.12, .22)
 	attack.tween_property(enemy, "position:x", enemy.position.x - 30, .22)
@@ -571,7 +613,57 @@ func _ring(center: Vector2, color: Color) -> void:
 	tween.chain().tween_callback(ring.queue_free)
 
 
-func play_result(result: String) -> void:
+func _build_comparison() -> void:
+	comparison = Control.new()
+	comparison.name = "RoundComparison"
+	comparison.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(comparison)
+	comparison.hide()
+	for side in ["KEY_JOGADOR", "COMBAT_OPPONENT"]:
+		var card := Panel.new()
+		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		comparison.add_child(card)
+		card.size = Vector2(188, 214)
+		card.pivot_offset = card.size / 2.0
+		var side_label := label(card, Rect2(6, 6, 176, 32), side, 20)
+		side_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var picture := icon(card, Rect2(27, 36, 134, 128), "result_draw")
+		picture.name = "MoveIcon"
+		var caption := label(card, Rect2(8, 165, 172, 40), "", 25)
+		caption.name = "MoveName"
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		comparison_cards.append(card)
+
+
+func _show_comparison(player_action: String, enemy_action: String, result: String) -> void:
+	var positions := [Vector2(238, 173), Vector2(726, 173)]
+	var actions := [player_action, enemy_action]
+	var reduced: bool = Accessibility.options.reduced_motion
+	var tween := create_tween().set_parallel()
+	for i in range(comparison_cards.size()):
+		var card := comparison_cards[i]
+		var winner := (i == 0 and result == "vitoria") or (i == 1 and result == "derrota")
+		var final_position: Vector2 = positions[i]
+		if winner:
+			final_position.y -= 10
+		var accent: Color = ACTION_CARD.COLORS[actions[i]]
+		var outline := accent.darkened(.33) if i == 0 else Color("#c83142")
+		var frame := box(accent.lightened(.65), outline)
+		frame.set_border_width_all(6 if winner else 3)
+		card.add_theme_stylebox_override("panel", frame)
+		card.get_node("MoveIcon").texture = load(CARD_THEME.texture_path(actions[i]))
+		card.get_node("MoveName").text = CARD_THEME.title(actions[i])
+		card.position = final_position if reduced else final_position + Vector2(-70 if i == 0 else 70, 20)
+		card.scale = Vector2.ONE if reduced else Vector2(.75, .75)
+		card.modulate.a = 0.0
+		tween.tween_property(card, "modulate:a", 1.0, .15)
+		if not reduced:
+			tween.tween_property(card, "position", final_position, .29).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tween.tween_property(card, "scale", Vector2.ONE * (1.09 if winner else 1.0), .29).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	comparison.show()
+
+
+func play_result(result: String, player_action: String, enemy_action: String) -> void:
 	stage("reaction")
 	var victim: Node2D = enemy if result == "vitoria" else hero
 	var reaction := create_tween()
@@ -600,15 +692,21 @@ func play_result(result: String) -> void:
 	var title_key: String = {"vitoria": "COMBAT_SPOKEN_WIN", "derrota": "COMBAT_SPOKEN_LOSE", "empate": "COMBAT_SPOKEN_DRAW"}[result]
 	set_status(title_key, "", color)
 	status_detail.hide()
+	rect(status_panel, Rect2(449, 206, 254, 148))
+	rect(status_title, Rect2(7, 93, 240, 44))
+	rect(result_picture, Rect2(70, 4, 114, 88))
+	status_panel.pivot_offset = status_panel.size / 2.0
 	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
 	result_picture.show()
+	_show_comparison(player_action, enemy_action, result)
 	for card in cards:
 		if card.selected:
-			card.add_theme_stylebox_override("disabled", card.box(color.lightened(.82), color, 5))
+			card.add_theme_stylebox_override("disabled", card.box(card.accent.lightened(.65), color, 5))
 	last_result_sound = POSITIVE if result == "vitoria" else (NEGATIVE if result == "derrota" else DRAW_SOUND)
 	play_sound(last_result_sound)
 	var spoken_duration: float = guidance.play_result(result)
 	await get_tree().create_timer(maxf(2.0, spoken_duration + .2)).timeout
+	comparison.hide()
 
 
 func animate_lost_heart(heart: Control) -> void:

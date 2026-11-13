@@ -15,6 +15,6 @@ O [arquivo LICENSE](../LICENSE) preserva o aviso MIT que já acompanha o código
 
 - **Fonte ativa**. `Font/NDCFont.otf` contém o aviso de autoria “Copyright (c) 2026, gabri”, mas não traz licença registrada nos metadados consultados. Anexe a licença autorizada pelo titular.
 - **Arte, fotos e gravações**. Confirme autoria, licença e permissão de redistribuição para as ilustrações e formas do projeto, especialmente as contribuições das crianças, as imagens de `character/movimentos/`, os efeitos de `audio/ui/` e as gravações OGG originais de `audio/professora/`. Registre os termos por arquivo ou por conjunto quando houver uma origem comum.
-- **Personagens reconhecíveis**. Confirme a permissão para distribuir as representações de personagens de franquias, como a arte do Homem-Aranha, ou substitua essas representações por personagens originais antes de uma versão pública.
+- **Personagens reconhecíveis**. Confirme a permissão para distribuir representações de personagens de franquias que ainda estejam incluídas nos recursos da versão pública.
 
 Para cada pendência, registre o caminho no projeto, o autor ou titular, a fonte, a licença e o crédito exigido. A identificação de uma origem por nome ou metadados ajuda a rastrear o recurso. As pendências acima permanecem abertas até que os termos de redistribuição estejam documentados.

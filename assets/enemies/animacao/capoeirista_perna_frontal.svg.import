@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl2xlgrn5smt2"
-path="res://.godot/imported/my_little_pony.svg-2a048a7d4eaa9aa3cc0e3601d2f9cb0a.ctex"
+uid="uid://dy2yo3bycxpr7"
+path="res://.godot/imported/capoeirista_perna_frontal.svg-1298ce3d6036af4f858446d646ff33f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/my_little_pony.svg"
-dest_files=["res://.godot/imported/my_little_pony.svg-2a048a7d4eaa9aa3cc0e3601d2f9cb0a.ctex"]
+source_file="res://assets/enemies/animacao/capoeirista_perna_frontal.svg"
+dest_files=["res://.godot/imported/capoeirista_perna_frontal.svg-1298ce3d6036af4f858446d646ff33f4.ctex"]
 
 [params]
 

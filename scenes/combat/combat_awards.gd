@@ -34,7 +34,8 @@ func build(screen: Control) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var count := 0
-	for entry in ROSTER.ENEMIES:
+	for index in ROSTER.active_indices():
+		var entry := ROSTER.entry(index, GameData.combat_style)
 		if entry.id not in GameData.combat_defeated_ids:
 			continue
 		var character := Sprite2D.new()
@@ -42,10 +43,6 @@ func build(screen: Control) -> void:
 		character.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var factor := minf(164.0 / character.texture.get_width(), 144.0 / character.texture.get_height())
 		character.scale = Vector2.ONE * factor
-		if entry.id in ["jellyfish", "snake", "bat"]:
-			var cutout := ShaderMaterial.new()
-			cutout.shader = preload("res://scenes/combat/paper_cutout.gdshader")
-			character.material = cutout
 		character.name = "Defeated_" + entry.id
 		character.position = Vector2([124, 330, 822, 1028][count % 4], 280 + (count / 4) * 174)
 		add_child(character)
@@ -82,14 +79,16 @@ func build(screen: Control) -> void:
 	add_child(flying_medal)
 	back = screen.get_node("MenuButton")
 	back.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	back.position = Vector2(608, 642)
-	back.size = Vector2(300, 60)
-	LOOK.exit_button(back, "KEY_BACK_TO_MENU")
+	back.position = Vector2(728, 638)
+	LOOK.close_button(back, "KEY_BACK_TO_MENU")
 	replay = Button.new()
 	replay.name = "ReplayButton"
 	replay.text = "COMBAT_PLAY_AGAIN"
-	replay.position = Vector2(244, 642)
-	replay.size = Vector2(300, 60)
+	replay.position = Vector2(440, 638)
+	replay.size = Vector2(272, 64)
+	replay.icon = preload("res://assets/combat/retry.svg")
+	replay.expand_icon = true
+	replay.add_theme_constant_override("icon_max_width", 42)
 	LOOK.button(replay, Color("#f5ce71"))
 	screen.add_child(replay)
 	replay.pressed.connect(func():

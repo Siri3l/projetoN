@@ -1,11 +1,13 @@
 extends RefCounted
 
+const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
+
 static func dress(avatar: Node2D) -> void:
 	CharacterData.apply_to_player(avatar)
 
 static func fighter_texture(index: int) -> Texture2D:
 	var roster = preload("res://scenes/combat/enemy_roster.gd")
-	return load("res://assets/enemies/%s.svg" % roster.ENEMIES[index].texture)
+	return load("res://assets/enemies/%s.svg" % roster.entry(index, GameData.combat_style).texture)
 
 static func dress_fighter(avatar: Node2D) -> Sprite2D:
 	dress(avatar)
@@ -18,10 +20,6 @@ static func dress_fighter(avatar: Node2D) -> Sprite2D:
 	sprite.texture = fighter_texture(index)
 	sprite.scale = Vector2.ONE * (640.0 / maxf(sprite.texture.get_width(), sprite.texture.get_height()))
 	sprite.position = Vector2(280, 318)
-	if index in [0, 1, 3]:
-		var cutout := ShaderMaterial.new()
-		cutout.shader = preload("res://scenes/combat/paper_cutout.gdshader")
-		sprite.material = cutout
 	avatar.add_child(sprite)
 	return sprite
 
@@ -46,11 +44,8 @@ static func attach(picture: TextureRect, action: String, use_roster := false) ->
 	if previous:
 		picture.remove_child(previous)
 		previous.queue_free()
-	if action in ["pedra", "papel", "tesoura"]:
-		picture.texture = load("res://assets/combat/%s.svg" % action)
-		return
-	if use_roster and GameData.combat_fighter >= 0:
-		picture.texture = load(preload("res://scenes/combat/card_theme.gd").texture_path(action))
+	if CARD_THEME.is_classic(action) or not use_roster or GameData.combat_fighter >= 0:
+		picture.texture = load(CARD_THEME.texture_path(action))
 		return
 	var viewport := SubViewport.new()
 	viewport.name = "AvatarViewport"

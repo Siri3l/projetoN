@@ -66,7 +66,7 @@ func _ready() -> void:
 	UISounds.connect_buttons(self)
 
 func _fighter_key(index: int) -> String:
-	return "COMBAT_CUSTOM_FIGHTER" if index < 0 else ROSTER.ENEMIES[index].name
+	return "COMBAT_CUSTOM_FIGHTER" if index < 0 else ROSTER.entry(index, GameData.combat_style).name
 
 func _preview(index: int) -> void:
 	fighter_name.text = _fighter_key(index)

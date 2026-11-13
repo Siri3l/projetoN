@@ -89,6 +89,7 @@ func run() -> void:
 	require(current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss must open the awards screen")
 	var awards = current_scene.get_node("CombatAwards")
 	require(await wait_until(func(): return awards.finished), "Medal animation must finish")
+	require(current_scene.has_node("ArcadeBoard"), "Beating the final boss must offer a score")
 	require(awards.medal.visible and not awards.flying_medal.visible, "Medal must attach to the winner after its presentation")
 	require(awards.defeated_characters.size() == 8, "All defeated characters must appear with their normal SVGs behind the medalist")
 	data.record_combat_victory("lion_king")

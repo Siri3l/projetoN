@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxd2fwnt6ra74"
-path="res://.godot/imported/hat_01.svg-f71a86c669dca24705df92e2769946e8.ctex"
+uid="uid://ciy27nd24bg20"
+path="res://.godot/imported/galinha_wing.svg-758136ab9de2de20de55b3f79895cad2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://character/accessories/hat_01.svg"
-dest_files=["res://.godot/imported/hat_01.svg-f71a86c669dca24705df92e2769946e8.ctex"]
+source_file="res://assets/enemies/animacao/galinha_wing.svg"
+dest_files=["res://.godot/imported/galinha_wing.svg-758136ab9de2de20de55b3f79895cad2.ctex"]
 
 [params]
 

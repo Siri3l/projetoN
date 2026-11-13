@@ -105,7 +105,8 @@ func run() -> void:
 	var boss = await open("res://scenes/combate_minigame.tscn")
 	await until_ready(boss)
 	require(boss.presentation.enemy.texture.resource_path.ends_with("lion_king.svg"), "The final boss must use the crowned lion artwork")
-	require(boss.get_node("Arena/EnemyArea/EnemyName").text == tr("COMBAT_ENEMY_LION_KING"), "Final boss name must match the lion king")
+	var boss_name: Label = boss.get_node("Arena/EnemyArea/EnemyName")
+	require(boss_name.tr(boss_name.text) == tr("COMBAT_ENEMY_LION_KING"), "Final boss name must match the lion king")
 	await snapshot("lion_king")
 	for locale in ["pt_BR", "en", "es", "fr"]:
 		TranslationServer.set_locale(locale)

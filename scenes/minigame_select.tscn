@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bwqm46lctj5m5"]
 
 [ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
-[ext_resource type="Texture2D" uid="uid://b7pq8kxqoc38e" path="res://assets/icons/GINASTICA.png" id="2_s2cye"]
-[ext_resource type="Texture2D" uid="uid://dv86uas528at" path="res://assets/icons/LUTA.png" id="3_7pgo1"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigame_gymnastics.svg" id="2_s2cye"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigame_combat.svg" id="3_7pgo1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncchc"]
-bg_color = Color(0.33333334, 0.78039217, 0.6901961, 1)
+bg_color = Color(0.85, 0.94, 0.9, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -17,7 +17,7 @@ corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6c5d"]
-bg_color = Color(0.6627451, 0.6039216, 0.96862745, 1)
+bg_color = Color(0.92, 0.88, 0.98, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -68,7 +68,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.188, 0.275, 0.353, 1)
 theme_override_font_sizes/font_size = 48
 text = "KEY_CHOOSE"
 horizontal_alignment = 1
@@ -109,7 +109,7 @@ mouse_filter = 2
 [node name="Label" type="Label" parent="MainLayout/GamesContainer/GinasticaButton/VBoxContainer" unique_id=1076535345]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.188, 0.275, 0.353, 1)
 theme_override_font_sizes/font_size = 30
 text = "KEY_GYMNASTICS"
 horizontal_alignment = 1
@@ -143,7 +143,7 @@ mouse_filter = 2
 [node name="Label" type="Label" parent="MainLayout/GamesContainer/CombateButton/VBoxContainer" unique_id=1002669579]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.188, 0.275, 0.353, 1)
 theme_override_font_sizes/font_size = 30
 text = "KEY_COMBAT"
 horizontal_alignment = 1

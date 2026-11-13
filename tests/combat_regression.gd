@@ -185,7 +185,7 @@ func run_checks() -> void:
 	await process_frame
 	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss did not open the victory screen")
 	Engine.time_scale = 1.0
-	await create_timer(.45).timeout
+	require(await until(func(): return current_scene.get_node("CombatAwards").finished), "Victory presentation did not finish before replay")
 	await snapshot("combat_final_victory")
 	if current_scene.has_node("ReplayButton"):
 		current_scene.get_node("ReplayButton").pressed.emit()
@@ -203,17 +203,32 @@ func run_checks() -> void:
 	await create_timer(.45).timeout
 	await snapshot("combat_final_defeat")
 	require(current_scene.has_node("RetryButton"), "Defeat lost its retry control")
+	var history = root.get_node("ArcadeHistory")
+	require(history.pending.is_empty() and not current_scene.has_node("ArcadeBoard"), "Defeat must wait for the exit decision")
 	current_scene.get_node("RetryButton").pressed.emit()
 	await process_frame
 	await process_frame
 	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combate_minigame.tscn", "Retry did not reopen combat")
 	var exit_test = current_scene
 	await ready(exit_test)
+	await play_round(exit_test, "chute")
 	exit_test.choose_action("soco")
 	exit_test.get_node("TopBar/BackButton").pressed.emit()
 	await process_frame
 	await process_frame
 	require(current_scene != null and current_scene.scene_file_path == "res://menu/main_menu.tscn", "Leaving during a clash failed")
+	require(history.pending.is_empty() and not current_scene.has_node("ArcadeBoard"), "Leaving a fight must not offer a score, even after a completed round")
+	defeat = await open_enemy(0)
+	await ready(defeat)
+	defeat.player_health = 1
+	Engine.time_scale = 20.0
+	defeat.choose_action("agarre")
+	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combate_defeat_screen.tscn"), "Second defeat screen did not open")
+	current_scene.get_node("MenuButton").pressed.emit()
+	await process_frame
+	await process_frame
+	require(current_scene.scene_file_path == "res://menu/main_menu.tscn" and current_scene.has_node("ArcadeBoard"), "Exiting from defeat must offer the score at the main menu")
+	Engine.time_scale = 1.0
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)
 	root.get_node("BackgroundMusic")._exit_tree()

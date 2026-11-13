@@ -87,10 +87,9 @@ func _build_enemy_cards() -> void:
 		card.scale = Vector2(.75, .75)
 		card.position = Vector2(1140 - options.size() * 132 - (options.size() - 1) * 8 + i * 140, 432)
 		card.caption.add_theme_font_size_override("font_size", 24)
-		var enemy_style = card.box(Color("#ffe1e1"), Color("#c83142"), 7)
+		var enemy_style = card.box(card.accent.lightened(.65), Color("#c83142"), 5)
 		for state in ["normal", "disabled"]:
 			card.add_theme_stylebox_override(state, enemy_style)
-		card.caption.add_theme_color_override("font_color", Color("#9f2435"))
 		enemy_cards.append(card)
 
 func _stage_changed(stage: String) -> void:

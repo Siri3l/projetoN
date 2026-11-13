@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cctn5g2ycyc5r"
-path="res://.godot/imported/hat_02.svg-763a4c161cf9d62328fe86c2ba640990.ctex"
+uid="uid://c3dxrkinu2xnd"
+path="res://.godot/imported/gosma.svg-fa99f30fb05e41b052871e08734d66f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://character/accessories/hat_02.svg"
-dest_files=["res://.godot/imported/hat_02.svg-763a4c161cf9d62328fe86c2ba640990.ctex"]
+source_file="res://assets/enemies/gosma.svg"
+dest_files=["res://.godot/imported/gosma.svg-fa99f30fb05e41b052871e08734d66f4.ctex"]
 
 [params]
 

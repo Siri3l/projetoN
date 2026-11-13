@@ -31,7 +31,7 @@ func build(screen: Control, _won: bool) -> void:
 	var active: Array[int] = roster.active_indices()
 	var beaten := 0
 	for index in active:
-		if roster.ENEMIES[index].id in GameData.combat_defeated_ids:
+		if roster.entry(index, GameData.combat_style).id in GameData.combat_defeated_ids:
 			beaten += 1
 	score.text = tr("COMBAT_PROGRESS_FEEDBACK") % [beaten, active.size()]
 	score.add_theme_font_size_override("font_size", 28)
