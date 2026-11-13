@@ -24,7 +24,8 @@ func run() -> void:
 	root.content_scale_size = Vector2i(1152, 720)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-	DirAccess.make_dir_recursive_absolute("res://tmp/review")
+	if capture:
+		DirAccess.make_dir_recursive_absolute("res://tmp/review")
 	TranslationServer.set_locale("pt_BR")
 	change_scene_to_file("res://character/character_creator.tscn")
 	await process_frame

@@ -30,7 +30,8 @@ func run() -> void:
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	root.size = Vector2i(1152, 720)
 	TranslationServer.set_locale("pt_BR")
-	DirAccess.make_dir_recursive_absolute("res://tmp/review")
+	if capture:
+		DirAccess.make_dir_recursive_absolute("res://tmp/review")
 	var access = root.get_node("Accessibility")
 	var reduced: bool = access.options.reduced_motion
 	access.update_option("reduced_motion", false)
