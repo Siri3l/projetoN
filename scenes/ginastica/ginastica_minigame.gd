@@ -1,5 +1,7 @@
 extends Control
 
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+
 var sequence: Array[String] = []
 var endless_mode := false
 var challenge_levels := [
@@ -18,82 +20,82 @@ signal phase_changed(next_phase: int)
 var presentation: Control
 var judges: Control
 var replay_button: Button
+var lesson: Control
+var lesson_picture: TextureRect
+var lesson_name: Label
 
 var movements := {
 "cambalhota": {
 	"name": "MOVEMENT_CAMBALHOTA",
 	"emoji": "🤸",
 	"audio": "res://audio/professora/pt_BR/cambalhota.wav",
-	"image": "res://character/movimentos/cambalhota.jpg"
+	"image": "res://assets/gymnastics/movements/cambalhota.jpg"
 },
 
 	"estrela": {
 		"name": "MOVEMENT_ESTRELA",
 		"emoji": "⭐",
 		"audio": "res://audio/professora/pt_BR/estrela.wav",
-		"image": "res://character/movimentos/estrelinha.png"
+		"image": "res://assets/gymnastics/movements/estrelinha.png"
 	},
 
 	"equilibrio": {
 		"name": "MOVEMENT_EQUILIBRIO",
 		"emoji": "🧍",
 		"audio": "res://audio/professora/pt_BR/equilibrio.wav",
-		"image": "res://character/movimentos/equilibrio.png"
+		"image": "res://assets/gymnastics/movements/equilibrio.png"
 	},
 
 	"giro": {
 		"name": "MOVEMENT_GIRO",
 		"emoji": "🔄",
 		"audio": "res://audio/professora/pt_BR/giro.wav",
-		"image": "res://character/movimentos/giro.png"
+		"image": "res://assets/gymnastics/movements/giro.png"
 	},
 
 	"salto_dois_pes": {
 		"name": "MOVEMENT_SALTO_DOIS_PES",
 		"emoji": "🦘",
 		"audio": "res://audio/professora/pt_BR/salto_dois_pes.wav",
-		"image": "res://character/movimentos/doispe.jpeg"
+		"image": "res://assets/gymnastics/movements/doispe.jpeg"
 	},
 
 	"salto_um_pe": {
 		"name": "MOVEMENT_SALTO_UM_PE",
 		"emoji": "🦶",
 		"audio": "res://audio/professora/pt_BR/salto_um_pe.wav",
-		"image": "res://character/movimentos/saltoumpe.jpg"
+		"image": "res://assets/gymnastics/movements/saltoumpe.jpg"
 	},
 
 	"ponte": {
 		"name": "MOVEMENT_PONTE",
 		"emoji": "🌉",
 		"audio": "res://audio/professora/pt_BR/ponte.wav",
-		"image": "res://character/movimentos/ponte.png"
+		"image": "res://assets/gymnastics/movements/ponte.png"
 	},
 
 	"parada_tres_apoios": {
 		"name": "MOVEMENT_PARADA_TRES_APOIOS",
 		"emoji": "🙃",
 		"audio": "res://audio/professora/pt_BR/parada_tres_apoios.wav",
-		"image": "res://character/movimentos/paratresapoio.png"
+		"image": "res://assets/gymnastics/movements/paratresapoio.png"
 	},
 
 	"rolamento_lateral": {
 		"name": "MOVEMENT_ROLAMENTO_LATERAL",
 		"emoji": "🌀",
 		"audio": "res://audio/professora/pt_BR/rolamento_lateral.wav",
-		"image": "res://character/movimentos/rolamentolateral.png"
+		"image": "res://assets/gymnastics/movements/rolamentolateral.png"
 	},
 
 	"corrida_salto": {
 		"name": "MOVEMENT_CORRIDA_SALTO",
 		"emoji": "🏃",
 		"audio": "res://audio/professora/pt_BR/corrida_salto.wav",
-		"image": "res://character/movimentos/corrida_salto.png"
+		"image": "res://assets/gymnastics/movements/corrida_salto.png"
 	}
 }
 
-@export var max_offset: Vector2
-@export var smoothing: float = 2.0
-@onready var parallax = $Parallax
 var card_scene = preload("res://scenes/ginastica/card.tscn")
 var sandbox_mode := false
 var sandbox_athlete: Node2D
@@ -102,7 +104,6 @@ var sandbox_picture: TextureRect
 var sandbox_played_movements: Array[String] = []
 var instruction: Label
 var hand_hint: Label
-var round_label: Label
 var heading: Label
 var wrong_attempts := 0
 var _moving_card := false
@@ -122,14 +123,29 @@ func _ready() -> void:
 	add_child(movement_voice)
 	var environment = preload("res://scenes/ginastica/gym_environment.gd").new()
 	add_child(environment)
-	move_child(environment, 1)
-	$BG.hide()
+	move_child(environment, 0)
 	Accessibility.changed.connect(_apply_gym_accessibility)
 	_apply_gym_accessibility()
-	heading = _text("KEY_GYMNASTICS", Vector2(276, 8), Vector2(600, 46), 34)
+	heading = _text("KEY_GYMNASTICS", Vector2(148, 25), Vector2(152, 46), 26)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	round_label = _text("", Vector2(32, 196), Vector2(1088, 38), 24)
-	round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lesson = Control.new()
+	lesson.name = "MovementLesson"
+	add_child(lesson)
+	lesson.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lesson.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lesson_picture = TextureRect.new()
+	lesson_picture.name = "MovementPicture"
+	lesson_picture.position = Vector2(376, 154)
+	lesson_picture.size = Vector2(400, 340)
+	lesson_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	lesson_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	lesson_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lesson.add_child(lesson_picture)
+	lesson_name = _text("", Vector2(300, 12), Vector2(552, 72), 40)
+	lesson_name.name = "MovementName"
+	lesson_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lesson_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lesson_name.reparent(lesson)
 	instruction = _text("GYM_CLICK_DRAG", Vector2(284, 658), Vector2(580, 56), 22)
 	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hand_hint = _text("GYM_HAND", Vector2(24, 424), Vector2(1104, 28), 22)
@@ -141,19 +157,21 @@ func _ready() -> void:
 	$BackButton.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	$BackButton.position = Vector2(16, 652)
 	$BackButton.z_index = 25
-	preload("res://menu/menu_look.gd").close_button($BackButton, "GYM_BACK_OPTIONS")
-	for control in [$Timeline, $Timeline/HBoxContainer, $Timeline/Hand, $Professora/DialogPanel/TitleLabel, $Professora/DialogPanel/MovementContainer]:
+	preload("res://scenes/menu/menu_look.gd").close_button($BackButton, "GYM_BACK_OPTIONS")
+	for control in [$Timeline, $Timeline/HBoxContainer, $Timeline/Hand]:
 		control.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_ensure_slots()
 	replay_button = Button.new()
-	replay_button.text = "GYM_REPEAT"
+	replay_button.name = "RepeatLesson"
+	replay_button.tooltip_text = "GYM_REPEAT"
 	replay_button.icon = load("res://assets/ui/replay.svg")
 	replay_button.expand_icon = true
-	replay_button.add_theme_constant_override("icon_max_width", 34)
-	replay_button.position = Vector2(880, 660)
-	replay_button.size = Vector2(248, 48)
-	replay_button.add_theme_font_override("font", Accessibility.interface_font)
-	replay_button.add_theme_font_size_override("font_size", 22)
+	replay_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	replay_button.add_theme_constant_override("icon_max_width", 104)
+	replay_button.position = Vector2(968, 24)
+	replay_button.size = Vector2(144, 144)
+	replay_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	preload("res://scenes/menu/menu_look.gd").button(replay_button, Color("#f5c75b"), 72)
 	replay_button.pressed.connect(_repeat_lesson)
 	add_child(replay_button)
 	presentation = preload("res://scenes/ginastica/gym_presentation.gd").new()
@@ -198,12 +216,7 @@ func _ensure_slots() -> void:
 		row.add_child(slot)
 	for i in range(row.get_child_count()):
 		var slot = row.get_child(i)
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#e8f4ef")
-		style.border_color = Color("#1e5c6c")
-		style.set_border_width_all(3)
-		style.set_corner_radius_all(14)
-		slot.add_theme_stylebox_override("panel", style)
+		slot.add_theme_stylebox_override("panel", SVG_STYLE.new(Color("#e8f4ef"), Color("#1e5c6c"), 3, 14))
 		var number := Label.new()
 		number.name = "Number"
 		number.text = str(i + 1)
@@ -224,28 +237,12 @@ func _hand_card_size() -> Vector2:
 
 func _layout_board() -> void:
 	var dense := _dense()
-	$Professora.position = Vector2(0, 36)
-	$Professora/CharacterPanel.scale = Vector2.ONE * (.48 if dense else .72)
-	var dialog = $Professora/DialogPanel
-	dialog.position = Vector2(150 if dense else 224, 20 if dense else 24)
-	dialog.size = Vector2(978 if dense else 904, 100 if dense else 156)
-	$Professora/DialogPanel/TitleLabel.position = Vector2(16, 4)
-	$Professora/DialogPanel/TitleLabel.size = Vector2(dialog.size.x - 32, 38)
-	$Professora/DialogPanel/TitleLabel.add_theme_font_override("font", Accessibility.interface_font)
-	$Professora/DialogPanel/TitleLabel.add_theme_font_size_override("font_size", 24)
-	$Professora/DialogPanel/MovementContainer.position = Vector2(16, 44)
-	$Professora/DialogPanel/MovementContainer.size = Vector2(dialog.size.x - 32, dialog.size.y - 52)
-	$Timeline.position = Vector2(24, 188 if dense else 252)
-	$Timeline.size = Vector2(1104, 468 if dense else 407)
-	$Timeline/HBoxContainer.size = Vector2(1104, 216 if dense else 170)
-	$Timeline/Hand.position = Vector2(0, 252 if dense else 200)
+	$Timeline.position = Vector2(24, 180 if dense else 198)
+	$Timeline.size = Vector2(1104, 468 if dense else 451)
+	$Timeline/HBoxContainer.size = Vector2(1104, 216 if dense else 207)
+	$Timeline/Hand.position = Vector2(0, 252 if dense else 244)
 	$Timeline/Hand.size = Vector2(1104, 216 if dense else 207)
 	hand_hint.position.y = 408 if dense else 424
-	round_label.position.y = 158 if dense else 220
-	round_label.size.y = 28
-	round_label.text = "●  %d" % challenge_levels[current_level]
-	if endless_mode:
-		round_label.text += "  ·  ∞"
 
 func generate_new_sequence() -> void:
 	_set_phase(Phase.TEACHING)
@@ -263,28 +260,20 @@ func generate_new_sequence() -> void:
 	await reveal_hand()
 	_set_phase(Phase.ARRANGING)
 	clear_movement_display()
-	$Professora/DialogPanel.size.y = 62
-	$Professora/DialogPanel/TitleLabel.text = "GYM_CLICK_DRAG"
+	lesson.hide()
+	$Timeline.show()
+	$CardLayer.show()
 	Accessibility.announce("GYM_CLICK_DRAG")
 	if $Timeline/Hand.get_child_count() > 0:
 		$Timeline/Hand.get_child(0).grab_focus()
 
 func show_sequence() -> void:
 	clear_movement_display()
-	$Professora/DialogPanel/TitleLabel.text = "GYM_INTRO_COMBINATION"
-	Accessibility.announce("GYM_INTRO_COMBINATION")
-	await get_tree().create_timer(.8).timeout
+	$Timeline.hide()
+	$CardLayer.hide()
+	lesson.show()
 	for i in range(sequence.size()):
-		$Professora/DialogPanel/TitleLabel.text = "%d / %d" % [i + 1, sequence.size()]
 		await add_movement_display(sequence[i])
-
-func _process(delta: float) -> void:
-	if Accessibility.options.reduced_motion:
-		parallax.position = Vector2.ZERO
-		return
-	var center: Vector2 = get_viewport_rect().size / 2.0
-	var offset: Vector2 = (get_global_mouse_position() - center) / center
-	parallax.position = parallax.position.lerp(-max_offset * offset, minf(1.0, smoothing * delta))
 
 func organize_hand() -> void:
 	var available: Array = []
@@ -297,7 +286,7 @@ func organize_hand() -> void:
 	var card_size := _hand_card_size()
 	var gap := 12.0 if _dense() else 16.0
 	for i in range(available.size()):
-		var row := i / columns
+		var row := int(i / float(columns))
 		var row_count: int = mini(columns, available.size() - row * columns)
 		var width: float = row_count * card_size.x + (row_count - 1) * gap
 		var card = available[i]
@@ -330,8 +319,6 @@ func check_sequence() -> void:
 	if first_wrong != -1:
 		wrong_attempts += 1
 		arcade_errors += 1
-		$Professora/DialogPanel.hide()
-		round_label.hide()
 		judges.give_hint(first_wrong, wrong_attempts, movements[sequence[first_wrong]])
 		instruction.text = "GYM_CARD_RETURN"
 		Accessibility.announce("GYM_CARD_RETURN")
@@ -339,7 +326,6 @@ func check_sequence() -> void:
 		return
 	judges.dismiss()
 	Accessibility.announce("GYM_SEQUENCE_CORRECT")
-	$Professora/DialogPanel/TitleLabel.text = "GYM_SEQUENCE_CORRECT"
 	await get_tree().create_timer(.85).timeout
 	_set_phase(Phase.PERFORMING)
 	_set_editing_visible(false)
@@ -362,11 +348,12 @@ func check_sequence() -> void:
 		_queue_arcade_result()
 		get_tree().change_scene_to_file("res://scenes/ginastica/awards.tscn")
 
-func _set_phase(next_phase: int) -> void:
+func _set_phase(next_phase: Phase) -> void:
 	phase = next_phase
 	can_play = phase == Phase.ARRANGING
 	if is_instance_valid(replay_button):
 		replay_button.disabled = not can_play
+		replay_button.visible = can_play and not sandbox_mode
 	phase_changed.emit(phase)
 
 func _repeat_lesson() -> void:
@@ -377,22 +364,20 @@ func _repeat_lesson() -> void:
 	_layout_board()
 	await show_sequence()
 	clear_movement_display()
-	$Professora/DialogPanel.size.y = 62
-	$Professora/DialogPanel/TitleLabel.text = "GYM_CLICK_DRAG"
+	lesson.hide()
+	$Timeline.show()
+	$CardLayer.show()
 	_set_phase(Phase.ARRANGING)
 	replay_button.grab_focus()
 
 func _set_editing_visible(enabled: bool) -> void:
-	for node in [$Professora, $Timeline, $CardLayer, replay_button, instruction, hand_hint, round_label, heading]:
+	for node in [$Timeline, $CardLayer, replay_button, instruction, hand_hint, heading]:
 		node.visible = enabled
 	instruction.hide()
 	hand_hint.hide()
 
 func _dismiss_hint() -> void:
 	judges.dismiss()
-	$Professora/DialogPanel.show()
-	if not sandbox_mode:
-		round_label.show()
 	instruction.text = "GYM_CLICK_DRAG"
 
 func select_card(card) -> void:
@@ -432,10 +417,6 @@ func place_card_in_slot(card, slot) -> void:
 	card.locked = true
 	card.tooltip_text = tr(card.movement_name.text) + ". " + tr("GYM_CARD_RETURN")
 	card.reparent($CardLayer, true)
-	card.custom_minimum_size = slot.size
-	card.size = slot.size
-	card.setup_card_contents()
-	card.reset_shadow()
 	card.scale = Vector2.ONE
 	card.rotation = 0
 	card.z_index = 10
@@ -452,30 +433,15 @@ func clear_slots() -> void:
 		slot.remove_card()
 
 func clear_movement_display() -> void:
-	var container = $Professora/DialogPanel/MovementContainer
-	for child in container.get_children():
-		container.remove_child(child)
-		child.queue_free()
+	lesson_picture.texture = null
+	lesson_name.text = ""
 
 func add_movement_display(movement_id: String) -> void:
 	clear_movement_display()
 	var movement: Dictionary = movements[movement_id]
 	var voice_duration := _speak_movement(movement_id)
-	var image := TextureRect.new()
-	image.custom_minimum_size = Vector2(100, 48) if _dense() else Vector2(160, 92)
-	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	image.texture = load(str(movement.image))
-	$Professora/DialogPanel/MovementContainer.add_child(image)
-	var label := Label.new()
-	label.text = str(movement.name)
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_override("font", Accessibility.interface_font)
-	label.add_theme_font_size_override("font_size", 28)
-	label.add_theme_color_override("font_color", Color("#193d50"))
-	$Professora/DialogPanel/MovementContainer.add_child(label)
+	lesson_picture.texture = load(str(movement.image))
+	lesson_name.text = str(movement.name)
 	var reading_time := 5.0 if Accessibility.options.slow_teaching else 3.6
 	await get_tree().create_timer(maxf(reading_time, voice_duration + 0.8)).timeout
 
@@ -532,30 +498,29 @@ func setup_slots() -> void:
 	_layout_board()
 	var amount: int = challenge_levels[current_level]
 	var columns: int = 5 if _dense() else amount
-	var card_size := Vector2(214.4, 104) if _dense() else Vector2(150, 170)
-	var gap := 8.0 if _dense() else 16.0
+	var card_size := _hand_card_size()
+	var gap := 12.0 if _dense() else 16.0
 	var width: float = columns * card_size.x + (columns - 1) * gap
 	for i in range($Timeline/HBoxContainer.get_child_count()):
 		var slot = $Timeline/HBoxContainer.get_child(i)
 		slot.visible = i < amount
 		slot.custom_minimum_size = card_size
 		slot.size = card_size
-		slot.position = Vector2((1104 - width) / 2.0 + (i % columns) * (card_size.x + gap), (i / columns) * (card_size.y + gap))
+		slot.position = Vector2((1104 - width) / 2.0 + (i % columns) * (card_size.x + gap), int(i / float(columns)) * (card_size.y + 8))
 
 func _start_sandbox() -> void:
 	heading.text = "GYM_SANDBOX_TITLE"
 	instruction.text = "GYM_SANDBOX_HINT"
-	$Professora.hide()
+	lesson.hide()
 	$Timeline/HBoxContainer.hide()
 	replay_button.hide()
-	round_label.hide()
 	$Timeline.position = Vector2(24, 432)
 	$Timeline.size = Vector2(1104, 216)
 	$Timeline/Hand.position = Vector2.ZERO
 	$Timeline/Hand.size = Vector2(1104, 216)
 	hand_hint.position.y = 400
 	hand_hint.text = "GYM_SANDBOX_HINT"
-	sandbox_athlete = preload("res://character/player.tscn").instantiate()
+	sandbox_athlete = preload("res://scenes/character/player.tscn").instantiate()
 	add_child(sandbox_athlete)
 	sandbox_athlete.position = Vector2(496, 166)
 	sandbox_athlete.scale = Vector2(.30, .30)
@@ -601,7 +566,7 @@ func _queue_arcade_result() -> void:
 	if sandbox_mode or endless_mode or (arcade_sequences == 0 and arcade_errors == 0):
 		return
 	var elapsed_ms := Time.get_ticks_msec() - arcade_started
-	var points := arcade_moves * 100 + arcade_sequences * 200 - arcade_errors * 40 - elapsed_ms / 1000
+	var points := arcade_moves * 100 + arcade_sequences * 200 - arcade_errors * 40 - int(elapsed_ms / 1000.0)
 	ArcadeHistory.finish("gym_normal", points, elapsed_ms)
 
 func _on_back_button_pressed() -> void:

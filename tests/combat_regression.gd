@@ -216,7 +216,7 @@ func run_checks() -> void:
 	exit_test.get_node("TopBar/BackButton").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene != null and current_scene.scene_file_path == "res://menu/main_menu.tscn", "Leaving during a clash failed")
+	require(current_scene != null and current_scene.scene_file_path == "res://scenes/menu/main_menu.tscn", "Leaving during a clash failed")
 	require(history.pending.is_empty() and not current_scene.has_node("ArcadeBoard"), "Leaving a fight must not offer a score, even after a completed round")
 	defeat = await open_enemy(0)
 	await ready(defeat)
@@ -227,7 +227,7 @@ func run_checks() -> void:
 	current_scene.get_node("MenuButton").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene.scene_file_path == "res://menu/main_menu.tscn" and current_scene.has_node("ArcadeBoard"), "Exiting from defeat must offer the score at the main menu")
+	require(current_scene.scene_file_path == "res://scenes/menu/main_menu.tscn" and current_scene.has_node("ArcadeBoard"), "Exiting from defeat must offer the score at the main menu")
 	Engine.time_scale = 1.0
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)

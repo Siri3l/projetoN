@@ -1,7 +1,7 @@
 extends Node2D
 class_name CombatEnemyMotion
 
-const PARTS := "res://assets/enemies/animacao/"
+const PARTS := "res://assets/combat/enemies/animacao/"
 const SUPPORTED := ["snake", "jellyfish", "dinosaur", "rato", "gosma", "galinha", "capoeirista"]
 const FACES_RIGHT := ["snake", "dinosaur", "galinha"]
 
@@ -68,22 +68,22 @@ func _sprite(texture: Texture2D, parent: Node2D) -> Sprite2D:
 	return sprite
 
 
-func _part(name: String) -> Sprite2D:
-	return _sprite(load(PARTS + kind + "_" + name + ".svg"), art)
+func _part(part_name: String) -> Sprite2D:
+	return _sprite(load(PARTS + kind + "_" + part_name + ".svg"), art)
 
 
-func _joint(name: String, anchor: Vector2) -> void:
+func _joint(part_name: String, anchor: Vector2) -> void:
 	var pivot := Node2D.new()
 	pivot.position = anchor - portrait.get_size() * 0.5
 	art.add_child(pivot)
-	var part := _sprite(load(PARTS + kind + "_" + name + ".svg"), pivot)
+	var part := _sprite(load(PARTS + kind + "_" + part_name + ".svg"), pivot)
 	part.position = -pivot.position
 	joints.append(pivot)
 
 
 func _mount_wave(sprite: Sprite2D) -> void:
 	wave = ShaderMaterial.new()
-	wave.shader = preload("res://scenes/combat/enemy_wave.gdshader")
+	wave.shader = preload("res://assets/combat/effects/enemy_wave.gdshader")
 	wave.set_shader_parameter("tentacles", kind == "jellyfish")
 	sprite.material = wave
 

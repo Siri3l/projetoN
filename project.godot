@@ -15,15 +15,16 @@ run/main_scene="res://scenes/intro/intro_ndc.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="res://assets/branding/icon.svg"
 
 [audio]
 
+buses/default_bus_layout="res://audio/default_bus_layout.tres"
 general/text_to_speech=true
 
 [autoload]
 
-CharacterData="*res://character/character_data.gd"
+CharacterData="*res://scenes/character/character_data.gd"
 GameData="*res://scripts/core/GameData.gd"
 ArcadeHistory="*res://scripts/core/arcade_history.gd"
 UISounds="*res://scripts/ui_sounds.gd"

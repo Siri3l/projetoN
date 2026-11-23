@@ -1,39 +1,24 @@
 [gd_scene format=3 uid="uid://bwqm46lctj5m5"]
 
+[ext_resource type="Script" path="res://scripts/svg_style.gd" id="svg_style"]
+[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
 [ext_resource type="Texture2D" path="res://assets/ui/minigame_gymnastics.svg" id="2_s2cye"]
 [ext_resource type="Texture2D" path="res://assets/ui/minigame_combat.svg" id="3_7pgo1"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncchc"]
-bg_color = Color(0.85, 0.94, 0.9, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
+[sub_resource type="StyleBox" id="StyleBoxSvg_ncchc"]
+script = ExtResource("svg_style")
+fill_color = Color(0.85, 0.94, 0.9, 1)
+border_color = Color(0.2039, 0.2667, 0.3569, 1)
+radius = 24
+border_width = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6c5d"]
-bg_color = Color(0.92, 0.88, 0.98, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.20392157, 0.26666668, 0.35686275, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pgo1"]
-bg_color = Color(1, 0.5019608, 0.43137255, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBox" id="StyleBoxSvg_l6c5d"]
+script = ExtResource("svg_style")
+fill_color = Color(0.92, 0.88, 0.98, 1)
+border_color = Color(0.2039, 0.2667, 0.3569, 1)
+radius = 24
+border_width = 4
 
 [node name="MinigameSelect" type="Control" unique_id=919400678]
 layout_mode = 3
@@ -44,14 +29,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hpxve")
 
-[node name="Background" type="ColorRect" parent="." unique_id=550898415]
+[node name="Background" type="TextureRect" parent="." unique_id=550898415]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 0.9607843, 0.8745098, 1)
+mouse_filter = 2
+texture = ExtResource("solid_svg")
+expand_mode = 1
+self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 
 [node name="MainLayout" type="VBoxContainer" parent="." unique_id=40055371]
 layout_mode = 1
@@ -84,7 +72,7 @@ mouse_filter = 2
 [node name="GinasticaButton" type="Button" parent="MainLayout/GamesContainer" unique_id=1904813321]
 custom_minimum_size = Vector2(420, 320)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_ncchc")
+theme_override_styles/normal = SubResource("StyleBoxSvg_ncchc")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/GamesContainer/GinasticaButton" unique_id=84512943]
 layout_mode = 1
@@ -118,7 +106,7 @@ mouse_filter = 2
 [node name="CombateButton" type="Button" parent="MainLayout/GamesContainer" unique_id=378466483]
 custom_minimum_size = Vector2(420, 320)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_l6c5d")
+theme_override_styles/normal = SubResource("StyleBoxSvg_l6c5d")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/GamesContainer/CombateButton" unique_id=1694196916]
 layout_mode = 1
@@ -154,7 +142,6 @@ custom_minimum_size = Vector2(180, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_7pgo1")
 text = "KEY_BACK"
 
 [connection signal="pressed" from="MainLayout/GamesContainer/GinasticaButton" to="." method="_on_ginastica_button_pressed"]

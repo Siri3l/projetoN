@@ -4,7 +4,7 @@ A escolha entre Jiu-jitsu e Capoeira mantém os cinco identificadores internos e
 
 A campanha tem oito adversários por modalidade. Água-viva usa soco, Cobra usa agarrar, Dinossauro e Gato Morcego usam chute, Rato usa agarrar e Gosma usa esquiva. Na sétima luta, a Galinha usa soco no Jiu-jitsu e o Capoeirista usa chute na Capoeira. O Grande Rei Leão sorteia dois dos três golpes clássicos por luta.
 
-O elenco e os golpes fixos ficam em `scenes/combat/enemy_roster.gd`. Ao editar o desenho de um inimigo com partes móveis, atualize o retrato em `assets/enemies/` e as camadas correspondentes em `assets/enemies/animacao/`. Use as mesmas dimensões e o mesmo `viewBox` em todas as camadas. Os pontos de rotação são medidos a partir do canto superior esquerdo do SVG e ficam em `scenes/combat/enemy_motion.gd`.
+O elenco e os golpes fixos ficam em `scenes/combat/enemy_roster.gd`. Ao editar o desenho de um inimigo com partes móveis, atualize o retrato em `assets/combat/enemies/` e as camadas correspondentes em `assets/combat/enemies/animacao/`. Use as mesmas dimensões e o mesmo `viewBox` em todas as camadas. Os pontos de rotação são medidos a partir do canto superior esquerdo do SVG e ficam em `scenes/combat/enemy_motion.gd`.
 
 À direita, abaixo do inimigo, aparece sua única cartinha de golpe. As duas cartas vermelhas do chefe indicam o par disponível durante a luta. O Morcego mantém o embaralhamento e a inversão dos resultados.
 

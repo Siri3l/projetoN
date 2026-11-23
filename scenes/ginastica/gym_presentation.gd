@@ -1,9 +1,9 @@
 extends Control
 
-const SHAPES = preload("res://scripts/ui_shapes.gd")
+const ART := preload("res://scripts/svg_art.gd")
 
 signal movement_presented(movement_id: String)
-const PLAYER_SCENE := preload("res://character/player.tscn")
+const PLAYER_SCENE := preload("res://scenes/character/player.tscn")
 var athlete: Node2D
 var movement_label: Label
 var progress_label: Label
@@ -13,7 +13,8 @@ var played_movements: Array[String] = []
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var local_theme: Theme = preload("res://tema_principal.tres").duplicate()
+	ART.place(self, preload("res://assets/environments/gymnastics/performance_floor.svg"), Rect2(0, 0, 1152, 720))
+	var local_theme: Theme = preload("res://assets/ui/theme/interface.tres").duplicate()
 	local_theme.default_font_size = 28
 	local_theme.set_color("font_color", "Label", Color("#26374b"))
 	theme = local_theme
@@ -41,21 +42,6 @@ func _ready() -> void:
 	athlete.scale = Vector2(.44, .44)
 	CharacterData.apply_to_player(athlete)
 	hide()
-
-
-func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(1152, 720)), Color("#f5eddd"))
-	draw_rect(Rect2(0, 135, 1152, 100), Color("#c9dfe5"))
-	for i in range(12):
-		draw_texture_rect(SHAPES.DISK, Rect2(36 + i * 96, 170, 24, 24), false, Color("#9dbfc9"))
-	var floor_points := PackedVector2Array([Vector2(240, 250), Vector2(912, 250), Vector2(1080, 650), Vector2(72, 650)])
-	draw_colored_polygon(floor_points, Color("#71bdb3"))
-	var outline := floor_points.duplicate()
-	outline.append(floor_points[0])
-	draw_polyline(outline, Color("#2d777d"), 8, true)
-	var inner := PackedVector2Array([Vector2(265, 275), Vector2(887, 275), Vector2(1030, 623), Vector2(122, 623), Vector2(265, 275)])
-	draw_polyline(inner, Color("#fff1cc"), 5, true)
-	draw_texture_rect(SHAPES.DISK, Rect2(476, 581, 200, 44), false, Color(0.1, .25, .3, .16))
 
 
 func present(sequence: Array[String], movements: Dictionary) -> void:

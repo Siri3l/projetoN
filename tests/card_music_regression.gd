@@ -45,6 +45,14 @@ func run() -> void:
 	require(card.movement_name.get_viewport() == card.content_viewport, "Text must be rendered into the same card surface")
 	require(card.card_texture.texture == card.content_viewport.get_texture(), "Perspective must use the composed card texture")
 	require(card.content_viewport.size == Vector2i((card.size * card.render_density).round()) and card.render_density >= 2, "Card surface must render above display resolution for sharp text")
+	var hand_size: Vector2 = card.size
+	var first_slot: Control = gym.get_node("Timeline/HBoxContainer").get_child(0)
+	require(first_slot.size == hand_size, "Slots and hand cards must have identical dimensions")
+	card.grab_focus()
+	card.show_feedback(false)
+	var feedback: Panel = card.get_node("ContentViewport/Contents/FeedbackBorder")
+	require(feedback.get_viewport() == card.content_viewport and card.focus_border.get_viewport() == card.content_viewport, "Feedback and keyboard focus must rotate with the composed card surface")
+	require(card.get_theme_stylebox("focus") is StyleBoxEmpty, "Card must not draw a second flat focus outline")
 	card.card_texture.material.set_shader_parameter("x_rot", 14.0)
 	card.card_texture.material.set_shader_parameter("y_rot", -12.0)
 	if "--capture" in OS.get_cmdline_user_args():
@@ -57,8 +65,11 @@ func run() -> void:
 		root.get_texture().get_image().save_png("res://tmp/review/card_tilt.png")
 	gym.select_card(card)
 	await create_timer(.35).timeout
+	require(card.size == hand_size and card.size == first_slot.size, "Placement must preserve the card size")
+	require(is_zero_approx(first_slot.self_modulate.a) and not first_slot.get_node("Number").visible, "Occupied slot must not leave a border or number behind the card")
 	require(card.content_viewport.size == Vector2i((card.size * card.render_density).round()), "Surface must resize when placing the card: %s / %s at %s" % [card.content_viewport.size, card.size, card.render_density])
 	card.remove_from_slot()
+	require(card.size == hand_size and first_slot.get_node("Number").visible and is_equal_approx(first_slot.self_modulate.a, 1.0), "Returning the card must restore the empty slot")
 	require(card.content_viewport.size == Vector2i((card.original_size * card.render_density).round()), "Surface must restore its hand dimensions")
 	access.options.reduced_motion = reduced
 	current_scene.queue_free()

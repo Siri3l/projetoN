@@ -19,7 +19,7 @@ func run() -> void:
 	root.add_child(stage)
 	var players: Array = []
 	for index in range(1, 11):
-		var player = load("res://character/player.tscn").instantiate()
+		var player = load("res://scenes/character/player.tscn").instantiate()
 		stage.add_child(player)
 		player.position = Vector2(48 + ((index - 1) % 4) * 300, 140 + ((index - 1) / 4) * 370)
 		player.scale = Vector2(.32, .32)

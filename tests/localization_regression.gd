@@ -74,7 +74,7 @@ func run() -> void:
 	access.update_option("large_text", true)
 	await snapshot("large")
 	access.update_option("large_text", original_large)
-	change_scene_to_file("res://menu/main_menu.tscn")
+	change_scene_to_file("res://scenes/menu/main_menu.tscn")
 	await process_frame
 	await process_frame
 	current_scene.language_buttons[1].pressed.emit()

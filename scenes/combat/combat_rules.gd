@@ -1,6 +1,6 @@
 extends RefCounted
 
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 const THEME = preload("res://scenes/combat/card_theme.gd")
 const CARD = preload("res://scenes/combat/action_card.gd")
 const WIDTH := 692
@@ -10,11 +10,13 @@ const ROW_HEIGHT := 101
 static func install(game: Control, top: HBoxContainer, back: Button) -> void:
 	var help := Button.new()
 	help.name = "CardRulesButton"
-	help.text = "?"
+	help.icon = preload("res://assets/ui/help.svg")
+	help.expand_icon = true
+	help.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	help.add_theme_constant_override("icon_max_width", 40)
 	help.tooltip_text = "COMBAT_CARD_RULES"
 	help.custom_minimum_size = Vector2(64, 64)
 	LOOK.button(help, Color("#fff0c9"), 32)
-	help.add_theme_font_size_override("font_size", 32)
 	top.add_child(help)
 	top.move_child(help, back.get_index())
 	help.pressed.connect(_open.bind(game, help))
@@ -62,7 +64,7 @@ static func _move(content: Control, action: String, position: Vector2) -> void:
 	var accent: Color = CARD.COLORS[action]
 	var frame := LOOK.box(accent.lightened(.65), 14)
 	frame.border_color = accent.darkened(.26)
-	frame.set_border_width_all(2)
+	frame.border_width = 2
 	tile.add_theme_stylebox_override("panel", frame)
 	content.add_child(tile)
 	var picture := TextureRect.new()

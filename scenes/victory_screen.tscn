@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://buryyum747ync"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://bsssaymhouj2m" path="res://scenes/victory_screen.gd" id="1_ujlt3"]
 
 [node name="VictoryScreen" type="Control" unique_id=2045584022]
@@ -9,13 +10,17 @@ script = ExtResource("1_ujlt3")
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Background" type="ColorRect" parent="." unique_id=1507778203]
+[node name="Background" type="TextureRect" parent="." unique_id=1507778203]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("solid_svg")
+expand_mode = 1
+self_modulate = Color(0.96, 0.93, 0.87, 1)
 
 [node name="CenterContainer" type="Control" parent="." unique_id=717891814]
 layout_mode = 1

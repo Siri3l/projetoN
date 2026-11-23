@@ -27,10 +27,10 @@ O tempo do recorde inclui demonstrações e pausas. Para acompanhar a aprendizag
 
 - **Movimentos, imagens e ritmo da ginástica** em [`scenes/ginastica/ginastica_minigame.gd`](scenes/ginastica/ginastica_minigame.gd).
 - **Adversários, regras e cartas do combate** em [`enemy_roster.gd`](scenes/combat/enemy_roster.gd), [`combate_minigame.gd`](scenes/combate_minigame.gd) e [`card_theme.gd`](scenes/combat/card_theme.gd).
-- **Aparência do personagem** em [`character/`](character/) e no [guia de vestuário](docs/VESTUARIO.md).
+- **Artes do personagem** em [`assets/characters/avatar/`](assets/characters/avatar/) e no [guia de vestuário](docs/VESTUARIO.md).
 - **Textos dos quatro idiomas** em [`translations/text_translation.csv`](translations/text_translation.csv). O Godot atualiza os arquivos de tradução ao importar.
 
-Consulte o [mapa do projeto e a auditoria](docs/ORGANIZACAO.md) e as [verificações](tests/README.md). Para exportar no Windows, instale os modelos de exportação da mesma versão do Godot e escolha a pasta de destino no editor. O preset aponta para `build/projetoN.exe`.
+Consulte o [mapa do projeto e a auditoria](docs/ORGANIZACAO.md) e as [verificações](tests/README.md). Para exportar no Windows, instale os modelos de exportação da mesma versão do Godot e escolha a pasta de destino no editor. O preset aponta para `build/windows/projetoN.exe`.
 
 ## Licenças
 

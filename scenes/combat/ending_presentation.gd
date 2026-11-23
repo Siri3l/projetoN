@@ -7,8 +7,8 @@ func build(screen: Control, _won: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	DisplayServer.tts_stop()
 	Accessibility.caption.hide()
-	var look = preload("res://menu/menu_look.gd")
-	var background := preload("res://menu/menu_backdrop.gd").new()
+	var look = preload("res://scenes/menu/menu_look.gd")
+	var background := preload("res://scenes/menu/menu_backdrop.gd").new()
 	add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -18,7 +18,7 @@ func build(screen: Control, _won: bool) -> void:
 	title.add_theme_color_override("font_color", look.INK)
 	title.add_theme_font_size_override("font_size", 48)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	avatar = preload("res://character/player.tscn").instantiate()
+	avatar = preload("res://scenes/character/player.tscn").instantiate()
 	add_child(avatar)
 	avatar.position = Vector2(180, 350)
 	avatar.scale = Vector2(.36, .36)
@@ -46,7 +46,7 @@ func build(screen: Control, _won: bool) -> void:
 	var restart := TextureRect.new()
 	restart.name = "RestartPicture"
 	restart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	restart.texture = preload("res://assets/combat/retry.svg")
+	restart.texture = preload("res://assets/combat/icons/retry.svg")
 	restart.position = Vector2(55, 34)
 	restart.size = Vector2(140, 140)
 	restart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

@@ -1,12 +1,14 @@
 extends Control
 
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+
 @export var entry_mode := false
 
 var count_label: Label
 var mode_tooltips: Dictionary = {}
 
 func _ready() -> void:
-	$Background.color = Color("#f5eddd")
+	$Background.self_modulate = Color("#f5eddd")
 	$CenterContainer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var box = $CenterContainer/VBoxContainer
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -87,12 +89,9 @@ func _label(parent: Node, key: String, rect: Rect2, font_size: int) -> Label:
 
 func _style_button(button: Button, color: Color, outline: Color) -> void:
 	for state in ["normal", "hover", "pressed", "focus"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color.TRANSPARENT if state == "focus" else (color.lightened(.08) if state == "hover" else (color.darkened(.06) if state == "pressed" else color))
-		style.border_color = outline
-		style.set_border_width_all(4)
-		style.set_corner_radius_all(22)
-		button.add_theme_stylebox_override(state, style)
+		var fill := Color.TRANSPARENT if state == "focus" else (color.lightened(.08) if state == "hover" else (color.darkened(.06) if state == "pressed" else color))
+		button.add_theme_stylebox_override(state, SVG_STYLE.new(fill, outline, 4, 22))
+
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color("#263d50"))
 
@@ -118,4 +117,4 @@ func _on_sandbox_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ginastica/GinasticaMinigame.tscn")
 
 func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/minigame_select.tscn" if entry_mode else "res://menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/minigame_select.tscn" if entry_mode else "res://scenes/menu/main_menu.tscn")

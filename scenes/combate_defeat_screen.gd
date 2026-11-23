@@ -20,5 +20,5 @@ func _on_menu_button_pressed():
 	GameData.offer_combat_score()
 	print("[Combate] Retornando ao menu principal.")
 	get_tree().change_scene_to_file(
-        "res://menu/main_menu.tscn"
+        "res://scenes/menu/main_menu.tscn"
 	)

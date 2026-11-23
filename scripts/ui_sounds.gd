@@ -85,8 +85,11 @@ func play_feedback(correct: bool) -> void:
 	feedback_player.stream = load("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg" if correct else "res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
 	feedback_player.play()
 
-func _exit_tree() -> void:
+func stop_all() -> void:
 	for player in [click_player, slider_player, feedback_player]:
 		if is_instance_valid(player):
 			player.stop()
 			player.stream = null
+
+func _exit_tree() -> void:
+	stop_all()

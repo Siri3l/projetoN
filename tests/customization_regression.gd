@@ -27,7 +27,7 @@ func run() -> void:
 	if capture:
 		DirAccess.make_dir_recursive_absolute("res://tmp/review")
 	TranslationServer.set_locale("pt_BR")
-	change_scene_to_file("res://character/character_creator.tscn")
+	change_scene_to_file("res://scenes/character/character_creator.tscn")
 	await process_frame
 	await process_frame
 	var editor = current_scene.get_node("KidsCustomization")
@@ -119,7 +119,7 @@ func run() -> void:
 	await snapshot("large_text")
 	access.update_option("large_text", original_large)
 	data.save_character(player)
-	var copy = load("res://character/player.tscn").instantiate()
+	var copy = load("res://scenes/character/player.tscn").instantiate()
 	root.add_child(copy)
 	data.apply_to_player(copy)
 	for key in original:

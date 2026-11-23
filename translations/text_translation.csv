@@ -98,6 +98,7 @@ CUSTOM_BOTTOM,Bottom,Pantalón,Bas,Calça
 CUSTOM_SHOES,Shoes,Zapatos,Chaussures,Tênis
 CUSTOM_SURPRISE,Surprise me!,¡Sorpresa!,Surprise !,Surpresa!
 CUSTOM_DONE,Ready!,¡Listo!,C'est prêt !,Pronto!
+CUSTOM_SAVE_ERROR,Could not save your character,No se pudo guardar tu personaje,Impossible d’enregistrer ton personnage,Não foi possível salvar seu personagem
 GYM_PERFORMANCE_TITLE,Your floor routine,Tu presentación de suelo,Ta présentation au sol,Sua apresentação no solo
 GYM_JUDGE_BRAVO,Bravo!,¡Bravo!,Bravo !,Muito bem!
 GYM_JUDGE_GREAT,Great moves!,¡Qué movimientos!,Quels mouvements !,Que movimentos!
@@ -328,3 +329,8 @@ ARCADE_EMPTY,No scores yet,Todavía no hay récords,Aucun score pour le moment,N
 COMBAT_LOCKED_FIGHTER,Beat this fighter to unlock,Vence a este luchador para desbloquearlo,Bats ce combattant pour le débloquer,Vença este lutador para liberar
 COMBAT_LOCKED_BOSS,Finish the campaign to unlock,Completa la campaña para desbloquearlo,Termine la campagne pour le débloquer,Zere a campanha para liberar
 COMBAT_CHEAT_ACTIVE,All fighters unlocked,Todos los luchadores desbloqueados,Tous les combattants sont débloqués,Todos os lutadores liberados
+PLAYGROUND_TITLE,Secret Playground,Parque secreto,Aire de jeu secrète,Parquinho secreto
+PLAYGROUND_CONTROLS,Move: ← → or A D   •   Jump: Space or ↑,Mover: ← → o A D   •   Saltar: Espacio o ↑,Avancer : ← → ou A D   •   Sauter : Espace ou ↑,Andar: ← → ou A D   •   Pular: Espaço ou ↑
+PLAYGROUND_FIND_STAR,Grab the star to grow and jump higher.,Toma la estrella para crecer y saltar más alto.,Prends l’étoile pour grandir et sauter plus haut.,Pegue a estrela para crescer e pular mais alto.
+PLAYGROUND_REACH_SLIDE,Now jump up to the slide!,¡Ahora salta hasta el tobogán!,Maintenant saute jusqu’au toboggan !,Agora pule até o escorregador!
+PLAYGROUND_SLIDING,Wheee!,¡Yuju!,Youpi !,Uhuu!

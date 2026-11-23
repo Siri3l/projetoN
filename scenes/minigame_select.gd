@@ -4,7 +4,7 @@ extends Control
 func _ready():
 	var back := find_child("BackButton") as Button
 	if back:
-		preload("res://menu/menu_look.gd").exit_button(back)
+		preload("res://scenes/menu/menu_look.gd").exit_button(back)
 	UISounds.connect_buttons(self)
 	BackgroundMusic.stop_music()
 	print("[Minigames] Tela de seleção carregada.")
@@ -27,4 +27,4 @@ func _on_combate_button_pressed():
 
 func _on_back_button_pressed():
 	print("[Minigames] Voltando ao menu.")
-	get_tree().change_scene_to_file("res://menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn")

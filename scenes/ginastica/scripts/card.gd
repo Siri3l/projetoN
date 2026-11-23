@@ -1,8 +1,10 @@
 extends Button
 
+const ART := preload("res://scripts/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+
 @export var angle_x_max: float = 15.0
 @export var angle_y_max: float = 15.0
-@export var max_offset_shadow: float = 50.0
 @onready var movement_image: TextureRect = $ContentViewport/Contents/MovementImage
 @onready var movement_name: Label = $ContentViewport/Contents/MovementName
 @onready var content_viewport: SubViewport = $ContentViewport
@@ -14,12 +16,9 @@ var original_position: Vector2
 var original_parent: Node
 var current_slot = null
 var locked := false
-var original_shadow_position: Vector2
-var original_shadow_size: Vector2
 
 var tween_rot: Tween
 var tween_hover: Tween
-var tween_destroy: Tween
 var tween_handle: Tween
 
 var last_mouse_pos: Vector2
@@ -32,7 +31,8 @@ var render_density := 2.0
 @export var movement_id: String = ""
 
 @onready var card_texture: TextureRect = $CardTexture
-@onready var shadow = $Shadow
+@onready var surface: Control = $ContentViewport/Contents
+var focus_border: Panel
 @onready var collision_shape = $DestroyArea/CollisionShape2D
 
 
@@ -45,11 +45,16 @@ func _ready() -> void:
 
 	original_position = position
 	original_size = size
-	original_shadow_position = shadow.position
-	original_shadow_size = shadow.size
 	collision_shape.set_deferred("disabled", true)
 
 	pressed.connect(_activate_card)
+	focus_border = Panel.new()
+	focus_border.name = "FocusBorder"
+	focus_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	focus_border.add_theme_stylebox_override("panel", SVG_STYLE.new(Color.TRANSPARENT, Color("#ffdc70"), 5, 10))
+	surface.add_child(focus_border)
+	focus_border.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	focus_border.hide()
 	setup_movement()
 	setup_card_contents()
 	print("[Card] Pronta:", name, "| Movimento:", movement_id)
@@ -86,10 +91,6 @@ func setup_card_contents():
 		movement_image.size = Vector2(64, size.y - 16)
 		movement_name.position = Vector2(76, 4)
 		movement_name.size = Vector2(size.x - 82, size.y - 8)
-func reset_shadow():
-	shadow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shadow.offset_top = 24
-	shadow.offset_bottom = 24
 func setup_movement():
 	var game = get_tree().current_scene
 
@@ -121,9 +122,6 @@ func _activate_card() -> void:
 		remove_from_slot()
 	else:
 		get_tree().current_scene.select_card(self)
-
-func _process(delta: float) -> void:
-	handle_shadow(delta)
 
 func stop_motion() -> void:
 	for tween in [tween_hover, tween_rot, tween_handle]:
@@ -167,29 +165,6 @@ func _drop_data(_position: Vector2, data: Variant) -> void:
 		get_tree().current_scene.move_card(data.card, current_slot)
 	elif data.card.locked:
 		data.card.remove_from_slot()
-func destroy() -> void:
-	card_texture.use_parent_material = true
-	if tween_destroy and tween_destroy.is_running():
-		tween_destroy.kill()
-	tween_destroy = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween_destroy.tween_property(material, "shader_parameter/dissolve_value", 0.0, 2.0).from(1.0)
-	tween_destroy.parallel().tween_property(shadow, "self_modulate:a", 0.0, 1.0)
-
-
-func handle_shadow(_delta: float) -> void:
-	if locked:
-		shadow.position = original_shadow_position
-		return
-
-	var center: Vector2 = get_viewport_rect().size / 2.0
-	var distance: float = global_position.x - center.x
-	
-	shadow.position.x = lerp(
-		0.0,
-		-sign(distance) * max_offset_shadow,
-		abs(distance / center.x)
-	)
-
 func _on_gui_input(event: InputEvent) -> void:
 	if Accessibility.options.reduced_motion:
 		return
@@ -218,6 +193,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
 func _on_mouse_entered() -> void:
+	focus_border.show()
 	if Accessibility.options.reduced_motion or locked or dragging or not get_tree().current_scene.can_play:
 		return
 
@@ -234,6 +210,7 @@ func _on_mouse_entered() -> void:
 
 	z_index = 100
 func _on_mouse_exited() -> void:
+	focus_border.hide()
 	if locked:
 		return
 	stop_motion()
@@ -285,7 +262,6 @@ func remove_from_slot():
 	custom_minimum_size = original_size
 	size = original_size
 	setup_card_contents()
-	reset_shadow()
 	resize_contents_to_card()
 	scale = Vector2.ONE
 	rotation = 0.0
@@ -303,27 +279,20 @@ func show_feedback(correct: bool) -> void:
 	var border := Panel.new()
 	border.name = "FeedbackBorder"
 	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(border)
+	surface.add_child(border)
 	border.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color.TRANSPARENT
-	style.border_color = Accessibility.feedback_color(correct)
-	style.set_border_width_all(6)
-	style.set_corner_radius_all(10)
+	var color: Color = Accessibility.feedback_color(correct)
+	var style := SVG_STYLE.new(Color.TRANSPARENT, color, 6, 10)
 	border.add_theme_stylebox_override("panel", style)
-	var badge := Label.new()
+	var badge := Panel.new()
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	border.add_child(badge)
 	badge.position = Vector2(size.x - 36, 4)
 	badge.size = Vector2(32, 32)
-	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	badge.text = "✓" if correct else "×"
+	badge.add_theme_stylebox_override("panel", SVG_STYLE.new(color, Color.TRANSPARENT, 0, 8))
+	var symbol := preload("res://assets/ui/theme/confirm.svg") if correct else preload("res://assets/ui/theme/cross.svg")
+	ART.background(badge, symbol)
 	tooltip_text = tr(movement_name.text) + ". " + tr("GYM_CARD_RETURN")
-	badge.add_theme_font_size_override("font_size", 26)
-	badge.add_theme_color_override("font_color", Color.WHITE)
-	var badge_style := StyleBoxFlat.new()
-	badge_style.bg_color = style.border_color
-	badge_style.set_corner_radius_all(8)
-	badge.add_theme_stylebox_override("normal", badge_style)
 	if not correct:
 		var return_picture := TextureRect.new()
 		return_picture.name = "ReturnToHandHint"
@@ -340,9 +309,9 @@ func show_feedback(correct: bool) -> void:
 func clear_feedback() -> void:
 	if has_meta("feedback_correct"):
 		remove_meta("feedback_correct")
-	var border := get_node_or_null("FeedbackBorder")
+	var border := surface.get_node_or_null("FeedbackBorder")
 	if border:
-		remove_child(border)
+		surface.remove_child(border)
 		border.queue_free()
 
 func _refresh_accessible_feedback() -> void:

@@ -1,5 +1,6 @@
 extends Button
 
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
 const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
 
 var action_id := "soco"
@@ -77,7 +78,7 @@ func _ready() -> void:
 func set_hint(recommended: bool, safe_draw := false) -> void:
 	hint_badge.visible = recommended or safe_draw
 	if hint_badge.visible:
-		hint_badge.texture = load("res://assets/combat/result_win.svg" if recommended else "res://assets/combat/result_draw.svg")
+		hint_badge.texture = load("res://assets/combat/icons/result_win.svg" if recommended else "res://assets/combat/icons/result_draw.svg")
 	tooltip_text = tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text))
 
 
@@ -97,13 +98,8 @@ func configure(id: String, use_roster := false) -> void:
 	set_selected(false)
 
 
-func box(color: Color, border: Color, width := 3) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.border_color = border
-	style.set_border_width_all(width)
-	style.set_corner_radius_all(18)
-	return style
+func box(color: Color, border: Color, width := 3) -> SVG_STYLE:
+	return SVG_STYLE.new(color, border, width, 18)
 
 
 func refresh_style() -> void:

@@ -152,7 +152,7 @@ func run() -> void:
 	require(game.current_enemy_index == 5 and data.combat_bonus_cards == 0, "Bonus finisher must advance to next enemy without earning a damaged-stage reward")
 	data.combat_style = "jiujitsu"
 	require(belt.rank_colors(8)[0] == Color("#344454"), "Jiu-jitsu campaign must finish with black belt")
-	change_scene_to_file("res://menu/settings_menu.tscn")
+	change_scene_to_file("res://scenes/menu/settings_menu.tscn")
 	await process_frame
 	await process_frame
 	require(current_scene.fullscreen_check.size.x >= 300 and current_scene.fullscreen_check.size.y >= 60, "Fullscreen button should have a large target")

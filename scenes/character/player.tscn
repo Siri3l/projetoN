@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://4mbv6a2mp6n3"]
+
+[ext_resource type="Script" uid="uid://cjtfjrta3lb0m" path="res://scenes/character/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dloay8rfqdc0x" path="res://assets/characters/avatar/body/HeadSkin.svg" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bmcc078w75s7c" path="res://assets/characters/avatar/hair/hair_01.svg" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://c8db8su1p30ey" path="res://assets/characters/avatar/body/BodySkin.svg" id="4_i6sb3"]
+[ext_resource type="Texture2D" uid="uid://1e4exgqrlkj6" path="res://assets/characters/avatar/face/eyes/eyes_01.svg" id="5_hn1kw"]
+[ext_resource type="Texture2D" uid="uid://0hxprvpcex1g" path="res://assets/characters/avatar/face/mouth/mouth_01.svg" id="6_ps75u"]
+[ext_resource type="Texture2D" uid="uid://dbtb0ljht3ukm" path="res://assets/characters/avatar/face/nose/nose_01.svg" id="7_3u2u7"]
+[ext_resource type="Texture2D" uid="uid://cu41r83lwflmb" path="res://assets/characters/avatar/body/ArmSkin_L.svg" id="8_j51ly"]
+[ext_resource type="Texture2D" uid="uid://cmkhukvatnhq2" path="res://assets/characters/avatar/body/ArmSkin_R.svg" id="9_xqqx8"]
+[ext_resource type="Texture2D" uid="uid://dn5exp8vw31pr" path="res://assets/characters/avatar/body/LegSkin_L.svg" id="10_a1kp2"]
+[ext_resource type="Texture2D" uid="uid://cxe5h1ui2dt51" path="res://assets/characters/avatar/body/LegSkin_R.svg" id="11_aw5rd"]
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_i6sb3"]
+
+[sub_resource type="Animation" id="Animation_ps75u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D:modification_stack")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("SkeletonModificationStack2D_i6sb3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Body/Head:rest")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Transform2D(1, 0, 0, 1, 4, -176)]
+}
+
+[sub_resource type="Animation" id="Animation_hn1kw"]
+resource_name = "idle"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D:modification_stack")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.100000024, 0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("SkeletonModificationStack2D_i6sb3"), SubResource("SkeletonModificationStack2D_i6sb3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D:modification_stack")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Body/Head:rest")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Transform2D(1, 0, 0, 1, 4, -176), Transform2D(1, 0, 0, 1, 4, -176)]
+}
+
+[sub_resource type="Animation" id="Animation_i6sb3"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hn1kw"]
+_data = {
+&"RESET": SubResource("Animation_ps75u"),
+&"idle": SubResource("Animation_hn1kw"),
+&"new_animation": SubResource("Animation_i6sb3")
+}
+
+[node name="Player" type="Node2D" unique_id=456309838]
+position = Vector2(92.99999, 141.99998)
+scale = Vector2(0.32122755, 0.3061595)
+script = ExtResource("1_onrkg")
+
+[node name="CompositeSprites" type="Node2D" parent="." unique_id=527969947]
+visible = false
+
+[node name="Body" type="Sprite2D" parent="CompositeSprites" unique_id=1382973701]
+position = Vector2(243, 190)
+texture = ExtResource("2_i3pqv")
+
+[node name="Arms" type="Sprite2D" parent="CompositeSprites" unique_id=669978649]
+
+[node name="Hair" type="Sprite2D" parent="CompositeSprites" unique_id=1115933891]
+position = Vector2(271, 83)
+texture = ExtResource("3_i3pqv")
+
+[node name="Eyes" type="Sprite2D" parent="CompositeSprites" unique_id=1512145904]
+
+[node name="Pants" type="Sprite2D" parent="CompositeSprites" unique_id=989478690]
+
+[node name="Shirt" type="Sprite2D" parent="CompositeSprites" unique_id=1067907151]
+
+[node name="Shoes" type="Sprite2D" parent="CompositeSprites" unique_id=1438951963]
+
+[node name="Sprite2D8" type="Sprite2D" parent="CompositeSprites" unique_id=237072929]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1030845453]
+modification_stack = SubResource("SkeletonModificationStack2D_i6sb3")
+
+[node name="Body" type="Bone2D" parent="Skeleton2D" unique_id=30432787]
+position = Vector2(268, 175)
+rest = Transform2D(1, 0, 0, 1, 268, 175)
+
+[node name="BodySkin" type="Sprite2D" parent="Skeleton2D/Body" unique_id=53915104]
+position = Vector2(14, 107)
+texture = ExtResource("4_i6sb3")
+
+[node name="ShirtBody" type="Sprite2D" parent="Skeleton2D/Body" unique_id=1897351439]
+
+[node name="Head" type="Bone2D" parent="Skeleton2D/Body" unique_id=234330054]
+position = Vector2(14, -178)
+rest = Transform2D(1, 0, 0, 1, 14, -178)
+auto_calculate_length_and_angle = false
+length = 60.0
+bone_angle = -1.5707964
+
+[node name="HeadSkin" type="Sprite2D" parent="Skeleton2D/Body/Head" unique_id=444045536]
+position = Vector2(0, 22)
+texture = ExtResource("2_i3pqv")
+
+[node name="Eyes" type="Sprite2D" parent="Skeleton2D/Body/Head" unique_id=1669801872]
+position = Vector2(0, 18)
+texture = ExtResource("5_hn1kw")
+
+[node name="Mouth" type="Sprite2D" parent="Skeleton2D/Body/Head" unique_id=613426878]
+position = Vector2(0, 90)
+texture = ExtResource("6_ps75u")
+
+[node name="Nose" type="Sprite2D" parent="Skeleton2D/Body/Head" unique_id=567306368]
+position = Vector2(0, 48)
+texture = ExtResource("7_3u2u7")
+
+[node name="Hair" type="Sprite2D" parent="Skeleton2D/Body/Head" unique_id=464705617]
+position = Vector2(17, -189)
+texture = ExtResource("3_i3pqv")
+
+[node name="Arm_L" type="Bone2D" parent="Skeleton2D/Body" unique_id=589318084]
+position = Vector2(-100, 5)
+rotation = 0.0
+rest = Transform2D(1, 0, 0, 1, -100, 5)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Body/Arm_L" unique_id=262732290]
+position = Vector2(0, 0)
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 220.0
+bone_angle = 1.5707964
+
+rotation = 0.0
+
+[node name="ArmSkin_L" type="Sprite2D" parent="Skeleton2D/Body/Arm_L/Bone2D" unique_id=151008577]
+position = Vector2(0, 100)
+rotation = 0.0
+texture = ExtResource("8_j51ly")
+
+[node name="ShirtSleeve_L" type="Sprite2D" parent="Skeleton2D/Body/Arm_L/Bone2D" unique_id=1043715942]
+position = Vector2(137, -90)
+
+[node name="Arm_R" type="Bone2D" parent="Skeleton2D/Body" unique_id=841547832]
+position = Vector2(128, 5)
+rotation = 0.0
+rest = Transform2D(1, 0, 0, 1, 128, 5)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Body/Arm_R" unique_id=725034260]
+position = Vector2(0, 0)
+rotation = 0.0
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 220.0
+bone_angle = 1.5707964
+
+[node name="ArmSkin_R" type="Sprite2D" parent="Skeleton2D/Body/Arm_R/Bone2D" unique_id=1603759857]
+position = Vector2(0, 100)
+rotation = 0.0
+texture = ExtResource("9_xqqx8")
+
+[node name="ShirtSleeve_R" type="Sprite2D" parent="Skeleton2D/Body/Arm_R/Bone2D" unique_id=1479202325]
+
+[node name="quadril" type="Bone2D" parent="Skeleton2D/Body" unique_id=1006199979]
+position = Vector2(14, 230)
+rotation = 0.0
+rest = Transform2D(1, 0, 0, 1, 14, 230)
+
+[node name="Leg_L" type="Bone2D" parent="Skeleton2D/Body/quadril" unique_id=1528128956]
+position = Vector2(-62, 12)
+rotation = 0.0
+scale = Vector2(1, 1)
+rest = Transform2D(1, 0, 0, 1, -62, 12)
+auto_calculate_length_and_angle = false
+length = 260.0
+bone_angle = 1.5707964
+
+[node name="LegSkin_L" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_L" unique_id=827165736]
+position = Vector2(0, 110)
+texture = ExtResource("10_a1kp2")
+
+[node name="Pants_L" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_L" unique_id=1537918646]
+
+[node name="Shoe_L" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_L" unique_id=374071658]
+
+[node name="Leg_R" type="Bone2D" parent="Skeleton2D/Body/quadril" unique_id=888130679]
+position = Vector2(62, 12)
+rotation = 0.0
+scale = Vector2(1, 1)
+rest = Transform2D(1, 0, 0, 1, 62, 12)
+auto_calculate_length_and_angle = false
+length = 260.0
+bone_angle = 1.5707964
+
+[node name="LegSkin_R" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_R" unique_id=1040220127]
+position = Vector2(0, 110)
+texture = ExtResource("11_aw5rd")
+
+[node name="Pants_R" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_R" unique_id=1957701883]
+
+[node name="Shoe_R" type="Sprite2D" parent="Skeleton2D/Body/quadril/Leg_R" unique_id=1944880740]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=332888343]
+libraries/ = SubResource("AnimationLibrary_hn1kw")
+
+[node name="CharacterController" type="Node2D" parent="." unique_id=170058958]
+rotation = -0.059091415

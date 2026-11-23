@@ -1,6 +1,7 @@
 extends Control
 
 const SHAPES = preload("res://scripts/ui_shapes.gd")
+const ART := preload("res://scripts/svg_art.gd")
 
 # Each victory advances within the selected art's initial ranks.
 # Jiu-jitsu uses intermediate degrees to fit white through black into 8 wins.
@@ -16,6 +17,7 @@ static func rank_colors(at_level: int) -> Array[Color]:
 
 var level := 0
 var caption: Label
+var ribbon: TextureRect
 var promotion := 0.0
 var promotion_tween: Tween
 
@@ -23,6 +25,7 @@ func _ready() -> void:
 	name = "BeltProgress"
 	size = Vector2(292, 72)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ribbon = ART.place(self, null, Rect2(128, 0, 138, 48))
 	caption = Label.new()
 	caption.position = Vector2(8, 0)
 	caption.size = Vector2(112, 36)
@@ -35,6 +38,7 @@ func _ready() -> void:
 func refresh() -> void:
 	var previous := level
 	level = clampi(GameData.combat_belt_level, 0, 8)
+	ribbon.texture = load("res://assets/combat/ranks/%s_%d.svg" % [GameData.combat_style, level])
 	caption.text = tr("COMBAT_BELT_LEVEL") % level
 	if level > previous and not Accessibility.options.reduced_motion:
 		if promotion_tween and promotion_tween.is_running():
@@ -54,28 +58,9 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var ink := Color("#30465a")
-	var color: Color = rank_colors(level)[0]
-	var second: Color = rank_colors(level)[1]
 	if promotion > 0:
 		var glow := Vector2.ONE * (60 + 20 * promotion)
 		draw_texture_rect(SHAPES.DISK, Rect2(Vector2(199, 25) - glow / 2.0, glow), false, Color(1, .83, .42, promotion * .35))
-	draw_style_box(preload("res://menu/menu_look.gd").box(color, 4), Rect2(130, 10, 132, 18))
-	if GameData.combat_style == "capoeira":
-		draw_style_box(preload("res://menu/menu_look.gd").box(second, 4), Rect2(202, 10, 60, 18))
-		for i in range(14):
-			draw_line(Vector2(132 + i * 9, 12), Vector2(138 + i * 9, 26), ink.lightened(.55), 1.5, true)
-	else:
-		draw_rect(Rect2(233, 11, 24, 16), ink)
-		if level % 2 == 1:
-			for i in range(2):
-				draw_rect(Rect2(236 + i * 8, 12, 4, 14), Color.WHITE)
-	var tails := PackedVector2Array([Vector2(190, 21), Vector2(202, 23), Vector2(182, 47), Vector2(169, 39)])
-	draw_colored_polygon(tails, color)
-	draw_polyline(PackedVector2Array([tails[0], tails[1], tails[2], tails[3], tails[0]]), ink, 2, true)
-	var other := PackedVector2Array([Vector2(197, 21), Vector2(208, 18), Vector2(227, 38), Vector2(215, 46)])
-	draw_colored_polygon(other, second)
-	draw_polyline(PackedVector2Array([other[0], other[1], other[2], other[3], other[0]]), ink, 2, true)
-	draw_style_box(preload("res://menu/menu_look.gd").box(color, 3), Rect2(188, 7, 20, 25))
 	for i in range(9):
 		var point := Vector2(17 + i * 32, 62)
 		var outer := Vector2.ONE * (15.0 if i == level else 10.0)

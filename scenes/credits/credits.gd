@@ -1,7 +1,7 @@
 extends Control
 
 const DATA = preload("res://scenes/credits/credits_data.gd")
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 var static_scroll: ScrollContainer
 
 func _ready() -> void:
@@ -29,7 +29,7 @@ func _ready() -> void:
 	for block in DATA.BLOCKS:
 		var tile := PanelContainer.new()
 		var style := LOOK.box(Color("#e0eee7") if index % 2 == 0 else Color("#fff0cc"), 16)
-		style.set_border_width_all(0)
+		style.border_width = 0
 		style.set_content_margin_all(22)
 		tile.add_theme_stylebox_override("panel", style)
 		column.add_child(tile)
@@ -67,4 +67,4 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_back()
 
 func _back() -> void:
-	get_tree().change_scene_to_file("res://menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn")

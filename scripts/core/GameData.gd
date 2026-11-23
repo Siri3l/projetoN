@@ -14,9 +14,8 @@ signal fighter_unlock_changed
 signal enemy_advance_requested
 signal boss_jump_requested
 
-# Seed the session avatar once, then preserve the player's saved edits.
+# Seed the initial avatar when there is no saved appearance.
 var menu_character_seed: int = randi()
-var session_character_initialized := false
 
 var endless_mode := false
 var gym_endless_size := 7
@@ -109,7 +108,7 @@ func record_combat_loss(index: int) -> void:
 func offer_combat_score() -> void:
 	var points := combat_defeated_ids.size() * 1000 + combat_round_wins * 60
 	points += combat_lives_saved * 40
-	points -= combat_time_ms / 1000
+	points -= int(combat_time_ms / 1000.0)
 	ArcadeHistory.finish("combat_" + combat_style, points, combat_time_ms)
 
 func combat_help_active(index: int) -> bool:

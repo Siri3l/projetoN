@@ -1,6 +1,8 @@
 extends Control
 
-const PLAYER_SCENE := preload("res://character/player.tscn")
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const ART := preload("res://scripts/svg_art.gd")
+const PLAYER_SCENE := preload("res://scenes/character/player.tscn")
 var hint_count := 0
 var hint_position := -1
 var avatar: Node2D
@@ -16,12 +18,7 @@ func _ready() -> void:
 	panel.position = Vector2(310, 64)
 	panel.size = Vector2(620, 128)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#fff4d8")
-	style.border_color = Color("#be9a47")
-	style.set_corner_radius_all(16)
-	style.set_border_width_all(3)
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", SVG_STYLE.new(Color("#fff4d8"), Color("#be9a47"), 3, 16))
 	add_child(panel)
 	avatar = PLAYER_SCENE.instantiate()
 	panel.add_child(avatar)
@@ -33,8 +30,9 @@ func _ready() -> void:
 	name_label.size = Vector2(280, 30)
 	advice = Label.new()
 	panel.add_child(advice)
-	advice.position = Vector2(110, 38)
-	advice.size = Vector2(200, 72)
+	ART.place(panel, preload("res://assets/ui/point_to_slot.svg"), Rect2(110, 51, 34, 36))
+	advice.position = Vector2(152, 38)
+	advice.size = Vector2(160, 72)
 	advice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for label in [name_label, advice]:
 		label.add_theme_font_override("font", Accessibility.interface_font)
@@ -66,7 +64,7 @@ func give_hint(position_index: int, attempt: int, movement: Dictionary) -> void:
 	name_label.text = ["Wellington", "Gabriel", "Garra Rosa"][person]
 	avatar.change_skin([1, 3, 5][person])
 	avatar.change_hair([2, 3, 4][person])
-	advice.text = "↪  %d" % (position_index + 1)
+	advice.text = str(position_index + 1)
 	advice.add_theme_font_size_override("font_size", 42)
 	picture.texture = load("res://assets/ui/return_card.svg") if attempt == 1 else load(str(movement.image))
 	show()

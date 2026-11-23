@@ -1,5 +1,10 @@
 extends Control
 
+const ART := preload("res://scripts/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const INDOOR_MAT := preload("res://assets/environments/combat/indoor_mat.svg")
+const OUTDOOR_MAT := preload("res://assets/environments/combat/outdoor_mat.svg")
+
 const SHAPES = preload("res://scripts/ui_shapes.gd")
 const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
 const ACTION_CARD = preload("res://scenes/combat/action_card.gd")
@@ -12,12 +17,12 @@ const INK := Color("#26374b")
 const WIN := Color("#27865e")
 const LOSE := Color("#c65d60")
 const DRAW := Color("#a37b2d")
-const POSITIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg")
-const NEGATIVE := preload("res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
+const POSITIVE: AudioStream = preload("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg")
+const NEGATIVE: AudioStream = preload("res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
 const LEVEL_UP := preload("res://audio/ui/level_up.ogg")
-const DRAW_SOUND := preload("res://audio/combat/draw_chime.wav")
+const DRAW_SOUND: AudioStream = preload("res://audio/combat/draw_chime.wav")
 const LION_ROAR := preload("res://audio/combat/lion_roar.wav")
-const ROARING_LION := preload("res://assets/enemies/lion_king_roar.svg")
+const ROARING_LION := preload("res://assets/combat/enemies/lion_king_roar.svg")
 const VORTEX_CENTER := Vector2(620, 365)
 const VORTEX_SQUASH := Vector2(1.0, .56)
 
@@ -26,7 +31,9 @@ var cards: Array = []
 var card_order: Array[int] = [0, 1, 2, 3, 4]
 var hero: Node2D
 var fighter_sprite: Sprite2D
-var outdoor_arena := false
+var arena_art: TextureRect
+var countdown_ring: TextureProgressBar
+var vortex_art: TextureRect
 var vortex_strength := 0.0
 var enemy: Sprite2D
 var enemy_motion: Node2D
@@ -64,6 +71,17 @@ func build(controller: Control) -> void:
 	game = controller
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arena_art = ART.place(self, INDOOR_MAT, Rect2(24, 96, 1104, 350))
+	vortex_art = ART.place(self, preload("res://assets/combat/effects/vortex.svg"), Rect2(VORTEX_CENTER - Vector2(170, 170), Vector2(340, 340)))
+	vortex_art.pivot_offset = vortex_art.size / 2.0
+	vortex_art.hide()
+	countdown_ring = TextureProgressBar.new()
+	countdown_ring.texture_progress = preload("res://assets/combat/effects/countdown_ring.svg")
+	countdown_ring.fill_mode = TextureProgressBar.FILL_CLOCKWISE
+	countdown_ring.position = Vector2(520, 226)
+	countdown_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	countdown_ring.hide()
+	add_child(countdown_ring)
 	hero = game.get_node("Arena/PlayerArea/Player")
 	enemy = game.get_node("Arena/EnemyArea/EnemyVisual")
 	overlay = Control.new()
@@ -88,12 +106,12 @@ func build(controller: Control) -> void:
 	bonus_button.name = "BonusCard"
 	bonus_button.position = Vector2(118, 450)
 	bonus_button.size = Vector2(190, 42)
-	bonus_button.icon = preload("res://assets/combat/burst.svg")
+	bonus_button.icon = preload("res://assets/combat/icons/burst.svg")
 	bonus_button.expand_icon = true
 	bonus_button.add_theme_constant_override("icon_max_width", 24)
-	preload("res://menu/menu_look.gd").button(bonus_button, Color("#f5d478"))
+	preload("res://scenes/menu/menu_look.gd").button(bonus_button, Color("#f5d478"))
 	for state in ["normal", "hover", "pressed", "focus"]:
-		var bonus_style := bonus_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		var bonus_style := bonus_button.get_theme_stylebox(state)
 		bonus_style.content_margin_top = 4
 		bonus_style.content_margin_bottom = 4
 		bonus_button.add_theme_stylebox_override(state, bonus_style)
@@ -141,23 +159,17 @@ func build(controller: Control) -> void:
 	overlay.add_child(guidance)
 	guidance.build(self)
 	_layout()
-	queue_redraw()
 
 
-func box(color: Color, outline := Color.TRANSPARENT) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.border_color = outline
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(20)
-	return style
+func box(color: Color, outline := Color.TRANSPARENT) -> SVG_STYLE:
+	return SVG_STYLE.new(color, outline, 3, 20)
 
 
-func label(parent: Node, rect: Rect2, text_key: String, font_size: int) -> Label:
+func label(parent: Node, bounds: Rect2, text_key: String, font_size: int) -> Label:
 	var node := Label.new()
 	parent.add_child(node)
-	node.position = rect.position
-	node.size = rect.size
+	node.position = bounds.position
+	node.size = bounds.size
 	node.text = text_key
 	node.add_theme_font_size_override("font_size", font_size)
 	node.add_theme_font_override("font", Accessibility.interface_font)
@@ -169,12 +181,12 @@ func label(parent: Node, rect: Rect2, text_key: String, font_size: int) -> Label
 	return node
 
 
-func icon(parent: Node, rect: Rect2, action: String) -> TextureRect:
+func icon(parent: Node, bounds: Rect2, action: String) -> TextureRect:
 	var node := TextureRect.new()
 	parent.add_child(node)
-	node.position = rect.position
-	node.size = rect.size
-	node.texture = load("res://assets/combat/%s.svg" % action)
+	node.position = bounds.position
+	node.size = bounds.size
+	node.texture = load("res://assets/combat/icons/%s.svg" % action)
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -188,13 +200,13 @@ func rect(node: Control, bounds: Rect2) -> void:
 
 
 func _layout() -> void:
-	game.get_node("Background").color = Color("#fff6e6")
+	game.get_node("Background").self_modulate = Color("#fff6e6")
 	var top := game.get_node("TopBar") as HBoxContainer
 	top.custom_minimum_size.y = 60
 	rect(top, Rect2(24, 8, 1116, 64))
 	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
 	var back := game.get_node("TopBar/BackButton") as Button
-	preload("res://menu/menu_look.gd").close_button(back, "KEY_COMBAT_QUIT")
+	preload("res://scenes/menu/menu_look.gd").close_button(back, "KEY_COMBAT_QUIT")
 	preload("res://scenes/combat/combat_rules.gd").install(game, top, back)
 	rect(game.get_node("Arena"), Rect2(24, 96, 1104, 350))
 	for side in ["PlayerArea", "EnemyArea"]:
@@ -262,30 +274,22 @@ func set_enemy(index: int) -> void:
 	hero.reset_pose()
 	hero_pose = [0, 0, 0, 0, 0, 0, 0]
 	var active: Array[int] = game.ROSTER.active_indices()
-	outdoor_arena = active.find(index) >= ceili(active.size() / 2.0)
-	queue_redraw()
+	arena_art.texture = OUTDOOR_MAT if active.find(index) >= ceili(active.size() / 2.0) else INDOOR_MAT
 
 	result_picture.hide()
 	set_status("COMBAT_RESULT", "COMBAT_WATCH_OPPONENT", Color("#c7b987"))
-
-
-func _draw() -> void:
-	if outdoor_arena:
-		draw_texture_rect(preload("res://assets/combat/outdoor_mat.svg"), Rect2(24, 96, 1104, 350), false)
-	else:
-		box(Color("#f5ead6")).draw(get_canvas_item(), Rect2(24, 96, 1104, 350))
-		draw_texture_rect(SHAPES.DISK, Rect2(96, 373, 960, 68), false, Color("#d9cbb0"))
-		draw_texture_rect(SHAPES.DISK, Rect2(136, 376, 880, 62), false, Color("#e7dcc7"))
-	if vortex_strength > 0.0:
-		_draw_vortex()
-	if current_stage in ["approach", "windup"]:
-		draw_arc(Vector2(576, 282), 49, -PI / 2, -PI / 2 + TAU * pulse, 48, Color("#cfaa57"), 7, true)
 
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(game):
 		return
 	idle_time += delta
+	countdown_ring.visible = current_stage in ["approach", "windup"]
+	countdown_ring.value = pulse * 100.0
+	vortex_art.visible = vortex_strength > 0.0
+	vortex_art.rotation = idle_time * 5.6
+	vortex_art.scale = VORTEX_SQUASH * maxf(.01, vortex_strength)
+	vortex_art.self_modulate.a = vortex_strength * .88
 	if current_stage == "approach":
 		cue.text = str(clampi(3 - int(pulse * 3), 1, 3))
 	if current_stage == "ready":
@@ -302,7 +306,6 @@ func _process(delta: float) -> void:
 				enemy.position.y = enemy_home.y - 20 + bob
 			_:
 				enemy.scale = enemy_scale * (1 + sin(idle_time * 1.6) * .025)
-	queue_redraw()
 
 
 func stage(value: String) -> void:
@@ -336,7 +339,7 @@ func set_status(title_key: String, detail: String, color: Color) -> void:
 	result_picture.hide()
 	if current_stage in ["shuffle", "announcement"]:
 		var picture_name := "power_shuffle" if current_stage == "shuffle" else ("result_win" if color == WIN else "result_lose")
-		result_picture.texture = load("res://assets/combat/%s.svg" % picture_name)
+		result_picture.texture = load("res://assets/combat/icons/%s.svg" % picture_name)
 		result_picture.show()
 	status_panel.show()
 	status_title.text = title_key
@@ -468,20 +471,6 @@ func _vortex_card(weight: float, card: Control, slot: Vector2, center: Vector2, 
 	card.rotation = spin
 	card.scale = Vector2.ONE * lerpf(1.0, .07, progress)
 	card.modulate.a = 1.0 - smoothstep(.63, 1.0, progress)
-
-
-func _draw_vortex() -> void:
-	var palette := [Color("#d27d35"), Color("#f7c652"), Color("#9670bb")]
-	for arm in range(palette.size()):
-		var points := PackedVector2Array()
-		for step in range(39):
-			var progress := step / 38.0
-			var angle := idle_time * 5.6 + arm * TAU / palette.size() + progress * TAU * 1.14
-			var radius := lerpf(8.0, 161.0, progress) * vortex_strength
-			points.append(VORTEX_CENTER + Vector2.from_angle(angle) * radius * VORTEX_SQUASH)
-		var tint: Color = palette[arm]
-		tint.a = vortex_strength * .88
-		draw_polyline(points, tint, 6.0, true)
 
 
 func play_contact(player_action: String) -> void:
@@ -649,7 +638,7 @@ func _show_comparison(player_action: String, enemy_action: String, result: Strin
 		var accent: Color = ACTION_CARD.COLORS[actions[i]]
 		var outline := accent.darkened(.33) if i == 0 else Color("#c83142")
 		var frame := box(accent.lightened(.65), outline)
-		frame.set_border_width_all(6 if winner else 3)
+		frame.border_width = 6 if winner else 3
 		card.add_theme_stylebox_override("panel", frame)
 		card.get_node("MoveIcon").texture = load(CARD_THEME.texture_path(actions[i]))
 		card.get_node("MoveName").text = CARD_THEME.title(actions[i])
@@ -696,7 +685,7 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	rect(status_title, Rect2(7, 93, 240, 44))
 	rect(result_picture, Rect2(70, 4, 114, 88))
 	status_panel.pivot_offset = status_panel.size / 2.0
-	result_picture.texture = load("res://assets/combat/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
+	result_picture.texture = load("res://assets/combat/icons/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
 	result_picture.show()
 	_show_comparison(player_action, enemy_action, result)
 	for card in cards:
@@ -710,7 +699,7 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 
 
 func animate_lost_heart(heart: Control) -> void:
-	heart.texture = preload("res://assets/combat/heart_lost.svg")
+	heart.texture = preload("res://assets/combat/icons/heart_lost.svg")
 	heart.pivot_offset = heart.size / 2.0
 	var tween := create_tween()
 	tween.tween_property(heart, "scale", Vector2(1.35, 1.35), .14)

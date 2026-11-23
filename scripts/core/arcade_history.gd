@@ -68,5 +68,5 @@ func _ranks_before(a: Dictionary, b: Dictionary) -> bool:
 	return a.time_ms < b.time_ms if a.points == b.points else a.points > b.points
 
 func time_text(ms: int) -> String:
-	var seconds := ms / 1000
-	return "%02d:%02d" % [seconds / 60, seconds % 60]
+	var seconds := int(ms / 1000.0)
+	return "%02d:%02d" % [int(seconds / 60.0), seconds % 60]

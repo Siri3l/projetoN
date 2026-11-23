@@ -114,6 +114,7 @@ func run() -> void:
 			for slot in slots:
 				if slot.visible:
 					require(canvas.encloses(slot.get_global_rect()), "Every slot must fit on screen")
+					require(slot.size == gym._hand_card_size(), "Dense slots must match the hand card dimensions")
 			for card in gym.get_node("Timeline/Hand").get_children():
 				require(canvas.encloses(card.get_global_rect()), "Every hand card must fit on screen")
 		root.size = Vector2i(1152, 720)
@@ -138,7 +139,7 @@ func run() -> void:
 			fill(gym, wrong)
 			await create_timer(.4).timeout
 			require(gym.judges.visible and gym.judges.hint_position == 0 and gym.judges.hint_count == 1, "Wrong placement must summon a subtle position hint")
-			require(slots[0].card.has_node("FeedbackBorder/ReturnToHandHint"), "Wrong cards must show how to return to the hand")
+			require(slots[0].card.has_node("ContentViewport/Contents/FeedbackBorder/ReturnToHandHint"), "Wrong cards must show how to return to the hand")
 			await snapshot("judge_hint")
 			var wrong_card = slots[0].card
 			await drag(wrong_card, gym.get_node("Timeline/Hand").get_global_rect().get_center())

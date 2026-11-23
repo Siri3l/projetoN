@@ -1,6 +1,6 @@
 extends Control
 
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 var result: Dictionary = {}
 var mode := "gym_normal"
 var canvas: Control
@@ -39,7 +39,7 @@ func _ready() -> void:
 	LOOK.label(canvas, "ARCADE_TITLE", Rect2(70, 52, 1012, 68), 48)
 	if not result.is_empty():
 		mode = result.mode
-	var x := (1152 - (ArcadeHistory.MODES.size() * 210 - 12)) / 2
+	var x := (1152 - (ArcadeHistory.MODES.size() * 210 - 12)) / 2.0
 	for key in ArcadeHistory.MODES:
 		var tab := _button(ArcadeHistory.MODES[key], Rect2(x, 140, 198, 58), Color("#e4edf1"))
 		tab.add_theme_font_size_override("font_size", 21)
@@ -65,8 +65,14 @@ func _ready() -> void:
 	if not result.is_empty():
 		_build_entry()
 	else:
-		previous_page = _button("‹", Rect2(386, 529, 88, 60), Color("#e4edf1"))
-		next_page = _button("›", Rect2(678, 529, 88, 60), Color("#e4edf1"))
+		previous_page = _button("", Rect2(386, 529, 88, 60), Color("#e4edf1"))
+		previous_page.icon = preload("res://assets/ui/previous.svg")
+		previous_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		previous_page.tooltip_text = "CUSTOM_PREVIOUS"
+		next_page = _button("", Rect2(678, 529, 88, 60), Color("#e4edf1"))
+		next_page.icon = preload("res://assets/ui/next.svg")
+		next_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		next_page.tooltip_text = "CUSTOM_NEXT"
 		page_label = LOOK.label(canvas, "", Rect2(478, 529, 196, 60), 25)
 		previous_page.pressed.connect(_change_page.bind(-1))
 		next_page.pressed.connect(_change_page.bind(1))

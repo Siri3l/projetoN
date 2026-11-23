@@ -1,6 +1,6 @@
 extends Control
 
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
 const ART = preload("res://scenes/combat/avatar_art.gd")
 var selected := -1
@@ -19,7 +19,7 @@ func _ready() -> void:
 	preview.add_theme_stylebox_override("panel", LOOK.box(Color("#e7f3ee")))
 	canvas.add_child(preview)
 	fighter_name = LOOK.label(preview, "", Rect2(8, 18, 400, 52), 25)
-	custom_preview = preload("res://character/player.tscn").instantiate()
+	custom_preview = preload("res://scenes/character/player.tscn").instantiate()
 	preview.add_child(custom_preview)
 	custom_preview.position = Vector2(113, 179)
 	custom_preview.scale = Vector2(.34, .34)
@@ -29,7 +29,7 @@ func _ready() -> void:
 	ids.append_array(ROSTER.active_indices())
 	for i in range(ids.size()):
 		var index := ids[i]
-		var tile := _button(canvas, "", Rect2(32 + (i % 3) * 218, 148 + (i / 3) * 146, 206, 136), _fighter_key(index))
+		var tile := _button(canvas, "", Rect2(32 + (i % 3) * 218, 148 + int(i / 3.0) * 146, 206, 136), _fighter_key(index))
 		tile.name = "Fighter_%d" % index
 		var picture := _picture(tile, Rect2(52, 5, 102, 84))
 		if index == -1:

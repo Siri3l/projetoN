@@ -36,14 +36,18 @@ func run() -> void:
 	var large: bool = access.options.large_text
 	access.update_option("reduced_motion", false)
 	access.update_option("large_text", false)
-	var menu = await open_scene("res://menu/main_menu.tscn")
+	var menu = await open_scene("res://scenes/menu/main_menu.tscn")
 	var button: Button = menu.start_button
 	require(menu.language_buttons.size() == 4, "Languages must be circular buttons on the main menu")
+	for language_button: Button in menu.language_buttons:
+		require(language_button.size.x == language_button.size.y and language_button.get_theme_stylebox("normal").radius >= 30, "Language buttons must use the circular artwork")
+		require(language_button.icon_alignment == HORIZONTAL_ALIGNMENT_CENTER and language_button.vertical_icon_alignment == VERTICAL_ALIGNMENT_CENTER, "Flags must be centered on both axes")
 	menu.language_buttons[1].pressed.emit()
 	require(TranslationServer.get_locale() == "en", "Menu flags must change language immediately")
 	menu.language_buttons[0].pressed.emit()
 	require(button.size.x == button.size.y and button.size.x >= 240, "Play must be a large circular button")
 	require(button.get_global_rect().get_center().x > 576 and menu.player.global_position.x < 576, "Character left; play right")
+	require(button.get_parent().position.x > 690 and button.get_parent().position.y < 300, "Play must sit higher and farther right on the menu canvas")
 	require(menu.get_node("CenterContainer/ClickMe").text == "MENU_CLICK_ME", "Character needs a click invitation")
 	menu._process(.3)
 	require(absf(menu.title.rotation_degrees) > .1 and absf(menu.title.rotation_degrees) <= 4.0, "Title must gently rock")
@@ -56,7 +60,7 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var settings = current_scene
-	require(settings.scene_file_path == "res://menu/settings_menu.tscn" and settings.volume_sliders.size() == 3, "Settings must contain simple audio controls")
+	require(settings.scene_file_path == "res://scenes/menu/settings_menu.tscn" and settings.volume_sliders.size() == 3, "Settings must contain simple audio controls")
 	require(settings.find_children("Language", "OptionButton", true, false).is_empty() and settings.find_children("ReducedMotion", "CheckButton", true, false).is_empty(), "Remove language and motion controls from settings")
 	var slider: HSlider = settings.volume_sliders["Music"]
 	var before: float = slider.value
@@ -94,11 +98,11 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	require(current_scene.scene_file_path == "res://scenes/minigame_select.tscn", "Play must open the games")
-	menu = await open_scene("res://menu/main_menu.tscn")
+	menu = await open_scene("res://scenes/menu/main_menu.tscn")
 	menu.get_node("CenterContainer/PlayerCustom").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene.scene_file_path == "res://character/character_creator.tscn", "Clicking the character must open customization")
+	require(current_scene.scene_file_path == "res://scenes/character/character_creator.tscn", "Clicking the character must open customization")
 	access.update_option("reduced_motion", reduced)
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)

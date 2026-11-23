@@ -18,6 +18,8 @@ func receive_card(new_card):
 
 	card = new_card
 	occupied = true
+	self_modulate.a = 0.0
+	$Number.hide()
 
 	print("[Slot]", name, "recebeu", new_card.name)
 	return true
@@ -26,6 +28,8 @@ func remove_card():
 	clear_feedback()
 	card = null
 	occupied = false
+	self_modulate.a = 1.0
+	$Number.show()
 	print("[Slot]", name, "liberado.")
 func show_feedback(correct: bool):
 	if is_instance_valid(card):

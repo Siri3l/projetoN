@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://brah1hacp5stb"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://gbmpvi7s3uma" path="res://scenes/intro/intro_ndc.gd" id="1_4e7bi"]
-[ext_resource type="Texture2D" uid="uid://dfu6d1r5qww21" path="res://images/ndc_logo.png" id="1_n768l"]
+[ext_resource type="Texture2D" uid="uid://dfu6d1r5qww21" path="res://assets/branding/ndc_logo.png" id="1_n768l"]
 
 [sub_resource type="Animation" id="Animation_4e7bi"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Overlay:color")
+tracks/0/path = NodePath("Overlay:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +25,7 @@ length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Overlay:color")
+tracks/0/path = NodePath("Overlay:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -49,14 +50,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4e7bi")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2006768470]
+[node name="Background" type="TextureRect" parent="." unique_id=2006768470]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 2
+texture = ExtResource("solid_svg")
+expand_mode = 1
+self_modulate = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="." unique_id=1726458083]
 layout_mode = 1
@@ -94,14 +98,17 @@ scale = Vector2(0.6575166, 0.6575166)
 pivot_offset = Vector2(221.28717, 227.37068)
 texture = ExtResource("1_n768l")
 
-[node name="Overlay" type="ColorRect" parent="." unique_id=759253698]
+[node name="Overlay" type="TextureRect" parent="." unique_id=759253698]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 2
+texture = ExtResource("solid_svg")
+expand_mode = 1
+self_modulate = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1643427867]
 libraries/ = SubResource("AnimationLibrary_r4b26")

@@ -1,6 +1,6 @@
 extends Control
 
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 
 func _ready() -> void:
 	var canvas := LOOK.canvas(self)

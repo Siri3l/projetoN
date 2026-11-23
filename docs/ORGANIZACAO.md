@@ -4,14 +4,14 @@
 
 | Tarefa | Onde editar |
 | --- | --- |
-| Navegação inicial | `menu/main_menu.gd` e `scenes/minigame_select.tscn` |
+| Navegação inicial | `scenes/menu/main_menu.gd` e `scenes/minigame_select.tscn` |
 | Movimentos, durações e sequências | `scenes/ginastica/ginastica_minigame.gd`. O dicionário `movements` associa cada identificador ao nome, à imagem e à voz em português. As demais vozes seguem o mesmo identificador em `audio/professora/<idioma>/`. |
 | Apresentação da ginástica e dicas | `scenes/ginastica/gym_presentation.gd` e `scenes/ginastica/gym_judges.gd` |
 | Seleção de lutador e lista de adversários | `scenes/combat/fighter_select.gd` e `scenes/combat/enemy_roster.gd`. O identificador `id` é usado no progresso salvo. Preserve-o ao trocar apenas a arte ou o nome. |
 | Regras de combate e animações | `scenes/combate_minigame.gd` resolve a rodada. `scenes/combat/combat_presentation.gd` anima o resultado. `scenes/combat/card_theme.gd` associa a arte marcial aos nomes das cartas. |
-| Personalização | `character/kids_customization.gd` organiza as cinco abas sem rolagem. `character/player.gd` aplica peças e movimentos. `character/character_data.gd` compartilha a aparência durante a sessão. |
+| Personalização | `scenes/character/kids_customization.gd` organiza as quatro abas. `scenes/character/player.gd` aplica as peças de `assets/characters/avatar/` e executa os movimentos. `scenes/character/character_data.gd` salva a aparência entre sessões. |
 | Progresso, recordes e opções | `scripts/core/GameData.gd`, `scripts/core/arcade_history.gd` e `scripts/accessibility.gd`. Os dados locais ficam em `user://`. |
-| Idiomas, créditos e desenhos | `translations/text_translation.csv`, `scenes/credits/credits_data.gd` e `assets/`. As variantes coloríveis das formas estão em `assets/formas/decoracao/`. |
+| Idiomas, créditos e desenhos | `translations/text_translation.csv`, `scenes/credits/credits_data.gd` e `assets/`. As variantes coloríveis das formas estão em `assets/ui/shapes/`. |
 
 ## O que foi revisado
 
@@ -22,9 +22,11 @@
 - Foram removidos um ícone antigo de saída, ícones Icons8 sem referência e três imagens de interface que não eram mais usadas.
 - O executável de distribuição usa um destino dentro de `build/`. Testes, capturas locais e a planilha de edição ficam fora do pacote. A fonte dos textos é o CSV.
 
-## Arquivos mantidos para revisão posterior
+## Artes e arquivos de edição
 
-O cenário original em `assets/background/ana_laura_background.svg`, as faixas alternativas de música, as gravações OGG originais da ginástica, as fontes alternativas, os SVGs originais das formas e a planilha de tradução permanecem como materiais de autoria. A ausência de uma referência literal é insuficiente para apagar um recurso. Cabelos, roupas, adversários e vozes podem ser carregados por caminhos montados no código ou por UID.
+Os SVGs dos cenários ficam em `assets/environments/` e as molduras da interface em `assets/ui/theme/`. As animações usam as artes desses arquivos. As imagens dos movimentos e o retrato da professora ficam em `assets/gymnastics/`. A planilha de tradução, as versões alternativas de áudio e as gravações originais foram preservadas. Recursos como roupas, faixas de graduação, adversários e vozes são carregados por caminhos montados no código.
+
+As próximas artes SVG dos movimentos de ginástica usam a imagem de ponte como referência de tamanho e enquadramento. A página padrão mede 920 × 709, com `viewBox="0 0 920 709"`. As imagens são exibidas proporcionalmente e centralizadas nas áreas da apresentação e das cartas. As demais artes serão substituídas futuramente.
 
 As pendências de autoria e redistribuição estão no [inventário de licenças](LICENCAS.md).
 

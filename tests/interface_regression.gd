@@ -5,8 +5,8 @@ extends SceneTree
 var failures: Array[String] = []
 var capture := false
 var paths := [
-	"res://menu/main_menu.tscn", "res://menu/settings_menu.tscn",
-	"res://character/character_creator.tscn", "res://scenes/combat/style_select.tscn",
+	"res://scenes/menu/main_menu.tscn", "res://scenes/menu/settings_menu.tscn",
+	"res://scenes/character/character_creator.tscn", "res://scenes/combat/style_select.tscn",
 	"res://scenes/combat/fighter_select.tscn",
 	"res://scenes/minigame_select.tscn", "res://scenes/combate_minigame.tscn",
 	"res://scenes/victory_screen.tscn", "res://scenes/combate_defeat_screen.tscn",
@@ -144,7 +144,7 @@ func run_checks() -> void:
 		require(gym.presentation.played_movements.is_empty(), "Wrong sequence started a performance")
 		var slots = gym.get_node("Timeline/HBoxContainer").get_children()
 		for i in range(3):
-			var border = slots[i].card.get_node_or_null("FeedbackBorder")
+			var border = slots[i].card.get_node_or_null("ContentViewport/Contents/FeedbackBorder")
 			require(border != null, "Card has no automatic feedback border")
 			if border:
 				var color: Color = border.get_theme_stylebox("panel").border_color
@@ -215,7 +215,7 @@ func run_checks() -> void:
 		require(current_scene.scene_file_path == "res://scenes/victory_screen.tscn", "Ceremony must lead to infinite or menu choices")
 		Engine.time_scale = 1.0
 	# Customization: every selector, garment and color reaches the live SVG avatar.
-	var creator = await open_scene("res://character/character_creator.tscn")
+	var creator = await open_scene("res://scenes/character/character_creator.tscn")
 	var editor = creator.get_node("KidsCustomization")
 	for part in ["hair", "eyes", "mouth", "nose", "shirt", "pants", "shoe"]:
 		var counts := {"hair": 4, "eyes": 3, "mouth": 3, "nose": 2, "shirt": editor.player.SHIRT_STYLE_COUNT, "pants": editor.player.PANTS_STYLE_COUNT, "shoe": editor.player.SHOE_STYLE_COUNT}
@@ -270,7 +270,7 @@ func run_checks() -> void:
 	for key in ["skin_index", "hair_index", "hair_color_index", "eyes_index", "mouth_index", "nose_index", "shirt_index", "pants_index", "shoe_index", "shirt_color_index", "pants_color_index", "shoe_color_index"]:
 		saved[key] = data.get(key)
 	data.save_character(editor.player)
-	var preview_player = load("res://character/player.tscn").instantiate()
+	var preview_player = load("res://scenes/character/player.tscn").instantiate()
 	root.add_child(preview_player)
 	data.apply_to_player(preview_player)
 	require(preview_player.shirt_color_index == 4 and preview_player.shirt_body.texture == editor.player.shirt_body.texture, "Saved outfit did not transfer to another avatar")

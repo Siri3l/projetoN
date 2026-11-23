@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+const ART := preload("res://scripts/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/svg_style.gd")
+
 func system_locale(language: String) -> String:
 	return {"pt": "pt_BR", "en": "en", "es": "es", "fr": "fr"}.get(language.left(2).to_lower(), "en")
 
@@ -8,18 +11,19 @@ signal changed
 
 var options := {"palette": 0, "contrast": false, "narration": false, "captions": true, "reduced_motion": false, "large_text": false, "slow_teaching": false, "readable_font": false}
 var readable_font := SystemFont.new()
-var interface_font: Font = preload("res://tema_principal.tres").default_font
-var root_theme: Theme = preload("res://tema_principal.tres").duplicate()
+var interface_font: Font = preload("res://assets/ui/theme/interface.tres").default_font
+# Apply the scripted SVG theme after the SceneTree exists, including when debugging.
+var root_theme: Theme = preload("res://assets/ui/theme/interface.tres").duplicate()
 var panel: PanelContainer
 var caption: Label
 var last_focus: Control
 var voices: PackedStringArray
-var shade: ColorRect
+var shade: TextureRect
 var saved_focus_modes: Dictionary = {}
 
 func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
-		Input.set_custom_mouse_cursor(load("res://scenes/shared/visuals/cursor.png"))
+		Input.set_custom_mouse_cursor(load("res://assets/ui/cursor.png"))
 	readable_font.font_names = PackedStringArray(["Segoe UI", "Arial", "sans-serif"])
 	var language_config := ConfigFile.new()
 	TranslationServer.set_locale(system_locale(OS.get_locale_language()))
@@ -46,21 +50,18 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_shadow_color", Color.BLACK)
 	caption.add_theme_constant_override("shadow_outline_size", 3)
 	add_child(caption)
-	shade = ColorRect.new()
-	shade.color = Color(0, 0, 0, .65)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
+	shade = ART.background(self)
+	shade.self_modulate = Color(0, 0, 0, .65)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.hide()
 	panel = PanelContainer.new()
-	panel.theme = preload("res://tema_principal.tres").duplicate()
+	panel.theme = preload("res://assets/ui/theme/interface.tres").duplicate()
 	panel.theme.default_font_size = 20
 	panel.theme.default_font = interface_font
 	panel.position = Vector2(226, 58)
 	panel.size = Vector2(700, 590)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#10283c")
+	var style := SVG_STYLE.new(Color("#10283c"), Color.TRANSPARENT, 0, 18)
 	style.set_content_margin_all(24)
-	style.set_corner_radius_all(18)
 	panel.add_theme_stylebox_override("panel", style)
 	panel.add_theme_color_override("font_color", Color.WHITE)
 	add_child(panel)
@@ -177,17 +178,10 @@ func _apply_control(node: Control) -> void:
 		node.set_meta("a11y_focus", true)
 		node.focus_mode = Control.FOCUS_ALL
 		node.focus_entered.connect(func(): speak(tr(node.text) if not node.text.is_empty() else tr(node.tooltip_text)))
-	if node is BaseButton:
-		var focus := StyleBoxFlat.new()
-		focus.bg_color = Color.TRANSPARENT
-		var normal_style := node.get_theme_stylebox("normal") as StyleBoxFlat
-		if normal_style != null:
-			focus.corner_radius_top_left = normal_style.corner_radius_top_left
-			focus.corner_radius_top_right = normal_style.corner_radius_top_right
-			focus.corner_radius_bottom_left = normal_style.corner_radius_bottom_left
-			focus.corner_radius_bottom_right = normal_style.corner_radius_bottom_right
-		focus.border_color = Color("#ffdc70")
-		focus.set_border_width_all(5)
+	if node is BaseButton and not node.has_meta("a11y_surface_focus"):
+		var normal_style := node.get_theme_stylebox("normal") as SVG_STYLE
+		var radius := normal_style.radius if normal_style != null else 18
+		var focus := SVG_STYLE.new(Color.TRANSPARENT, Color("#ffdc70"), 5, radius)
 		node.add_theme_stylebox_override("focus", focus)
 	if node is Label or node is BaseButton:
 		if not node.has_meta("a11y_color"):

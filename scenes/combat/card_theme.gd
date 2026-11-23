@@ -10,5 +10,5 @@ static func title(action: String) -> String:
 
 static func texture_path(action: String) -> String:
 	if is_classic(action):
-		return "res://assets/combat/%s.svg" % action
+		return "res://assets/combat/icons/%s.svg" % action
 	return "res://assets/combat/styles/%s/%s.svg" % [GameData.combat_style, action]

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cvib7y725b6mj"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combate_minigame.gd" id="1_5n2ay"]
-[ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://character/player.tscn" id="2_x0qw3"]
-[ext_resource type="Texture2D" uid="uid://bc7s2e2xn3f13" path="res://assets/icons/heart.svg" id="3_crt0y"]
-[ext_resource type="Texture2D" uid="uid://dki74f41pwucs" path="res://assets/enemies/jellyfish.svg" id="4_crt0y"]
+[ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://scenes/character/player.tscn" id="2_x0qw3"]
+[ext_resource type="Texture2D" uid="uid://bc7s2e2xn3f13" path="res://assets/combat/icons/heart.svg" id="3_crt0y"]
+[ext_resource type="Texture2D" uid="uid://dki74f41pwucs" path="res://assets/combat/enemies/jellyfish.svg" id="4_crt0y"]
 
 [node name="CombateMinigame" type="Control" unique_id=753386513]
 layout_mode = 3
@@ -14,14 +15,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5n2ay")
 
-[node name="Background" type="ColorRect" parent="." unique_id=428929118]
+[node name="Background" type="TextureRect" parent="." unique_id=428929118]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 0.9607843, 0.8745098, 1)
+mouse_filter = 2
+texture = ExtResource("solid_svg")
+expand_mode = 1
+self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=2115118987]
 custom_minimum_size = Vector2(0, 76)

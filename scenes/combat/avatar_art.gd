@@ -7,7 +7,7 @@ static func dress(avatar: Node2D) -> void:
 
 static func fighter_texture(index: int) -> Texture2D:
 	var roster = preload("res://scenes/combat/enemy_roster.gd")
-	return load("res://assets/enemies/%s.svg" % roster.entry(index, GameData.combat_style).texture)
+	return load("res://assets/combat/enemies/%s.svg" % roster.entry(index, GameData.combat_style).texture)
 
 static func dress_fighter(avatar: Node2D) -> Sprite2D:
 	dress(avatar)
@@ -54,7 +54,7 @@ static func attach(picture: TextureRect, action: String, use_roster := false) ->
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	viewport.world_2d = World2D.new()
 	picture.add_child(viewport)
-	var avatar := preload("res://character/player.tscn").instantiate()
+	var avatar := preload("res://scenes/character/player.tscn").instantiate()
 	viewport.add_child(avatar)
 	dress(avatar)
 	avatar.get_node("AnimationPlayer").stop()

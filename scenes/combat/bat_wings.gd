@@ -1,8 +1,8 @@
 extends Node2D
 
-const BODY := preload("res://assets/enemies/gato_morcego/body.svg")
-const LEFT_WING := preload("res://assets/enemies/gato_morcego/left_wing.svg")
-const RIGHT_WING := preload("res://assets/enemies/gato_morcego/right_wing.svg")
+const BODY := preload("res://assets/combat/enemies/gato_morcego/body.svg")
+const LEFT_WING := preload("res://assets/combat/enemies/gato_morcego/left_wing.svg")
+const RIGHT_WING := preload("res://assets/combat/enemies/gato_morcego/right_wing.svg")
 
 # Coordinates measured in the original drawing. All three layers share its crop.
 const ART_CENTER := Vector2(1285, 985)

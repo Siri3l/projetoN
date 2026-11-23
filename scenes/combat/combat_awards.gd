@@ -1,9 +1,10 @@
 extends Control
 
+const ART := preload("res://scripts/svg_art.gd")
 const SHAPES = preload("res://scripts/ui_shapes.gd")
 
 signal award_finished
-const LOOK = preload("res://menu/menu_look.gd")
+const LOOK = preload("res://scenes/menu/menu_look.gd")
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
 var avatar: Node2D
 var defeated_characters: Array[Node2D] = []
@@ -17,6 +18,7 @@ var sound: AudioStreamPlayer
 func build(screen: Control) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ART.place(self, preload("res://assets/environments/combat/podium.svg"), Rect2(0, 0, 1152, 720))
 	DisplayServer.tts_stop()
 	Accessibility.caption.text = ""
 	Accessibility.caption.hide()
@@ -39,16 +41,16 @@ func build(screen: Control) -> void:
 		if entry.id not in GameData.combat_defeated_ids:
 			continue
 		var character := Sprite2D.new()
-		character.texture = load("res://assets/enemies/%s.svg" % entry.texture)
+		character.texture = load("res://assets/combat/enemies/%s.svg" % entry.texture)
 		character.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var factor := minf(164.0 / character.texture.get_width(), 144.0 / character.texture.get_height())
 		character.scale = Vector2.ONE * factor
 		character.name = "Defeated_" + entry.id
-		character.position = Vector2([124, 330, 822, 1028][count % 4], 280 + (count / 4) * 174)
+		character.position = Vector2([124, 330, 822, 1028][count % 4], 280 + int(count / 4.0) * 174)
 		add_child(character)
 		defeated_characters.append(character)
 		count += 1
-	avatar = preload("res://character/player.tscn").instantiate()
+	avatar = preload("res://scenes/character/player.tscn").instantiate()
 	avatar.name = "Medalist"
 	avatar.position = Vector2(458, 300)
 	avatar.scale = Vector2(.42, .42)
@@ -86,7 +88,7 @@ func build(screen: Control) -> void:
 	replay.text = "COMBAT_PLAY_AGAIN"
 	replay.position = Vector2(440, 638)
 	replay.size = Vector2(272, 64)
-	replay.icon = preload("res://assets/combat/retry.svg")
+	replay.icon = preload("res://assets/combat/icons/retry.svg")
 	replay.expand_icon = true
 	replay.add_theme_constant_override("icon_max_width", 42)
 	LOOK.button(replay, Color("#f5ce71"))
@@ -128,13 +130,6 @@ func _present() -> void:
 	finished = true
 	replay.grab_focus()
 	award_finished.emit()
-
-func _draw() -> void:
-	draw_rect(Rect2(0, 0, 1152, 720), Color("#fff3dc"))
-	draw_texture_rect(SHAPES.DISK, Rect2(356, 170, 440, 440), false, Color("#f8e7b0"))
-	draw_rect(Rect2(0, 531, 1152, 189), Color("#dae8df"))
-	LOOK.box(Color("#78b7a5"), 22).draw(get_canvas_item(), Rect2(440, 573, 272, 58))
-	draw_texture_rect(SHAPES.LINE, Rect2(463, 581, 226, 10), false, Color("#fff3ce"))
 
 func _confetti() -> void:
 	for i in range(28):

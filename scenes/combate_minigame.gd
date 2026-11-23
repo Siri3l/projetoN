@@ -211,7 +211,7 @@ func _prepare_enemy_turn() -> void:
 
 func update_enemy_visual():
 	var entry: Dictionary = enemy_entry()
-	$Arena/EnemyArea/EnemyVisual.texture = load("res://assets/enemies/%s.svg" % entry.texture)
+	$Arena/EnemyArea/EnemyVisual.texture = load("res://assets/combat/enemies/%s.svg" % entry.texture)
 	presentation.set_enemy(current_enemy_index)
 
 func _request_enemy_skip(to_boss := false) -> void:
@@ -299,7 +299,7 @@ func update_lives(container: HBoxContainer, health: int, animated := false):
 	for i in range(container.get_child_count()):
 		var heart = container.get_child(i)
 		if i < health:
-			heart.texture = preload("res://assets/icons/heart.svg")
+			heart.texture = preload("res://assets/combat/icons/heart.svg")
 			heart.show()
 			heart.scale = Vector2.ONE
 			heart.modulate = Color.WHITE
@@ -358,7 +358,7 @@ func _on_back_button_pressed():
 	print("[Combate] Jogador saiu do combate.")
 
 	get_tree().change_scene_to_file(
-		"res://menu/main_menu.tscn"
+		"res://scenes/menu/main_menu.tscn"
 	)
 
 

@@ -100,7 +100,7 @@ func run() -> void:
 	credits.get_node("MenuCanvas/BackButton").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene.scene_file_path == "res://menu/main_menu.tscn", "Credits back button must return to the menu")
+	require(current_scene.scene_file_path == "res://scenes/menu/main_menu.tscn", "Credits back button must return to the menu")
 	access.update_option("reduced_motion", reduced)
 	current_scene.free()
 	Input.set_custom_mouse_cursor(null)
