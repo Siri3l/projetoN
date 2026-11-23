@@ -20,6 +20,7 @@ var locked := false
 var tween_rot: Tween
 var tween_hover: Tween
 var tween_handle: Tween
+var feedback_shake: Tween
 
 var last_mouse_pos: Vector2
 var mouse_velocity: Vector2
@@ -88,9 +89,13 @@ func setup_card_contents():
 	)
 	if size.x > size.y * 1.7:
 		movement_image.position = Vector2(6, 8)
-		movement_image.size = Vector2(64, size.y - 16)
-		movement_name.position = Vector2(76, 4)
-		movement_name.size = Vector2(size.x - 82, size.y - 8)
+		movement_image.size = Vector2(88, size.y - 16)
+		movement_name.position = Vector2(100, 4)
+		movement_name.size = Vector2(size.x - 106, size.y - 8)
+	if get_tree().current_scene.sandbox_mode:
+		movement_name.hide()
+		movement_image.position = Vector2(8, 6)
+		movement_image.size = size - Vector2(16, 12)
 func setup_movement():
 	var game = get_tree().current_scene
 
@@ -101,7 +106,7 @@ func setup_movement():
 	var movement = game.movements[movement_id]
 
 	movement_name.text = "GYM_CARD_" + movement_id.to_upper()
-	tooltip_text = tr(str(movement["name"]))
+	set_meta("spoken_label", tr(str(movement["name"])))
 	movement_name.add_theme_font_override("font", Accessibility.interface_font)
 	movement_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -268,7 +273,7 @@ func remove_from_slot():
 	z_index = 0
 
 	get_tree().current_scene.organize_hand()
-	tooltip_text = tr(movement_name.text)
+	set_meta("spoken_label", tr(movement_name.text))
 
 	print("[Card] Voltou para a mão:", name)
 
@@ -292,7 +297,7 @@ func show_feedback(correct: bool) -> void:
 	badge.add_theme_stylebox_override("panel", SVG_STYLE.new(color, Color.TRANSPARENT, 0, 8))
 	var symbol := preload("res://assets/ui/theme/confirm.svg") if correct else preload("res://assets/ui/theme/cross.svg")
 	ART.background(badge, symbol)
-	tooltip_text = tr(movement_name.text) + ". " + tr("GYM_CARD_RETURN")
+	set_meta("spoken_label", tr(movement_name.text) + ". " + tr("GYM_CARD_RETURN"))
 	if not correct:
 		var return_picture := TextureRect.new()
 		return_picture.name = "ReturnToHandHint"
@@ -304,9 +309,16 @@ func show_feedback(correct: bool) -> void:
 		return_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		return_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		border.add_child(return_picture)
+		if not Accessibility.options.reduced_motion:
+			feedback_shake = create_tween()
+			for angle in [-.07, .07, -.035, 0.0]:
+				feedback_shake.tween_property(self, "rotation", angle, .09)
 
 
 func clear_feedback() -> void:
+	if feedback_shake and feedback_shake.is_running():
+		feedback_shake.kill()
+		rotation = 0.0
 	if has_meta("feedback_correct"):
 		remove_meta("feedback_correct")
 	var border := surface.get_node_or_null("FeedbackBorder")

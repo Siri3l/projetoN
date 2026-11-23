@@ -18,10 +18,10 @@ signal campaign_completed
 var current_enemy_index := 0
 var rounds_against_enemy := 0
 var planned_enemy_action := "soco"
-var took_damage := false
-var bonus_armed := false
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
 const BOSS_INDEX := ROSTER.BOSS_INDEX
+const FULL_HEART := preload("res://assets/combat/icons/heart.svg")
+const EMPTY_HEART := preload("res://assets/combat/icons/heart_empty.svg")
 
 var rps_actions := ROSTER.possible_actions(BOSS_INDEX)
 var boss_actions: Array = []
@@ -109,14 +109,9 @@ func choose_action(player_action: String):
 	var permitted: Array = rps_actions if current_enemy_index == BOSS_INDEX else actions
 	if not permitted.has(player_action):
 		return
-	var boosted := bonus_armed and GameData.combat_bonus_cards > 0
-	if boosted:
-		GameData.combat_bonus_cards -= 1
-	bonus_armed = false
-
 	round_processing = true
 	presentation.set_cards_locked(true, player_action)
-	presentation.refresh_bonus()
+
 
 	var enemy_action: String = planned_enemy_action
 
@@ -127,7 +122,7 @@ func choose_action(player_action: String):
 
 	var result := check_result(player_action, enemy_action)
 	# Keep the existing rules: the result is fixed before the central clash.
-	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "bonus": boosted, "applied": false}
+	last_round = {"player_action": player_action, "enemy_action": enemy_action, "result": result, "enemy_index": current_enemy_index, "applied": false}
 	round_prepared.emit(last_round.duplicate())
 	await presentation.play_contact(player_action)
 	if await _apply_enemy_skip():
@@ -136,14 +131,13 @@ func choose_action(player_action: String):
 	match result:
 		"vitoria":
 			GameData.combat_round_wins += 1
-			enemy_health = maxi(0, enemy_health - (2 if boosted else 1))
+			enemy_health = maxi(0, enemy_health - 1)
 
 		"derrota":
 			player_health -= 1
-			took_damage = true
+
 
 	last_round["applied"] = true
-	update_health(true)
 	round_resolved.emit(result)
 	await presentation.play_result(result, player_action, enemy_action)
 	if await _apply_enemy_skip():
@@ -172,8 +166,6 @@ func _finish_battle_if_needed() -> bool:
 		return true
 
 	if enemy_health <= 0:
-		if not took_damage and enemy_entry().id not in GameData.combat_defeated_ids:
-			GameData.combat_bonus_cards += 1
 		GameData.combat_losses.erase(current_enemy_index)
 		GameData.combat_lives_saved += player_health
 		GameData.record_combat_victory(enemy_entry().id)
@@ -186,11 +178,6 @@ func _finish_battle_if_needed() -> bool:
 		return true
 	return false
 
-func use_bonus_card() -> void:
-	if combat_finished or round_processing or GameData.combat_bonus_cards <= 0:
-		return
-	bonus_armed = not bonus_armed
-	presentation.refresh_bonus()
 
 func enemy_entry() -> Dictionary:
 	return ROSTER.entry(current_enemy_index, GameData.combat_style)
@@ -226,7 +213,7 @@ func _apply_enemy_skip() -> bool:
 	if requested_skip != current_enemy_index or combat_finished:
 		return false
 	round_processing = true
-	bonus_armed = false
+
 	presentation.guidance.stop_speech()
 	if current_enemy_index == BOSS_INDEX:
 		combat_finished = true
@@ -262,7 +249,7 @@ func advance_enemy():
 	update_enemy_visual()
 	# Recupera a vida do jogador.
 	player_health = max_health
-	took_damage = false
+
 
 	# Define a vida do próximo adversário.
 	enemy_max_health = get_enemy_max_health()
@@ -299,14 +286,15 @@ func update_lives(container: HBoxContainer, health: int, animated := false):
 	for i in range(container.get_child_count()):
 		var heart = container.get_child(i)
 		if i < health:
-			heart.texture = preload("res://assets/combat/icons/heart.svg")
+			heart.texture = FULL_HEART
 			heart.show()
 			heart.scale = Vector2.ONE
+			heart.rotation = 0.0
 			heart.modulate = Color.WHITE
-		elif animated and heart.visible:
+		elif animated and heart.texture == FULL_HEART:
 			presentation.animate_lost_heart(heart)
 		else:
-			heart.hide()
+			heart.texture = EMPTY_HEART
 
 
 func check_result(

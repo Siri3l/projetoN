@@ -81,35 +81,19 @@ func run() -> void:
 		game.choose_action("chute")
 		await until(ready)
 	require(game.current_enemy_index == 1 and not data.combat_help_active(1), "Assistance must end when advancing")
-	require(data.combat_bonus_cards == 1 and game.presentation.bonus_button.visible, "Flawless win must award a bonus card")
-	await snapshot("bonus")
-	var health: int = game.player_health
-	game.use_bonus_card()
-	require(game.bonus_armed and game.enemy_health == 3 and not game.round_processing and data.combat_bonus_cards == 1, "Arming bonus must not deal automatic damage or spend the card")
-	game.use_bonus_card()
-	require(not game.bonus_armed and data.combat_bonus_cards == 1, "Bonus selection should be cancellable before choosing a move")
-	game.use_bonus_card()
-	game.planned_enemy_action = "agarre"
-	game.choose_action("soco")
-	game.choose_action("soco")
-	require(game.enemy_health == 3 and data.combat_bonus_cards == 0, "Boosted damage must wait for contact and the card must be spent only once")
-	await until(ready)
-	require(game.enemy_health == 1 and game.player_health == health and not game.bonus_armed, "Bonus must deal exactly 2 damage only on a successful move")
-	# Finish a damaged stage: no extra card, even with a remaining bonus finisher.
-	game.took_damage = true
+	require(not game.find_child("BonusCard", true, false), "Double damage must be absent")
 	game.planned_enemy_action = "agarre"
 	game.choose_action("soco")
 	await until(ready)
-	require(game.current_enemy_index == 2 and data.combat_bonus_cards == 0, "Damaged victory must not earn a bonus")
-	game = await open_enemy(0)
-	for action in ["agarre", "soco"]:
-		data.combat_bonus_cards = 1
-		var player_before: int = game.player_health
-		game.use_bonus_card()
-		game.choose_action(action)
-		await until(ready)
-		require(game.enemy_health == 3 and data.combat_bonus_cards == 0, "Losing and drawing boosted moves must cause no enemy damage")
-		require(game.player_health == player_before - (1 if action == "agarre" else 0), "Boost must preserve normal defeat and draw rules")
+	require(game.enemy_health == 2, "A winning card must remove exactly one heart")
+	var help: Button = game.find_child("CardRulesButton", true, false)
+	help.pressed.emit()
+	await process_frame
+	var rules = game.get_node("CardRules")
+	var example = rules.find_child("Example", true, false)
+	require(example != null and example.get_child_count() >= 4, "Help must show the opponent card and illustrated winning cards")
+	rules.hide()
+	await process_frame
 	for index in range(7):
 		game = await open_enemy(index)
 		var action: String = game.planned_enemy_action
@@ -117,6 +101,15 @@ func run() -> void:
 			game._prepare_enemy_turn()
 			require(game.planned_enemy_action == action, "Fixed-move enemy changed its attack")
 		require(game.presentation.guidance.enemy_cards.size() == 1 and game.presentation.guidance.enemy_cards[0].action_id == action, "Fixed move must be shown as the matching card")
+		var preview: Button = game.presentation.guidance.enemy_cards[0]
+		var matching: Button
+		for card: Button in game.presentation.cards:
+			if card.action_id == action:
+				matching = card
+				break
+		var preview_style = preview.get_theme_stylebox("disabled")
+		var matching_style = matching.get_theme_stylebox("normal")
+		require(preview_style.fill_color == matching_style.fill_color and preview_style.border_color == matching_style.border_color, "The same move must have the same color on both sides")
 		await snapshot("enemy_%d" % index)
 	for index in [1, 2, 5, 6, 7]:
 		game = await open_enemy(index)
@@ -132,10 +125,13 @@ func run() -> void:
 		require(game.check_result(action, game.planned_enemy_action) == "vitoria", "Help must respect the bat's inverted results")
 	game = await open_enemy(0)
 	game.choose_action("agarre")
-	await until(func(): return game.player_health == 2)
 	var lost = game.get_node("Arena/PlayerArea/PlayerLives/Heart3")
+	await until(func(): return lost.texture.resource_path.ends_with("heart_lost.svg"))
 	require(lost.texture.resource_path.ends_with("heart_lost.svg"), "Damage must animate the official broken heart")
+	require(lost.size.x == 44 and game.player_health == 2, "Combat hearts must be larger and represent the current health")
+	require(game.presentation.comparison_cards[1].get_node("WinnerStar").visible, "Only the winning side must show a star")
 	await until(ready)
+	require(lost.visible and lost.texture.resource_path.ends_with("heart_empty.svg"), "Spent lives must keep an empty heart outline")
 	data.combat_style = "capoeira"
 	game = await open_enemy(4)
 	var belt = load("res://scenes/combat/belt_progress.gd")
@@ -143,13 +139,6 @@ func run() -> void:
 	var avatar = game.presentation.cards[0].picture.get_node("AvatarViewport").get_child(0)
 	require(avatar.shirt_index == character.shirt_index and avatar.skin_index == 5, "Changing martial art must preserve the outfit")
 	await snapshot("capoeira")
-	data.combat_bonus_cards = 1
-	game.enemy_health = 2
-	game.took_damage = true
-	game.use_bonus_card()
-	game.choose_action("soco")
-	await until(ready)
-	require(game.current_enemy_index == 5 and data.combat_bonus_cards == 0, "Bonus finisher must advance to next enemy without earning a damaged-stage reward")
 	data.combat_style = "jiujitsu"
 	require(belt.rank_colors(8)[0] == Color("#344454"), "Jiu-jitsu campaign must finish with black belt")
 	change_scene_to_file("res://scenes/menu/settings_menu.tscn")
@@ -158,7 +147,7 @@ func run() -> void:
 	require(current_scene.fullscreen_check.size.x >= 300 and current_scene.fullscreen_check.size.y >= 60, "Fullscreen button should have a large target")
 	await snapshot("settings")
 	data.reset_combat_run()
-	require(data.combat_losses.is_empty() and data.combat_bonus_cards == 0, "New campaign must clear aid and bonuses")
+	require(data.combat_losses.is_empty(), "New campaign must clear aid")
 	current_scene.free()
 	Engine.time_scale = 1
 	Input.set_custom_mouse_cursor(null)

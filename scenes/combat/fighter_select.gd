@@ -47,13 +47,9 @@ func _ready() -> void:
 			lock.name = "Lock"
 			lock.texture = preload("res://assets/ui/fighter_lock.svg")
 		tile.pressed.connect(_select.bind(index))
-		tile.mouse_entered.connect(_preview.bind(index))
-		tile.mouse_exited.connect(func(): _preview(selected))
-		tile.focus_entered.connect(_preview.bind(index))
-		tile.focus_exited.connect(func(): _preview(selected))
 		choices[index] = tile
 	var back := _button(canvas, "KEY_BACK", Rect2(32, 620, 240, 64), "KEY_BACK")
-	LOOK.exit_button(back)
+	LOOK.icon_button(back, preload("res://assets/ui/mode_back.svg"), "KEY_BACK", Vector2(172, 86))
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/combat/style_select.tscn"))
 	var fight := _button(canvas, "COMBAT_FIGHT", Rect2(744, 620, 332, 64), "COMBAT_FIGHT")
 	LOOK.button(fight, Color("#f5ce71"))
@@ -95,7 +91,7 @@ func _refresh_choices() -> void:
 			tile.get_node("Lock").visible = not unlocked
 			tile.get_node("Portrait").modulate.a = 1.0 if unlocked else 0.26
 		var hint := "COMBAT_LOCKED_BOSS" if id == ROSTER.BOSS_INDEX else "COMBAT_LOCKED_FIGHTER"
-		tile.tooltip_text = _fighter_key(id) if unlocked else hint
+		tile.set_meta("spoken_label", _fighter_key(id) if unlocked else hint)
 
 func _start() -> void:
 	if not GameData.is_fighter_unlocked(selected):
@@ -117,7 +113,7 @@ func _picture(parent: Control, bounds: Rect2) -> TextureRect:
 func _button(parent: Control, title: String, bounds: Rect2, tip: String) -> Button:
 	var button := Button.new()
 	button.text = title
-	button.tooltip_text = tip
+	button.set_meta("spoken_label", tip)
 	button.position = bounds.position
 	button.size = bounds.size
 	parent.add_child(button)

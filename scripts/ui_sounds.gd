@@ -85,6 +85,16 @@ func play_feedback(correct: bool) -> void:
 	feedback_player.stream = load("res://audio/ui/UI SFX_FEEDBACK_Positive.ogg" if correct else "res://audio/ui/UI SFX_FEEDBACK_Negative.ogg")
 	feedback_player.play()
 
+func play_prompt(parent: Node, prompt: String) -> void:
+	var locale := Accessibility.system_locale(TranslationServer.get_locale())
+	var player := AudioStreamPlayer.new()
+	player.name = "PromptVoice"
+	player.bus = "SFX"
+	player.stream = load("res://audio/ui/prompts/%s/%s.wav" % [locale, prompt])
+	parent.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+
 func stop_all() -> void:
 	for player in [click_player, slider_player, feedback_player]:
 		if is_instance_valid(player):

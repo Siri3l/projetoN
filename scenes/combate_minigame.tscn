@@ -86,7 +86,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayerLives" type="HBoxContainer" parent="Arena/PlayerArea" unique_id=1534265877]
-custom_minimum_size = Vector2(160, 32)
+custom_minimum_size = Vector2(160, 44)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -94,26 +94,26 @@ anchor_right = 0.5
 offset_left = -100.0
 offset_top = 42.0
 offset_right = 100.0
-offset_bottom = 74.0
+offset_bottom = 86.0
 theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Heart1" type="TextureRect" parent="Arena/PlayerArea/PlayerLives" unique_id=1127835468]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Heart2" type="TextureRect" parent="Arena/PlayerArea/PlayerLives" unique_id=2092634441]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Heart3" type="TextureRect" parent="Arena/PlayerArea/PlayerLives" unique_id=1527144578]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1
@@ -148,7 +148,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="EnemyLives" type="HBoxContainer" parent="Arena/EnemyArea" unique_id=198508406]
-custom_minimum_size = Vector2(160, 32)
+custom_minimum_size = Vector2(160, 44)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -156,26 +156,26 @@ anchor_right = 0.5
 offset_left = -100.0
 offset_top = 42.0
 offset_right = 100.0
-offset_bottom = 74.0
+offset_bottom = 86.0
 theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Heart1" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=672101086]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Heart2" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=1163694075]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Heart3" type="TextureRect" parent="Arena/EnemyArea/EnemyLives" unique_id=207199782]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 texture = ExtResource("3_crt0y")
 expand_mode = 1

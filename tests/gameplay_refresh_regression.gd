@@ -115,12 +115,11 @@ func run() -> void:
 			require(duration > .1 and boss.presentation.guidance.voice.stream.resource_path.contains("/" + locale + "/"), "All results must have local spoken clips in each language")
 	TranslationServer.set_locale("pt_BR")
 	data.endless_mode = true
-	data.gym_endless_size = 7
 	var gym = await open("res://scenes/ginastica/GinasticaMinigame.tscn")
 	await until_ready(gym)
 	require(gym.can_play and not gym.instruction.visible and not gym.hand_hint.visible, "Gym should have a single concise instruction")
-	require(not gym.get_node("Professora/VoicePlayer").playing, "Movement lessons must not play teaching speech")
-	require(gym.replay_button.icon != null, "Replay needs an icon and a short label")
+	require(gym.movement_voice.stream != null and gym.movement_voice.stream.resource_path.contains("/pt_BR/"), "Movement lessons must play recorded teaching speech in the active language")
+	require(gym.replay_button.icon.resource_path.ends_with("speaker.svg"), "Replay must show a speaker")
 	var hand: Control = gym.get_node("Timeline/Hand")
 	var slot = gym.get_node("Timeline/HBoxContainer").get_child(0)
 	for repeat in range(16):

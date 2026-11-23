@@ -83,13 +83,11 @@ func run() -> void:
 	TranslationServer.set_locale("pt_BR")
 	if capture:
 		DirAccess.make_dir_recursive_absolute("res://tmp/review")
-	var data = root.get_node("GameData")
-	data.gym_endless_size = 7
 	change_scene_to_file("res://scenes/victory_screen.tscn")
 	await process_frame
 	await process_frame
 	var options = current_scene.get_node("CenterContainer/VBoxContainer")
-	require("7" in options.get_node("EndlessButton/Count").text, "Options must show infinite mode starts at seven")
+	require(options.get_node("EndlessButton").get_meta("start_count") == 10, "Infinite mode must start at ten movements")
 	require(not options.has_node("SandboxButton"), "Post-award choices must offer only infinite or menu")
 	await snapshot("choices")
 	options.get_node("EndlessButton").pressed.emit()
@@ -103,9 +101,10 @@ func run() -> void:
 	var stages: Array[int] = []
 	gym.phase_changed.connect(func(value: int): stages.append(value))
 	await wait_ready(gym)
-	require(gym.get_node("BackButton/Icon").texture.resource_path.ends_with("menu_close.svg"), "The exit must use the main menu close icon")
-	for count in range(7, 11):
-		require(gym.endless_mode and gym.sequence.size() == count, "Infinite must progress through 7, 8, 9 and 10")
+	require(gym.get_node("BackButton").icon.resource_path.ends_with("mode_back.svg"), "The exit must use a large back arrow")
+	require(gym.endless_lives == 3 and gym.life_icons.size() == 3, "Infinite mode must start with three visible lives")
+	for round_index in range(2):
+		require(gym.endless_mode and gym.sequence.size() == 10, "Infinite must generate new sequences of ten movements")
 		var slots: Array = gym.get_node("Timeline/HBoxContainer").get_children()
 		var canvas := Rect2(0, 0, 1152, 720)
 		for window_size in [Vector2i(1024, 576), Vector2i(1280, 720), Vector2i(1920, 1080)]:
@@ -118,8 +117,8 @@ func run() -> void:
 			for card in gym.get_node("Timeline/Hand").get_children():
 				require(canvas.encloses(card.get_global_rect()), "Every hand card must fit on screen")
 		root.size = Vector2i(1152, 720)
-		await snapshot("%d_cards" % count)
-		if count == 10:
+		await snapshot("ten_cards_round_%d" % round_index)
+		if round_index == 0:
 			for locale in ["pt_BR", "en", "es", "fr"]:
 				TranslationServer.set_locale(locale)
 				for enlarged in [false, true]:
@@ -131,13 +130,13 @@ func run() -> void:
 						require(face.encloses(Rect2(card.movement_name.position, card.movement_name.size)), "Card caption must remain inside its surface: " + locale)
 			TranslationServer.set_locale("pt_BR")
 			access.update_option("large_text", original_large)
-		if count == 7:
 			var wrong: Array = gym.sequence.duplicate()
 			var first: String = wrong[0]
 			wrong[0] = wrong[1]
 			wrong[1] = first
 			fill(gym, wrong)
 			await create_timer(.4).timeout
+			require(gym.endless_lives == 2 and gym.life_icons[2].texture.resource_path.ends_with("heart_empty.svg"), "An incorrect sequence must cost exactly one life")
 			require(gym.judges.visible and gym.judges.hint_position == 0 and gym.judges.hint_count == 1, "Wrong placement must summon a subtle position hint")
 			require(slots[0].card.has_node("ContentViewport/Contents/FeedbackBorder/ReturnToHandHint"), "Wrong cards must show how to return to the hand")
 			await snapshot("judge_hint")
@@ -147,6 +146,7 @@ func run() -> void:
 			await drag(wrong_card, slots[0].get_global_rect().get_center())
 			require(wrong_card.locked and slots[0].card == wrong_card, "Dropping a hand card onto a slot must place it")
 			await create_timer(.4).timeout
+			require(gym.endless_lives == 1, "Another completed incorrect attempt must cost one more life")
 			for slot in slots:
 				if slot.occupied:
 					slot.card.remove_from_slot()
@@ -155,12 +155,16 @@ func run() -> void:
 		await wait_ready(gym)
 		require(gym.presentation.played_movements == expected, "Routine must preserve the selected movement order")
 		require(not gym.judges.visible and not stages.has(gym.Phase.JUDGING), "Correct play must continue without judge interruption")
-		if count == 10:
-			require(gym.sequence.size() == 10 and current_scene == gym, "Maximum size must repeat forever instead of ending")
-	gym._on_back_button_pressed()
+		require(gym.endless_lives == 1 and current_scene == gym, "Clearing a sequence must preserve the remaining life")
+	var wrong: Array = gym.sequence.duplicate()
+	wrong.reverse()
+	fill(gym, wrong)
+	require(await until(func(): return current_scene != null and current_scene.has_node("ArcadeBoard")), "The last mistake must end the game and offer the record")
+	var board = current_scene.get_node("ArcadeBoard")
+	require(board.result.mode == "gym_endless" and board.result.points > 0, "Infinite mode must have its own scored record")
+	board.close_button.pressed.emit()
 	await process_frame
-	await process_frame
-	require(not current_scene.has_node("ArcadeBoard"), "Infinite mode must end without a score")
+	require(root.get_node("ArcadeHistory").entries("gym_endless").is_empty(), "Skipping must leave the infinite record unsaved")
 	change_scene_to_file("res://scenes/ginastica/mode_select.tscn")
 	await process_frame
 	await process_frame

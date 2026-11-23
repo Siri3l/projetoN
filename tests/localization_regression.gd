@@ -41,14 +41,13 @@ func run() -> void:
 		keys[row[0]] = true
 		for cell in row:
 			require(not cell.is_empty(), "Missing translation: " + row[0])
-	root.get_node("GameData").gym_endless_size = 7
 	change_scene_to_file("res://scenes/ginastica/mode_select.tscn")
 	await process_frame
 	await process_frame
 	var modes = current_scene
 	var choices = modes.get_node("CenterContainer/VBoxContainer")
 	require(choices.get_node("VictoryMessage").visible == false, "Mode choice must not use a long paragraph")
-	require(choices.get_node("EndlessButton").size.x >= 400 and choices.get_node("SandboxButton").size.x >= 400, "Mode pictures must be large tap targets")
+	require(choices.get_node("EndlessButton").size.x >= 320 and choices.get_node("SandboxButton").size.x >= 320 and choices.get_node("MemoryButton").size.x >= 320, "Mode pictures must be large tap targets")
 	require(not choices.get_node("EndlessButton/Count").visible, "Normal mode must not show a numeric range")
 	for locale in ["pt_BR", "en", "es", "fr"]:
 		TranslationServer.set_locale(locale)
@@ -56,7 +55,7 @@ func run() -> void:
 		await process_frame
 		for key in keys:
 			require(TranslationServer.translate(key) != key, "Unresolved key in %s: %s" % [locale, key])
-		require(choices.get_node("EndlessButton").tooltip_text == modes.tr("GYM_MODE_NORMAL_HELP"), "Mode tooltip did not follow language change")
+		require(choices.get_node("EndlessButton").tooltip_text.is_empty() and choices.get_node("EndlessButton").get_meta("spoken_label") == modes.tr("GYM_MODE_NORMAL_HELP"), "Mode narration must follow the language without showing a tooltip")
 		for control in modes.find_children("*", "Control", true, false):
 			if control is Label or control is Button:
 				require(control.get_theme_font("font") == access.interface_font, "Mode choice must use the project font")

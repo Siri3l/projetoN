@@ -76,12 +76,16 @@ func run() -> void:
 	editor._choose_style("face_accessory", 2)
 	editor._choose_color("hair", 2)
 	require(player.eyes_index == 4 and player.hair_index == 6 and player.hair_accessory_index == 1, "All appearance options must remain freely combinable")
+	editor.show_page(0)
+	editor.next_step.pressed.emit()
+	require(editor.selected_page == 1 and not editor.previous_step.disabled, "The down arrow must move to the next section")
+	editor.previous_step.pressed.emit()
+	require(editor.selected_page == 0 and editor.previous_step.disabled, "The up arrow must return to the first section")
 	for page in range(editor.pages.size()):
 		editor.show_page(page)
 		await snapshot("page_%d" % page)
 	editor.show_page(1)
 	await snapshot("hairstyles")
-	editor._change_group(3)
 	await snapshot("hair_accessories")
 	require(editor.pages.size() == 4 and not player.has_node("Skeleton2D/Body/Head/Hat"), "Hat customization must be removed")
 	for feature in ["eyes", "mouth", "nose"]:
@@ -91,7 +95,6 @@ func run() -> void:
 		var sprite := player.get_node("Skeleton2D/Body/Head/" + feature.capitalize()) as Sprite2D
 		require(sprite.texture.resource_path.ends_with("%s_%02d.svg" % [feature, count]), "The last face option must use its own texture")
 	editor.show_page(2)
-	editor._change_group(1)
 	await snapshot("glasses")
 	var access = root.get_node("Accessibility")
 	var original_large: bool = access.options.large_text
@@ -103,15 +106,12 @@ func run() -> void:
 				root.size = window_size
 				for page in range(editor.pages.size()):
 					editor.show_page(page)
-					for group in editor.groups[page].size():
-						editor.group_index = group
-						editor._update_group()
-						await process_frame
-						await process_frame
-						for button in editor.groups[page][group].find_children("*", "BaseButton", true, false):
-							var rect: Rect2 = button.get_global_rect()
-							var bounds: Rect2 = editor.pages[page].get_global_rect().grow(1)
-							require(bounds.encloses(rect), "Choices must fit without scrolling: %s %s" % [locale, button.name])
+					await process_frame
+					await process_frame
+					for button in editor.pages[page].find_children("*", "BaseButton", true, false):
+						var rect: Rect2 = button.get_global_rect()
+						var bounds: Rect2 = editor.pages[page].get_parent().get_parent().get_global_rect().grow(1)
+						require(bounds.encloses(rect), "Choices must fit the visible section: %s %s" % [locale, button.name])
 	TranslationServer.set_locale("pt_BR")
 	root.size = Vector2i(1152, 720)
 	access.update_option("large_text", true)
@@ -125,6 +125,35 @@ func run() -> void:
 	for key in original:
 		require(copy.get(key) == player.get(key), "Saved appearance failed to transfer: " + key)
 	copy.free()
+	player.change_hair(2)
+	editor.find_child("DoneButton", true, false).pressed.emit()
+	await process_frame
+	await process_frame
+	require(current_scene.scene_file_path.ends_with("main_menu.tscn"), "Done must save and return to the menu")
+	change_scene_to_file("res://scenes/character/character_creator.tscn")
+	await process_frame
+	await process_frame
+	editor = current_scene.get_node("KidsCustomization")
+	require(editor.player.hair_index == 2, "Reopening must restore the character saved with Done")
+	editor.player.change_hair(7)
+	editor.find_child("BackButton", true, false).pressed.emit()
+	await process_frame
+	await process_frame
+	require(current_scene.scene_file_path.ends_with("main_menu.tscn"), "Back must save and return to the menu")
+	var restarted = load("res://scenes/character/character_data.gd").new()
+	root.add_child(restarted)
+	require(restarted.hair_index == 7, "A new session must load the appearance saved with Back")
+	restarted.free()
+	change_scene_to_file("res://scenes/character/character_creator.tscn")
+	await process_frame
+	await process_frame
+	editor = current_scene.get_node("KidsCustomization")
+	editor.player.change_hair(9)
+	editor.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	restarted = load("res://scenes/character/character_data.gd").new()
+	root.add_child(restarted)
+	require(restarted.hair_index == 9, "Closing the game window from the editor must also save the character")
+	restarted.free()
 	for key in original:
 		data.set(key, original[key])
 	current_scene.free()

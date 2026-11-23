@@ -50,19 +50,20 @@ func run() -> void:
 	await process_frame
 	var gym = current_scene
 	require(not gym.endless_mode and not gym.sandbox_mode and gym.sequence.size() == 2, "Normal selection must begin with two cards")
+	require(gym.challenge_levels == [2, 3, 4, 5, 6, 7, 8, 9, 10], "Normal mode must progress continuously until ten movements")
 	for movement in gym.movements.values():
 		movement.audio = "res://audio/missing_regression_audio.ogg"
 	Engine.time_scale = 40.0
 	require(await until(func(): return gym.can_play), "Normal round did not unlock")
-	gym._set_phase(gym.Phase.COMPLETE)
-	gym.current_level = gym.challenge_levels.size() - 1
-	gym.generate_new_sequence()
-	require(await until(func(): return gym.can_play), "Final normal round did not unlock")
-	for id in gym.sequence:
-		for card in gym.get_node("Timeline/Hand").get_children():
-			if card.movement_id == id:
-				gym.select_card(card)
-				break
+	require(gym.tutorial_hand.visible, "First round must use a visual prompt")
+	for count in range(2, 11):
+		require(await until(func(): return gym.can_play and gym.sequence.size() == count), "Each correct round must unlock the next movement count")
+		require(root.get_node("ArcadeHistory").pending.is_empty(), "Only the final round offers a record")
+		for id in gym.sequence:
+			for card in gym.get_node("Timeline/Hand").get_children():
+				if card.movement_id == id:
+					gym.select_card(card)
+					break
 	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/ginastica/awards.tscn"), "Normal completion must open the award ceremony")
 	Engine.time_scale = 1.0
 	var awards = current_scene
@@ -76,7 +77,27 @@ func run() -> void:
 	await process_frame
 	require(current_scene.scene_file_path == "res://scenes/victory_screen.tscn" and not current_scene.entry_mode, "Ceremony must lead to post-normal choices")
 	choices = current_scene.get_node("CenterContainer/VBoxContainer")
-	require(not choices.has_node("SandboxButton") and "7" in choices.get_node("EndlessButton/Count").text, "After normal mode offer only infinite from seven or menu")
+	require(not choices.has_node("SandboxButton") and choices.get_node("EndlessButton").get_meta("start_count") == 10, "After normal mode offer infinite from ten or menu")
+	var board = current_scene.get_node("ArcadeBoard")
+	require(board.result.mode == "gym_normal" and board.letter_keys.size() == 26, "Offer the normal record with an A-Z keyboard before continuing")
+	var expected_font: Font = access.readable_font if access.options.readable_font else access.interface_font
+	require(board.letter_keys[0].get_theme_font("font") == expected_font, "Keyboard letters must use the active interface font")
+	require(board.register_button.disabled and board.letter_slots.size() == 3, "An empty record must require three letters")
+	require(board.get_node("PromptVoice").stream.resource_path.ends_with("/pt_BR/arcade_initials.wav"), "The keyboard instruction must play in Portuguese")
+	await snapshot("record_keyboard")
+	for index in [0, 1, 2]:
+		board.letter_keys[index].pressed.emit()
+	require(board.initials == "ABC" and not board.register_button.disabled, "Three virtual keys must populate the record and enable saving")
+	board.erase_key.pressed.emit()
+	require(board.initials == "AB" and board.register_button.disabled, "Deleting a letter must disable saving")
+	board.letter_keys[3].pressed.emit()
+	board.register_button.pressed.emit()
+	require(board.saved and board.initials == "ABD", "Saving must use the corrected letters")
+	require(root.get_node("ArcadeHistory").entries("gym_normal").any(func(entry: Dictionary): return entry.initials == "ABD"), "The record must be written to the normal leaderboard")
+	board.close_button.pressed.emit()
+	await process_frame
+	require(not current_scene.has_node("ArcadeBoard"), "Closing the record must reveal the continue choice")
+	require(current_scene.get_node("PromptVoice").stream.resource_path.ends_with("/pt_BR/gym_continue.wav"), "The continue question must have local speech")
 	await snapshot("after_podium")
 	choices.get_node("MenuButton").pressed.emit()
 	await process_frame

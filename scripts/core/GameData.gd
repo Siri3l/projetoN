@@ -18,7 +18,6 @@ signal boss_jump_requested
 var menu_character_seed: int = randi()
 
 var endless_mode := false
-var gym_endless_size := 7
 var gym_sandbox_mode := false
 
 # Índice do adversário atual no minigame de Combate.
@@ -27,7 +26,6 @@ var combat_style := "jiujitsu"
 var combat_fighter := -1
 var combat_defeated_ids: Array[String] = []
 var combat_belt_level := 0
-var combat_bonus_cards := 0
 var combat_losses: Dictionary = {}
 var combat_time_ms := 0
 var combat_round_wins := 0
@@ -95,7 +93,6 @@ func reset_combat_run() -> void:
 	combat_current_enemy_index = 0
 	combat_defeated_ids.clear()
 	combat_belt_level = 0
-	combat_bonus_cards = 0
 	combat_losses.clear()
 	combat_time_ms = 0
 	combat_round_wins = 0

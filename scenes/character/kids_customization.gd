@@ -5,146 +5,95 @@ const SVG_STYLE := preload("res://scripts/svg_style.gd")
 const PLAYER_SCENE := preload("res://scenes/character/player.tscn")
 const CONFIRM := preload("res://assets/ui/theme/confirm.svg")
 const INK := Color("#26374b")
-const ACCENT := Color("#70bf9b")
+const LOOK := preload("res://scenes/menu/menu_look.gd")
+const SECTION_HEIGHT := 544.0
 var player: Node2D
 var pages: Array[Control] = []
-var tabs: Array[Button] = []
 var refreshers: Array[Callable] = []
 var selected_page := 0
 var helper: Label
-var groups: Array[Array] = [[], [], [], [], []]
-var group_index := 0
-var group_caption: Label
-var previous_group: Button
-var next_group: Button
+var sections: Control
+var previous_step: Button
+var next_step: Button
+var step_motion: Tween
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var ui_theme: Theme = preload("res://assets/ui/theme/interface.tres").duplicate()
-	ui_theme.default_font_size = 28
-	ui_theme.default_font = Accessibility.interface_font
-	for type in ["Label", "Button"]:
-		for color in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			ui_theme.set_color(color, type, INK)
-	theme = ui_theme
-	ART.background(self).self_modulate = Color("#fff6e6")
-	_label(self, "CUSTOM_TITLE", Rect2(32, 16, 800, 62), 36)
-	var preview := _panel(self, Rect2(32, 100, 400, 500), Color("#d9eff0"))
+	var canvas := LOOK.canvas(self)
+	var preview := _panel(canvas, Rect2(24, 24, 366, 548), Color("#d9eff0"))
 	preview.name = "Preview"
 	player = PLAYER_SCENE.instantiate()
 	player.name = "Avatar"
 	preview.add_child(player)
-	player.position = Vector2(67, 138)
+	player.position = Vector2(54, 154)
 	player.scale = Vector2(.43, .43)
 	CharacterData.apply_to_player(player)
-	var editor := _panel(self, Rect2(456, 100, 664, 500), Color.WHITE)
-	var tab_row := HBoxContainer.new()
-	editor.add_child(tab_row)
-	tab_row.position = Vector2(16, 16)
-	tab_row.size = Vector2(632, 68)
-	tab_row.add_theme_constant_override("separation", 8)
-	for key in ["CUSTOM_BODY", "KEY_HAIR", "CUSTOM_FACE", "CUSTOM_OUTFIT"]:
-		var index := tabs.size()
-		var tab := _button(key, Vector2(152, 64))
-		tab.add_theme_font_size_override("font_size", 21)
-		tab_row.add_child(tab)
-		tab.pressed.connect(show_page.bind(index))
-		tabs.append(tab)
-		var page := Control.new()
-		page.name = "Page%d" % index
-		page.position = Vector2(18, 98)
-		page.size = Vector2(628, 326)
-		editor.add_child(page)
-		pages.append(page)
-	previous_group = _arrow_button(Vector2(100, 58), false)
-	next_group = _arrow_button(Vector2(100, 58), true)
-	for button in [previous_group, next_group]:
-		editor.add_child(button)
-	previous_group.position = Vector2(18, 432)
-	next_group.position = Vector2(546, 432)
-	previous_group.pressed.connect(_change_group.bind(-1))
-	next_group.pressed.connect(_change_group.bind(1))
-	group_caption = _label(editor, "", Rect2(128, 432, 408, 58), 23)
-	group_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	group_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var body := _group(0, "CUSTOM_SKIN_HINT")
-	_label(body, "CUSTOM_SKIN_HINT", Rect2(), 28)
+	var editor := _panel(canvas, Rect2(414, 24, 714, SECTION_HEIGHT), Color("#fffaf0"))
+	editor.clip_contents = true
+	sections = Control.new()
+	editor.add_child(sections)
+	var body := _section("CUSTOM_BODY")
 	_palette(body, player.skin_colors, "skin", 8)
-	var hair := _group(1, "CUSTOM_PICK_HAIR")
-	_label(hair, "CUSTOM_PICK_HAIR", Rect2(), 28)
-	_gallery(hair, "hair", player.HAIR_STYLE_COUNT, false, [1, 2, 3, 11, 12, 4])
-	hair = _group(1, "CUSTOM_PICK_HAIR")
-	_label(hair, "CUSTOM_PICK_HAIR", Rect2(), 28)
-	_gallery(hair, "hair", player.HAIR_STYLE_COUNT, false, [5, 6, 7, 8, 9, 10])
-	hair = _group(1, "CUSTOM_COLOR")
-	_label(hair, "CUSTOM_COLOR", Rect2(), 28)
-	_palette(hair, player.hair_colors, "hair", 8)
-	hair = _group(1, "CUSTOM_HAIR_ACCESSORY")
-	_label(hair, "CUSTOM_HAIR_ACCESSORY", Rect2(), 28)
-	_gallery(hair, "hair_accessory", player.HAIR_ACCESSORY_COUNT, true)
-	hair = _group(1, "CUSTOM_ACCESSORY_COLOR")
-	_label(hair, "CUSTOM_ACCESSORY_COLOR", Rect2(), 28)
-	_palette(hair, player.CLOTHING_COLORS, "accessory", 8)
-	var face := _group(2, "CUSTOM_FACE")
+	var suits := HBoxContainer.new()
+	suits.add_theme_constant_override("separation", 10)
+	body.add_child(suits)
+	var outfit_names := ["CUSTOM_GYM_SUIT", "CUSTOM_KIMONO", "CUSTOM_BALLET", "CUSTOM_SPORTS", "CUSTOM_CASUAL"]
+	for index in [3, 4, 0, 1, 2]:
+		var button := _button("", Vector2(112, 112), Color("#e6e0f6"))
+		button.set_meta("spoken_label", outfit_names[index])
+		suits.add_child(button)
+		_preview_picture(button, _path("shirt", [7, 8, 9, 1, 2][index]), Rect2(25, 4, 62, 55))
+		_preview_picture(button, _path("pants", [7, 8, 9, 2, 1][index]), Rect2(28, 50, 56, 62))
+		button.pressed.connect(_outfit.bind(index))
+	var hair := _section("KEY_HAIR")
+	_gallery(hair, "hair", player.HAIR_STYLE_COUNT)
+	_palette(hair, player.hair_colors, "hair", 10, 47)
+	_selector(hair, "CUSTOM_HAIR_ACCESSORY", "hair_accessory", player.HAIR_ACCESSORY_COUNT)
+	_palette(hair, player.CLOTHING_COLORS, "accessory", 9, 38)
+	var face := _section("CUSTOM_FACE")
 	_selector(face, "KEY_EYES", "eyes", player.EYES_COUNT)
 	_selector(face, "KEY_MOUTH", "mouth", player.MOUTH_COUNT)
 	_selector(face, "KEY_NOSE", "nose", player.NOSE_COUNT)
-	face = _group(2, "CUSTOM_GLASSES")
-	_label(face, "CUSTOM_GLASSES", Rect2(), 28)
 	_gallery(face, "face_accessory", player.FACE_ACCESSORY_COUNT, true)
-	var outfit := _group(3, "CUSTOM_READY_OUTFITS")
-	_label(outfit, "CUSTOM_READY_OUTFITS", Rect2(), 28)
-	var suits := GridContainer.new()
-	suits.columns = 3
-	outfit.add_child(suits)
-	suits.add_theme_constant_override("h_separation", 10)
-	suits.add_theme_constant_override("v_separation", 10)
-	for index in [3, 4, 0, 1, 2]:
-		var button := _button(["CUSTOM_GYM_SUIT", "CUSTOM_KIMONO", "CUSTOM_BALLET", "CUSTOM_SPORTS", "CUSTOM_CASUAL"][index], Vector2(194, 76), Color("#e6e0f6"))
-		button.add_theme_font_size_override("font_size", 24)
-		suits.add_child(button)
-		button.pressed.connect(_outfit.bind(index))
-	_selector(_group(3, "CUSTOM_TOP"), "CUSTOM_TOP", "shirt", player.SHIRT_STYLE_COUNT, true)
-	_selector(_group(3, "CUSTOM_BOTTOM"), "CUSTOM_BOTTOM", "pants", player.PANTS_STYLE_COUNT, true)
-	_selector(_group(3, "CUSTOM_SHOES"), "CUSTOM_SHOES", "shoe", player.SHOE_STYLE_COUNT, true)
-	var back := _button("KEY_BACK", Vector2(180, 64))
-	add_child(back)
-	back.position = Vector2(32, 624)
-	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn"))
-	var random_button := _button("CUSTOM_SURPRISE", Vector2(220, 64))
-	add_child(random_button)
-	random_button.position = Vector2(232, 624)
-	random_button.pressed.connect(randomize_character)
-	helper = _label(self, "CUSTOM_TAP_HINT", Rect2(472, 624, 340, 64), 24)
-	var save := _button("CUSTOM_DONE", Vector2(280, 64), ACCENT)
-	add_child(save)
-	save.position = Vector2(840, 624)
-	save.pressed.connect(save_character)
+	var outfit := _section("CUSTOM_OUTFIT")
+	_selector(outfit, "CUSTOM_TOP", "shirt", player.SHIRT_STYLE_COUNT, true)
+	_selector(outfit, "CUSTOM_BOTTOM", "pants", player.PANTS_STYLE_COUNT, true)
+	_selector(outfit, "CUSTOM_SHOES", "shoe", player.SHOE_STYLE_COUNT, true)
+	_action(canvas, "BackButton", preload("res://assets/ui/mode_back.svg"), "KEY_BACK", Vector2(24, 596), Color("#e4edf1"), save_character)
+	_action(canvas, "SurpriseButton", preload("res://assets/ui/surprise.svg"), "CUSTOM_SURPRISE", Vector2(207, 596), Color("#ffe1a2"), randomize_character)
+	previous_step = _action(canvas, "PreviousStep", preload("res://assets/ui/chevron_up.svg"), "CUSTOM_PREVIOUS", Vector2(440, 596), Color("#e4edf1"), func(): _step(-1))
+	next_step = _action(canvas, "NextStep", preload("res://assets/ui/chevron_down.svg"), "CUSTOM_NEXT", Vector2(617, 596), Color("#d9eff0"), func(): _step(1))
+	_action(canvas, "DoneButton", CONFIRM, "CUSTOM_DONE", Vector2(964, 596), Color("#43896c"), save_character)
+	helper = _label(canvas, "", Rect2(402, 686, 720, 30), 22)
 	show_page(0)
 	UISounds.connect_buttons(self)
 
-func _group(index: int, key: String) -> VBoxContainer:
-	var group := VBoxContainer.new()
-	group.size.x = 628
-	group.add_theme_constant_override("separation", 8)
-	group.set_meta("title", key)
-	pages[index].add_child(group)
-	groups[index].append(group)
-	return group
+func _section(title: String) -> VBoxContainer:
+	var section := VBoxContainer.new()
+	section.position = Vector2(18, 14 + pages.size() * SECTION_HEIGHT)
+	section.size.x = 678
+	section.add_theme_constant_override("separation", 8)
+	sections.add_child(section)
+	pages.append(section)
+	_label(section, title, Rect2(), 26)
+	return section
 
-func _change_group(direction: int) -> void:
-	group_index = wrapi(group_index + direction, 0, groups[selected_page].size())
-	_update_group()
+func _action(parent: Control, button_name: String, icon: Texture2D, key: String, at: Vector2, fill: Color, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = button_name
+	parent.add_child(button)
+	LOOK.icon_button(button, icon, key, Vector2(156, 86), fill)
+	button.position = at
+	button.pressed.connect(action)
+	return button
 
-func _update_group() -> void:
-	var items := groups[selected_page]
-	for i in range(items.size()):
-		items[i].visible = i == group_index
-	var show_controls := items.size() > 1
-	previous_group.visible = show_controls
-	next_group.visible = show_controls
-	group_caption.visible = show_controls
-	group_caption.text = "%s   %d / %d" % [tr(items[group_index].get_meta("title")), group_index + 1, items.size()]
+func _preview_picture(parent: Control, path: String, bounds: Rect2) -> TextureRect:
+	var picture := ART.place(parent, load(path), bounds)
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	return picture
+
+func _step(direction: int) -> void:
+	show_page(clampi(selected_page + direction, 0, pages.size() - 1), true)
 
 func _panel(parent: Node, rect: Rect2, color: Color) -> Panel:
 	var panel := Panel.new()
@@ -172,7 +121,7 @@ func _arrow_button(minimum: Vector2, forward: bool) -> Button:
 	var button := _button("", minimum)
 	button.icon = preload("res://assets/ui/next.svg") if forward else preload("res://assets/ui/previous.svg")
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.tooltip_text = "CUSTOM_NEXT" if forward else "CUSTOM_PREVIOUS"
+	button.set_meta("spoken_label", "CUSTOM_NEXT" if forward else "CUSTOM_PREVIOUS")
 	return button
 
 func _label(parent: Node, key: String, rect: Rect2, font_size: int) -> Label:
@@ -182,32 +131,35 @@ func _label(parent: Node, key: String, rect: Rect2, font_size: int) -> Label:
 	label.position = rect.position
 	label.size = rect.size
 	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", INK)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if parent is Container:
 		label.custom_minimum_size = Vector2(580, 44)
 	return label
 
-func _palette(parent: Node, colors: Array, part: String, columns: int) -> void:
+func _palette(parent: Node, colors: Array, part: String, columns: int, swatch_size := 58) -> void:
 	var grid := GridContainer.new()
 	parent.add_child(grid)
 	grid.columns = columns
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("h_separation", 7)
+	grid.add_theme_constant_override("v_separation", 6)
 	var swatches: Array[Button] = []
 	for i in range(colors.size()):
-		var button := _button("", Vector2(64, 64), colors[i])
+		var button := _button("", Vector2(swatch_size, swatch_size), colors[i])
 		button.name = "Color_%s_%d" % [part, i]
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", swatch_size - 8)
 		grid.add_child(button)
-		button.tooltip_text = tr("CUSTOM_COLOR") + " %d" % (i + 1)
+		button.set_meta("spoken_label", tr("CUSTOM_COLOR") + " %d" % (i + 1))
 		button.pressed.connect(_choose_color.bind(part, i))
 		swatches.append(button)
 	var update := func():
 		var property := "skin_index" if part == "skin" else ("hair_color_index" if part == "hair" else ("accessory_color_index" if part == "accessory" else part + "_color_index"))
 		var selected: int = player.get(property)
 		for i in range(swatches.size()):
-			swatches[i].tooltip_text = tr("CUSTOM_COLOR") + " %d" % (i + 1)
+			swatches[i].set_meta("spoken_label", tr("CUSTOM_COLOR") + " %d" % (i + 1))
 			swatches[i].add_theme_stylebox_override("normal", _style(colors[i], INK if i == selected else Color.TRANSPARENT))
 			swatches[i].icon = CONFIRM if i == selected else null
 			var mark_color := Color.BLACK if colors[i].get_luminance() > .35 else Color.WHITE
@@ -227,25 +179,25 @@ func _path(part: String, index: int) -> String:
 		"shoe": return "res://assets/characters/avatar/wardrobe/foot.svg" if index == 0 else "res://assets/characters/avatar/wardrobe/shoe_%02d.svg" % index
 	return ""
 
-func _gallery(parent: Node, part: String, count: int, include_none: bool, indices: Array = []) -> void:
+func _gallery(parent: Node, part: String, count: int, include_none := false) -> void:
 	var grid := GridContainer.new()
 	parent.add_child(grid)
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
-	if indices.is_empty():
-		indices = range(0 if include_none else 1, count + 1)
-	for index in indices:
+	grid.columns = 6
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 6)
+	for index in range(0 if include_none else 1, count + 1):
 		var key := "CUSTOM_NONE" if index == 0 else "CUSTOM_%s_%02d" % [part.to_upper(), index]
-		var button := _button(key, Vector2(144, 80))
+		var button := _button("", Vector2(94, 62))
+		button.set_meta("spoken_label", key)
 		button.name = "Option_%s_%02d" % [part, index]
 		button.add_theme_font_size_override("font_size", 18)
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width", 48)
-		if index != 0:
-			button.icon = load(_path(part, index))
+		button.add_theme_constant_override("icon_max_width", 64)
+		button.icon = preload("res://assets/ui/theme/cross.svg") if index == 0 else load(_path(part, index))
+		if index == 0:
+			button.add_theme_color_override("icon_normal_color", INK)
 		grid.add_child(button)
 		var mark := ART.place(button, CONFIRM, Rect2(8, 8, 22, 22))
 		mark.self_modulate = INK
@@ -253,7 +205,6 @@ func _gallery(parent: Node, part: String, count: int, include_none: bool, indice
 		var update := func():
 			var selected: bool = player.get(part + "_index") == index
 			button.add_theme_stylebox_override("normal", _style(Color("#e2f4ed") if selected else Color("#f1f3f8"), INK if selected else Color.TRANSPARENT))
-			button.text = tr(key)
 			mark.visible = selected
 			if part == "hair" or part == "hair_accessory":
 				var tint: Color = player.hair_colors[player.hair_color_index] if part == "hair" else player.CLOTHING_COLORS[player.accessory_color_index]
@@ -265,32 +216,29 @@ func _selector(parent: Node, title: String, part: String, count: int, with_color
 	var row := HBoxContainer.new()
 	parent.add_child(row)
 	row.add_theme_constant_override("separation", 8)
-	var title_label := _label(row, title, Rect2(), 23)
-	title_label.custom_minimum_size = Vector2(146, 65)
-	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var previous := _arrow_button(Vector2(65, 65), false)
+	var previous := _arrow_button(Vector2(74, 60), false)
 	row.add_child(previous)
 	var picture := TextureRect.new()
 	row.add_child(picture)
-	picture.custom_minimum_size = Vector2(120, 65)
+	picture.custom_minimum_size = Vector2(156, 60)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var next := _arrow_button(Vector2(65, 65), true)
+	var next := _arrow_button(Vector2(74, 60), true)
 	row.add_child(next)
-	var caption := _label(row, "", Rect2(), 24)
-	caption.custom_minimum_size = Vector2(160, 65)
-	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	picture.set_meta("spoken_label", title)
+	previous.set_meta("spoken_label", title)
+	next.set_meta("spoken_label", title)
 	previous.pressed.connect(_cycle.bind(part, -1, count))
 	next.pressed.connect(_cycle.bind(part, 1, count))
 	if with_colors:
-		_palette(parent, player.CLOTHING_COLORS, part, 8)
+		_palette(parent, player.CLOTHING_COLORS, part, 9, 38)
 	var update := func():
 		var index: int = player.get(part + "_index")
-		picture.texture = load(_path(part, index))
+		picture.texture = preload("res://assets/ui/theme/cross.svg") if index == 0 and part == "hair_accessory" else load(_path(part, index))
 		picture.modulate = player.CLOTHING_COLORS[player.get(part + "_color_index")] if with_colors else Color.WHITE
-		caption.text = "%d / %d" % [index, count]
+		if part == "hair_accessory":
+			picture.modulate = INK if index == 0 else player.CLOTHING_COLORS[player.accessory_color_index]
 		if part == "shoe" and index == 0:
-			caption.text = "CUSTOM_BAREFOOT"
 			picture.modulate = player.skin_colors[player.skin_index]
 	refreshers.append(update)
 
@@ -326,13 +274,23 @@ func _refresh() -> void:
 	for update in refreshers:
 		update.call()
 
-func show_page(index: int) -> void:
+func show_page(index: int, animate := false) -> void:
+	var previous := selected_page
 	selected_page = index
-	group_index = 0
-	for i in range(pages.size()):
-		pages[i].visible = i == index
-		tabs[i].add_theme_stylebox_override("normal", _style(ACCENT if i == index else Color("#edf1f6"), INK if i == index else Color.TRANSPARENT))
-	_update_group()
+	if step_motion and step_motion.is_running():
+		step_motion.kill()
+	for i in pages.size():
+		pages[i].visible = i == index or (animate and i == previous)
+	var target := -index * SECTION_HEIGHT
+	if animate and previous != index and not Accessibility.options.reduced_motion:
+		step_motion = create_tween()
+		step_motion.tween_property(sections, "position:y", target, .25).set_trans(Tween.TRANS_CUBIC)
+		step_motion.tween_callback(pages[previous].hide)
+	else:
+		sections.position.y = target
+		pages[previous].visible = previous == index
+	previous_step.disabled = index == 0
+	next_step.disabled = index == pages.size() - 1
 	_refresh()
 
 func randomize_character() -> void:
@@ -362,4 +320,5 @@ func save_character() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
 		_refresh.call_deferred()
-		_update_group.call_deferred()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST and is_instance_valid(player):
+		CharacterData.persist_character(player)

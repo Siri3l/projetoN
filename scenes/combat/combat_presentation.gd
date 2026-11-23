@@ -54,8 +54,6 @@ var comparison_cards: Array[Panel] = []
 var last_result_sound: AudioStream
 var belt_hud: Control
 var status_tween: Tween
-var bonus_button: Button
-var bonus_count: Label
 
 func _exit_tree() -> void:
 	if is_instance_valid(audio):
@@ -102,28 +100,6 @@ func build(controller: Control) -> void:
 		card_tray.add_child(card)
 		card.pressed.connect(func(): game.choose_action(card.action_id))
 		cards.append(card)
-	bonus_button = Button.new()
-	bonus_button.name = "BonusCard"
-	bonus_button.position = Vector2(118, 450)
-	bonus_button.size = Vector2(190, 42)
-	bonus_button.icon = preload("res://assets/combat/icons/burst.svg")
-	bonus_button.expand_icon = true
-	bonus_button.add_theme_constant_override("icon_max_width", 24)
-	preload("res://scenes/menu/menu_look.gd").button(bonus_button, Color("#f5d478"))
-	for state in ["normal", "hover", "pressed", "focus"]:
-		var bonus_style := bonus_button.get_theme_stylebox(state)
-		bonus_style.content_margin_top = 4
-		bonus_style.content_margin_bottom = 4
-		bonus_button.add_theme_stylebox_override(state, bonus_style)
-	bonus_button.tooltip_text = "COMBAT_BONUS_HINT"
-	bonus_button.toggle_mode = true
-	bonus_button.pressed.connect(game.use_bonus_card)
-	overlay.add_child(bonus_button)
-	bonus_button.add_theme_font_size_override("font_size", 18)
-	bonus_button.size = Vector2(190, 42)
-	bonus_count = label(bonus_button, Rect2(140, 1, 44, 24), "", 15)
-	bonus_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	refresh_bonus()
 	belt_hud = preload("res://scenes/combat/belt_progress.gd").new()
 	belt_hud.position = Vector2(290, 8)
 	overlay.add_child(belt_hud)
@@ -206,7 +182,7 @@ func _layout() -> void:
 	rect(top, Rect2(24, 8, 1116, 64))
 	game.get_node("TopBar/Title").add_theme_font_size_override("font_size", 28)
 	var back := game.get_node("TopBar/BackButton") as Button
-	preload("res://scenes/menu/menu_look.gd").close_button(back, "KEY_COMBAT_QUIT")
+	preload("res://scenes/menu/menu_look.gd").icon_button(back, preload("res://assets/ui/mode_home.svg"), "KEY_COMBAT_QUIT", Vector2(88, 70))
 	preload("res://scenes/combat/combat_rules.gd").install(game, top, back)
 	rect(game.get_node("Arena"), Rect2(24, 96, 1104, 350))
 	for side in ["PlayerArea", "EnemyArea"]:
@@ -216,7 +192,7 @@ func _layout() -> void:
 		var name_label := area.get_node("PlayerName" if side == "PlayerArea" else "EnemyName") as Label
 		rect(name_label, Rect2(0, 0, 400, 38))
 		var hearts := area.get_node("PlayerLives" if side == "PlayerArea" else "EnemyLives") as HBoxContainer
-		rect(hearts, Rect2(84, 42, 232, 32))
+		rect(hearts, Rect2(84, 42, 232, 44))
 		hearts.alignment = BoxContainer.ALIGNMENT_CENTER
 	hero.position = Vector2(115, 150)
 	hero.scale = Vector2(.30, .30)
@@ -313,7 +289,6 @@ func stage(value: String) -> void:
 	for motion in [enemy_motion, fighter_motion]:
 		if is_instance_valid(motion):
 			motion.attacking = value in ["approach", "windup", "impact"]
-	refresh_bonus()
 	stage_changed.emit(value)
 
 
@@ -621,11 +596,13 @@ func _build_comparison() -> void:
 		var caption := label(card, Rect2(8, 165, 172, 40), "", 25)
 		caption.name = "MoveName"
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var star := ART.place(card, preload("res://assets/ui/star.svg"), Rect2(134, -17, 66, 66))
+		star.name = "WinnerStar"
 		comparison_cards.append(card)
 
 
 func _show_comparison(player_action: String, enemy_action: String, result: String) -> void:
-	var positions := [Vector2(238, 173), Vector2(726, 173)]
+	var positions := [Vector2(238, 204), Vector2(726, 204)]
 	var actions := [player_action, enemy_action]
 	var reduced: bool = Accessibility.options.reduced_motion
 	var tween := create_tween().set_parallel()
@@ -636,12 +613,13 @@ func _show_comparison(player_action: String, enemy_action: String, result: Strin
 		if winner:
 			final_position.y -= 10
 		var accent: Color = ACTION_CARD.COLORS[actions[i]]
-		var outline := accent.darkened(.33) if i == 0 else Color("#c83142")
+		var outline := accent.darkened(.33)
 		var frame := box(accent.lightened(.65), outline)
 		frame.border_width = 6 if winner else 3
 		card.add_theme_stylebox_override("panel", frame)
 		card.get_node("MoveIcon").texture = load(CARD_THEME.texture_path(actions[i]))
 		card.get_node("MoveName").text = CARD_THEME.title(actions[i])
+		card.get_node("WinnerStar").visible = winner
 		card.position = final_position if reduced else final_position + Vector2(-70 if i == 0 else 70, 20)
 		card.scale = Vector2.ONE if reduced else Vector2(.75, .75)
 		card.modulate.a = 0.0
@@ -688,6 +666,7 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 	result_picture.texture = load("res://assets/combat/icons/result_%s.svg" % {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result])
 	result_picture.show()
 	_show_comparison(player_action, enemy_action, result)
+	game.update_health(true)
 	for card in cards:
 		if card.selected:
 			card.add_theme_stylebox_override("disabled", card.box(card.accent.lightened(.65), color, 5))
@@ -699,6 +678,10 @@ func play_result(result: String, player_action: String, enemy_action: String) ->
 
 
 func animate_lost_heart(heart: Control) -> void:
+	var empty := preload("res://assets/combat/icons/heart_empty.svg")
+	if Accessibility.options.reduced_motion:
+		heart.texture = empty
+		return
 	heart.texture = preload("res://assets/combat/icons/heart_lost.svg")
 	heart.pivot_offset = heart.size / 2.0
 	var tween := create_tween()
@@ -706,18 +689,8 @@ func animate_lost_heart(heart: Control) -> void:
 	tween.tween_property(heart, "rotation", -.2, .08)
 	tween.tween_property(heart, "rotation", .2, .08)
 	tween.tween_property(heart, "rotation", 0.0, .08)
-	tween.tween_property(heart, "scale", Vector2(.15, .15), .32)
-	tween.parallel().tween_property(heart, "modulate:a", 0.0, .32)
-	tween.chain().tween_callback(heart.hide)
-
-func refresh_bonus() -> void:
-	if not is_instance_valid(bonus_button):
-		return
-	bonus_button.visible = GameData.combat_bonus_cards > 0
-	bonus_button.disabled = current_stage != "ready" or game.round_processing
-	bonus_button.set_pressed_no_signal(game.bonus_armed)
-	bonus_button.text = tr("COMBAT_BONUS_DAMAGE")
-	bonus_count.text = "×%d" % GameData.combat_bonus_cards
+	tween.tween_callback(heart.set_texture.bind(empty))
+	tween.tween_property(heart, "scale", Vector2.ONE, .16)
 
 
 func ready_for_choice() -> void:

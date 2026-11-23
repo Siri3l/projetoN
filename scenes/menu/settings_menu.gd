@@ -23,7 +23,7 @@ func _ready() -> void:
 		slider.min_value = 0
 		slider.max_value = 100
 		slider.step = 1
-		slider.tooltip_text = entry[1]
+		slider.set_meta("spoken_label", entry[1])
 		for state in ["slider", "grabber_area", "grabber_area_highlight"]:
 			var color := Color("#d0dcd5") if state == "slider" else Color("#78bdb3")
 			var style := LOOK.SVG_STYLE.new(color, Color.TRANSPARENT, 0, 6)
@@ -68,7 +68,7 @@ func _switch(panel: Control, node_name: String, row: int) -> CheckButton:
 	for state in ["checked", "unchecked", "checked_disabled", "unchecked_disabled"]:
 		check.add_theme_icon_override(state, load("res://assets/ui/fullscreen_%s.svg" % ("on" if state.begins_with("checked") else "off")))
 	LOOK.button(check, Color("#d5e8df"))
-	check.tooltip_text = "KEY_FULLSCREEN" if node_name == "Fullscreen" else "MENU_MOTION"
+	check.set_meta("spoken_label", "KEY_FULLSCREEN" if node_name == "Fullscreen" else "MENU_MOTION")
 	panel.add_child(check)
 	return check
 

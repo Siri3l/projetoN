@@ -1,12 +1,18 @@
 extends Control
 
+signal dismissed
+
 const LOOK = preload("res://scenes/menu/menu_look.gd")
 var result: Dictionary = {}
 var mode := "gym_normal"
 var canvas: Control
 var rows: VBoxContainer
 var tabs: Dictionary = {}
-var initials: LineEdit
+var initials := ""
+var letter_slots: Array[Label] = []
+var letter_keys: Array[Button] = []
+var erase_key: Button
+var saved := false
 var register_button: Button
 var message: Label
 var close_button: Button
@@ -17,13 +23,14 @@ var previous_page: Button
 var next_page: Button
 var page_label: Label
 
-static func offer_result(screen: Control) -> void:
+static func offer_result(screen: Control) -> Control:
 	if ArcadeHistory.pending.is_empty():
-		return
+		return null
 	var board = load("res://scenes/arcade_board.gd").new()
 	board.result = ArcadeHistory.pending
 	ArcadeHistory.pending = {}
 	screen.add_child(board)
+	return board
 
 func _ready() -> void:
 	name = "ArcadeBoard"
@@ -36,9 +43,12 @@ func _ready() -> void:
 			saved_focus_modes[node] = node.focus_mode
 			node.focus_mode = Control.FOCUS_NONE
 	canvas = LOOK.canvas(self)
-	LOOK.label(canvas, "ARCADE_TITLE", Rect2(70, 52, 1012, 68), 48)
 	if not result.is_empty():
 		mode = result.mode
+		_build_entry()
+		UISounds.connect_buttons(self)
+		return
+	LOOK.label(canvas, "ARCADE_TITLE", Rect2(70, 52, 1012, 68), 48)
 	var x := (1152 - (ArcadeHistory.MODES.size() * 210 - 12)) / 2.0
 	for key in ArcadeHistory.MODES:
 		var tab := _button(ArcadeHistory.MODES[key], Rect2(x, 140, 198, 58), Color("#e4edf1"))
@@ -60,72 +70,96 @@ func _ready() -> void:
 	rows.add_theme_constant_override("separation", 4)
 	table.add_child(rows)
 	close_button = _button("KEY_BACK", Rect2(470, 622, 212, 58), Color("#e4edf1"))
-	LOOK.exit_button(close_button, "ARCADE_CONTINUE" if not result.is_empty() else "KEY_BACK")
+	LOOK.exit_button(close_button)
 	close_button.pressed.connect(_close)
-	if not result.is_empty():
-		_build_entry()
-	else:
-		previous_page = _button("", Rect2(386, 529, 88, 60), Color("#e4edf1"))
-		previous_page.icon = preload("res://assets/ui/previous.svg")
-		previous_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		previous_page.tooltip_text = "CUSTOM_PREVIOUS"
-		next_page = _button("", Rect2(678, 529, 88, 60), Color("#e4edf1"))
-		next_page.icon = preload("res://assets/ui/next.svg")
-		next_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		next_page.tooltip_text = "CUSTOM_NEXT"
-		page_label = LOOK.label(canvas, "", Rect2(478, 529, 196, 60), 25)
-		previous_page.pressed.connect(_change_page.bind(-1))
-		next_page.pressed.connect(_change_page.bind(1))
+	previous_page = _button("", Rect2(386, 529, 88, 60), Color("#e4edf1"))
+	previous_page.icon = preload("res://assets/ui/previous.svg")
+	previous_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	previous_page.set_meta("spoken_label", "CUSTOM_PREVIOUS")
+	next_page = _button("", Rect2(678, 529, 88, 60), Color("#e4edf1"))
+	next_page.icon = preload("res://assets/ui/next.svg")
+	next_page.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	next_page.set_meta("spoken_label", "CUSTOM_NEXT")
+	page_label = LOOK.label(canvas, "", Rect2(478, 529, 196, 60), 25)
+	previous_page.pressed.connect(_change_page.bind(-1))
+	next_page.pressed.connect(_change_page.bind(1))
 	_show_mode(mode)
-	if is_instance_valid(initials):
-		initials.grab_focus()
-		initials.select_all()
-	else:
-		close_button.grab_focus()
+	close_button.grab_focus()
 	UISounds.connect_buttons(self)
 
 func _build_entry() -> void:
-	close_button.position.x = 810
-	message = LOOK.label(canvas, "", Rect2(102, 515, 948, 49), 25)
-	message.text = tr("ARCADE_RESULT") % [result.points, ArcadeHistory.time_text(result.time_ms)]
-	initials = LineEdit.new()
-	initials.name = "Initials"
-	initials.position = Vector2(180, 622)
-	initials.size = Vector2(168, 58)
-	initials.placeholder_text = "ABC"
-	initials.text = ArcadeHistory.last_initials
-	initials.max_length = 3
-	initials.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	initials.add_theme_font_size_override("font_size", 32)
-	initials.add_theme_color_override("font_color", LOOK.INK)
-	initials.add_theme_stylebox_override("normal", LOOK.box(Color.WHITE, 12))
-	initials.add_theme_stylebox_override("focus", LOOK.box(Color("#fff0c9"), 12))
-	canvas.add_child(initials)
-	LOOK.label(canvas, "ARCADE_ENTER_INITIALS", Rect2(115, 571, 298, 44), 21)
-	register_button = _button("ARCADE_SAVE", Rect2(375, 622, 330, 58), Color("#93d3b3"))
+	LOOK.label(canvas, ArcadeHistory.MODES[mode], Rect2(70, 39, 1012, 60), 44)
+	LOOK.label(canvas, tr("ARCADE_RESULT") % [result.points, ArcadeHistory.time_text(result.time_ms)], Rect2(102, 102, 948, 55), 35)
+	message = LOOK.label(canvas, "ARCADE_ENTER_INITIALS", Rect2(176, 174, 800, 52), 30)
+	for i in 3:
+		var slot := Panel.new()
+		slot.position = Vector2(429 + i * 102, 235)
+		slot.size = Vector2(90, 66)
+		canvas.add_child(slot)
+		var letter_slot := LOOK.label(slot, "", Rect2(0, 0, 90, 66), 40)
+		letter_slots.append(letter_slot)
+	for i in 26:
+		var letter := String.chr(65 + i)
+		var key := _button(letter, _key_bounds(i), LOOK.PAPER)
+		key.add_theme_font_size_override("font_size", 34)
+		key.pressed.connect(_add_letter.bind(letter))
+		letter_keys.append(key)
+	erase_key = _icon_button(preload("res://assets/ui/erase.svg"), _key_bounds(26), Color("#e4edf1"))
+	erase_key.set_meta("spoken_label", "ARCADE_ERASE")
+	erase_key.pressed.connect(func():
+		initials = initials.left(-1)
+		_refresh_initials()
+	)
+	register_button = _icon_button(preload("res://assets/ui/theme/confirm.svg"), Rect2(271, 606, 286, 66), Color("#378365"))
+	register_button.set_meta("spoken_label", "ARCADE_SAVE")
 	register_button.pressed.connect(_register)
-	initials.text_changed.connect(_initials_changed)
-	initials.text_submitted.connect(func(_value): _register())
-	_initials_changed(initials.text)
+	close_button = _icon_button(preload("res://assets/ui/menu_play.svg"), Rect2(595, 606, 286, 66), Color("#e4edf1"))
+	close_button.set_meta("spoken_label", "ARCADE_SKIP")
+	close_button.pressed.connect(_close)
+	_refresh_initials()
+	letter_keys[0].grab_focus()
+	UISounds.play_prompt(self, "arcade_initials")
 
-func _initials_changed(value: String) -> void:
-	var cleaned := ArcadeHistory.clean_initials(value)
-	if cleaned != value:
-		initials.text = cleaned
-		initials.caret_column = cleaned.length()
-	register_button.disabled = cleaned.length() != 3
+func _key_bounds(index: int) -> Rect2:
+	return Rect2(114 + (index % 9) * 104, 324 + floori(index / 9.0) * 86, 92, 72)
+
+func _icon_button(texture: Texture2D, bounds: Rect2, color: Color) -> Button:
+	var button := _button("", bounds, color)
+	button.icon = texture
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.add_theme_constant_override("icon_max_width", 38)
+	return button
+
+func _add_letter(letter: String) -> void:
+	if not saved and initials.length() < 3:
+		initials += letter
+		_refresh_initials()
+		if initials.length() == 3:
+			register_button.grab_focus()
+
+func _refresh_initials() -> void:
+	for i in letter_slots.size():
+		var slot := letter_slots[i].get_parent() as Panel
+		letter_slots[i].text = initials[i] if i < initials.length() else ""
+		var fill := Color("#ffe6a6") if i == initials.length() and not saved else LOOK.PAPER
+		slot.add_theme_stylebox_override("panel", LOOK.box(fill, 12))
+	for key in letter_keys:
+		key.disabled = saved or initials.length() == 3
+	erase_key.disabled = saved or initials.is_empty()
+	register_button.disabled = saved or initials.length() != 3
 
 func _register() -> void:
 	if register_button.disabled:
 		return
-	if ArcadeHistory.save_result(result, initials.text) != OK:
+	if ArcadeHistory.save_result(result, initials) != OK:
 		message.text = "ARCADE_SAVE_ERROR"
 		return
-	message.text = tr("ARCADE_RESULT") % [result.points, ArcadeHistory.time_text(result.time_ms)]
-	register_button.text = "ARCADE_SAVED"
-	register_button.disabled = true
-	initials.editable = false
-	_show_mode(result.mode)
+	saved = true
+	message.text = "ARCADE_SAVED"
+	_refresh_initials()
+	close_button.set_meta("spoken_label", "ARCADE_CONTINUE")
+	UISounds.play_feedback(true)
 	close_button.grab_focus()
 
 func _show_mode(key: String) -> void:
@@ -177,6 +211,7 @@ func _button(key: String, bounds: Rect2, color: Color) -> Button:
 
 func _close() -> void:
 	hide()
+	dismissed.emit()
 	queue_free()
 
 func _unhandled_key_input(event: InputEvent) -> void:

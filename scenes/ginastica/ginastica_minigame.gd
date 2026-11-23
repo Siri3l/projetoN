@@ -1,16 +1,17 @@
 extends Control
 
 const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const FULL_HEART := preload("res://assets/combat/icons/heart.svg")
+const EMPTY_HEART := preload("res://assets/combat/icons/heart_empty.svg")
+const ENDLESS_MAX_LIVES := 3
 
 var sequence: Array[String] = []
 var endless_mode := false
-var challenge_levels := [
-	2,
-	3,
-	4,
-	5,
-	6
-]
+var challenge_levels: Array[int] = []
+var endless_lives := ENDLESS_MAX_LIVES
+var life_icons: Array[TextureRect] = []
+var tutorial_hand: TextureRect
+var tutorial_motion: Tween
 
 var current_level := 0
 var can_play := false
@@ -24,82 +25,11 @@ var lesson: Control
 var lesson_picture: TextureRect
 var lesson_name: Label
 
-var movements := {
-"cambalhota": {
-	"name": "MOVEMENT_CAMBALHOTA",
-	"emoji": "🤸",
-	"audio": "res://audio/professora/pt_BR/cambalhota.wav",
-	"image": "res://assets/gymnastics/movements/cambalhota.jpg"
-},
-
-	"estrela": {
-		"name": "MOVEMENT_ESTRELA",
-		"emoji": "⭐",
-		"audio": "res://audio/professora/pt_BR/estrela.wav",
-		"image": "res://assets/gymnastics/movements/estrelinha.png"
-	},
-
-	"equilibrio": {
-		"name": "MOVEMENT_EQUILIBRIO",
-		"emoji": "🧍",
-		"audio": "res://audio/professora/pt_BR/equilibrio.wav",
-		"image": "res://assets/gymnastics/movements/equilibrio.png"
-	},
-
-	"giro": {
-		"name": "MOVEMENT_GIRO",
-		"emoji": "🔄",
-		"audio": "res://audio/professora/pt_BR/giro.wav",
-		"image": "res://assets/gymnastics/movements/giro.png"
-	},
-
-	"salto_dois_pes": {
-		"name": "MOVEMENT_SALTO_DOIS_PES",
-		"emoji": "🦘",
-		"audio": "res://audio/professora/pt_BR/salto_dois_pes.wav",
-		"image": "res://assets/gymnastics/movements/doispe.jpeg"
-	},
-
-	"salto_um_pe": {
-		"name": "MOVEMENT_SALTO_UM_PE",
-		"emoji": "🦶",
-		"audio": "res://audio/professora/pt_BR/salto_um_pe.wav",
-		"image": "res://assets/gymnastics/movements/saltoumpe.jpg"
-	},
-
-	"ponte": {
-		"name": "MOVEMENT_PONTE",
-		"emoji": "🌉",
-		"audio": "res://audio/professora/pt_BR/ponte.wav",
-		"image": "res://assets/gymnastics/movements/ponte.png"
-	},
-
-	"parada_tres_apoios": {
-		"name": "MOVEMENT_PARADA_TRES_APOIOS",
-		"emoji": "🙃",
-		"audio": "res://audio/professora/pt_BR/parada_tres_apoios.wav",
-		"image": "res://assets/gymnastics/movements/paratresapoio.png"
-	},
-
-	"rolamento_lateral": {
-		"name": "MOVEMENT_ROLAMENTO_LATERAL",
-		"emoji": "🌀",
-		"audio": "res://audio/professora/pt_BR/rolamento_lateral.wav",
-		"image": "res://assets/gymnastics/movements/rolamentolateral.png"
-	},
-
-	"corrida_salto": {
-		"name": "MOVEMENT_CORRIDA_SALTO",
-		"emoji": "🏃",
-		"audio": "res://audio/professora/pt_BR/corrida_salto.wav",
-		"image": "res://assets/gymnastics/movements/corrida_salto.png"
-	}
-}
+var movements: Dictionary = preload("res://scenes/ginastica/movements.gd").CARDS.duplicate(true)
 
 var card_scene = preload("res://scenes/ginastica/card.tscn")
 var sandbox_mode := false
 var sandbox_athlete: Node2D
-var sandbox_label: Label
 var sandbox_picture: TextureRect
 var sandbox_played_movements: Array[String] = []
 var instruction: Label
@@ -155,16 +85,16 @@ func _ready() -> void:
 	$Timeline/Hand.mouse_filter = Control.MOUSE_FILTER_STOP
 	$CardLayer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$BackButton.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	$BackButton.position = Vector2(16, 652)
 	$BackButton.z_index = 25
-	preload("res://scenes/menu/menu_look.gd").close_button($BackButton, "GYM_BACK_OPTIONS")
+	$BackButton.position = Vector2(16, 635)
+	preload("res://scenes/menu/menu_look.gd").icon_button($BackButton, preload("res://assets/ui/mode_back.svg"), "GYM_BACK_OPTIONS", Vector2(112, 76))
 	for control in [$Timeline, $Timeline/HBoxContainer, $Timeline/Hand]:
 		control.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_ensure_slots()
 	replay_button = Button.new()
 	replay_button.name = "RepeatLesson"
-	replay_button.tooltip_text = "GYM_REPEAT"
-	replay_button.icon = load("res://assets/ui/replay.svg")
+	replay_button.set_meta("spoken_label", "GYM_REPEAT")
+	replay_button.icon = preload("res://assets/ui/speaker.svg")
 	replay_button.expand_icon = true
 	replay_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	replay_button.add_theme_constant_override("icon_max_width", 104)
@@ -185,8 +115,15 @@ func _ready() -> void:
 	sandbox_mode = GameData.gym_sandbox_mode
 	GameData.endless_mode = false
 	GameData.gym_sandbox_mode = false
+	challenge_levels.assign(range(movements.size() if endless_mode else 2, movements.size() + 1))
 	if endless_mode:
-		challenge_levels = range(clampi(GameData.gym_endless_size, 7, movements.size()), movements.size() + 1)
+		for i in ENDLESS_MAX_LIVES:
+			var heart := preload("res://scripts/svg_art.gd").place(self, FULL_HEART, Rect2(48 + i * 54, 90, 48, 48))
+			life_icons.append(heart)
+	else:
+		tutorial_hand = preload("res://scripts/svg_art.gd").place(self, preload("res://assets/ui/tap_hand.svg"), Rect2(0, 0, 58, 58))
+		tutorial_hand.z_index = 22
+		tutorial_hand.hide()
 	UISounds.connect_buttons(self)
 	if sandbox_mode:
 		_start_sandbox()
@@ -266,6 +203,35 @@ func generate_new_sequence() -> void:
 	Accessibility.announce("GYM_CLICK_DRAG")
 	if $Timeline/Hand.get_child_count() > 0:
 		$Timeline/Hand.get_child(0).grab_focus()
+	_show_first_round_hint()
+
+func _show_first_round_hint() -> void:
+	if not is_instance_valid(tutorial_hand) or current_level != 0 or wrong_attempts > 0:
+		return
+	var slot: Control = $Timeline/HBoxContainer.get_child(0)
+	if slot.occupied:
+		return
+	for card in $Timeline/Hand.get_children():
+		if card.movement_id != sequence[0]:
+			continue
+		var start: Vector2 = card.get_global_rect().get_center()
+		var target := slot.get_global_rect().get_center()
+		tutorial_hand.global_position = start
+		tutorial_hand.show()
+		if not Accessibility.options.reduced_motion:
+			tutorial_motion = create_tween().set_loops()
+			tutorial_motion.tween_interval(.55)
+			tutorial_motion.tween_property(tutorial_hand, "global_position", target, .7)
+			tutorial_motion.tween_interval(.55)
+			tutorial_motion.tween_callback(tutorial_hand.set_global_position.bind(start))
+		return
+
+func _hide_first_round_hint() -> void:
+	if not is_instance_valid(tutorial_hand):
+		return
+	if tutorial_motion and tutorial_motion.is_running():
+		tutorial_motion.kill()
+	tutorial_hand.hide()
 
 func show_sequence() -> void:
 	clear_movement_display()
@@ -319,6 +285,17 @@ func check_sequence() -> void:
 	if first_wrong != -1:
 		wrong_attempts += 1
 		arcade_errors += 1
+		if endless_mode:
+			endless_lives -= 1
+			life_icons[endless_lives].texture = EMPTY_HEART
+			if endless_lives == 0:
+				await get_tree().create_timer(.85).timeout
+				if is_queued_for_deletion():
+					return
+				_set_phase(Phase.COMPLETE)
+				_queue_arcade_result()
+				get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn")
+				return
 		judges.give_hint(first_wrong, wrong_attempts, movements[sequence[first_wrong]])
 		instruction.text = "GYM_CARD_RETURN"
 		Accessibility.announce("GYM_CARD_RETURN")
@@ -329,7 +306,7 @@ func check_sequence() -> void:
 	await get_tree().create_timer(.85).timeout
 	_set_phase(Phase.PERFORMING)
 	_set_editing_visible(false)
-	await presentation.present(sequence, movements)
+	await presentation.present(sequence, movements, _speak_movement)
 	arcade_moves += sequence.size()
 	arcade_sequences += 1
 	_set_editing_visible(true)
@@ -337,20 +314,18 @@ func check_sequence() -> void:
 	clear_slots()
 	if current_level < challenge_levels.size() - 1:
 		current_level += 1
-		if endless_mode:
-			GameData.gym_endless_size = challenge_levels[current_level]
 		generate_new_sequence()
 	elif endless_mode:
-		GameData.gym_endless_size = movements.size()
 		generate_new_sequence()
 	else:
-		GameData.gym_endless_size = 7
 		_queue_arcade_result()
 		get_tree().change_scene_to_file("res://scenes/ginastica/awards.tscn")
 
 func _set_phase(next_phase: Phase) -> void:
 	phase = next_phase
 	can_play = phase == Phase.ARRANGING
+	if not can_play:
+		_hide_first_round_hint()
 	if is_instance_valid(replay_button):
 		replay_button.disabled = not can_play
 		replay_button.visible = can_play and not sandbox_mode
@@ -368,6 +343,7 @@ func _repeat_lesson() -> void:
 	$Timeline.show()
 	$CardLayer.show()
 	_set_phase(Phase.ARRANGING)
+	_show_first_round_hint()
 	replay_button.grab_focus()
 
 func _set_editing_visible(enabled: bool) -> void:
@@ -395,6 +371,7 @@ func move_card(card, slot) -> void:
 	if not can_play or sandbox_mode or (slot.occupied and slot.card == card):
 		return
 	_dismiss_hint()
+	_hide_first_round_hint()
 	_moving_card = true
 	var previous = card.current_slot
 	var displaced = slot.card if slot.occupied else null
@@ -415,7 +392,7 @@ func place_card_in_slot(card, slot) -> void:
 	UISounds.play_click()
 	card.current_slot = slot
 	card.locked = true
-	card.tooltip_text = tr(card.movement_name.text) + ". " + tr("GYM_CARD_RETURN")
+	card.set_meta("spoken_label", tr(card.movement_name.text) + ". " + tr("GYM_CARD_RETURN"))
 	card.reparent($CardLayer, true)
 	card.scale = Vector2.ONE
 	card.rotation = 0
@@ -509,24 +486,24 @@ func setup_slots() -> void:
 		slot.position = Vector2((1104 - width) / 2.0 + (i % columns) * (card_size.x + gap), int(i / float(columns)) * (card_size.y + 8))
 
 func _start_sandbox() -> void:
-	heading.text = "GYM_SANDBOX_TITLE"
-	instruction.text = "GYM_SANDBOX_HINT"
+	heading.text = "GYM_MODE_FREE"
+	heading.size = Vector2(360, 46)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+
 	lesson.hide()
 	$Timeline/HBoxContainer.hide()
 	replay_button.hide()
-	$Timeline.position = Vector2(24, 432)
+	$Timeline.position = Vector2(24, 405)
 	$Timeline.size = Vector2(1104, 216)
 	$Timeline/Hand.position = Vector2.ZERO
 	$Timeline/Hand.size = Vector2(1104, 216)
 	hand_hint.position.y = 400
-	hand_hint.text = "GYM_SANDBOX_HINT"
+
 	sandbox_athlete = preload("res://scenes/character/player.tscn").instantiate()
 	add_child(sandbox_athlete)
 	sandbox_athlete.position = Vector2(496, 166)
 	sandbox_athlete.scale = Vector2(.30, .30)
 	CharacterData.apply_to_player(sandbox_athlete)
-	sandbox_label = _text("GYM_SANDBOX_HINT", Vector2(250, 60), Vector2(652, 38), 28)
-	sandbox_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sandbox_picture = TextureRect.new()
 	sandbox_picture.position = Vector2(800, 180)
 	sandbox_picture.size = Vector2(170, 130)
@@ -544,7 +521,6 @@ func _play_sandbox_movement(card) -> void:
 		item.disabled = true
 		item.modulate.a = 1.0 if item == card else .6
 	var movement_id: String = card.movement_id
-	sandbox_label.text = str(movements[movement_id].name)
 	sandbox_picture.texture = load(str(movements[movement_id].image))
 	sandbox_picture.show()
 	sandbox_played_movements.append(movement_id)
@@ -563,14 +539,13 @@ func _play_sandbox_movement(card) -> void:
 	card.grab_focus()
 
 func _queue_arcade_result() -> void:
-	if sandbox_mode or endless_mode or (arcade_sequences == 0 and arcade_errors == 0):
-		return
 	var elapsed_ms := Time.get_ticks_msec() - arcade_started
 	var points := arcade_moves * 100 + arcade_sequences * 200 - arcade_errors * 40 - int(elapsed_ms / 1000.0)
-	ArcadeHistory.finish("gym_normal", points, elapsed_ms)
+	ArcadeHistory.finish("gym_endless" if endless_mode else "gym_normal", points, elapsed_ms)
 
 func _on_back_button_pressed() -> void:
-	_queue_arcade_result()
+	if endless_mode and endless_lives == 0:
+		return
 	GameData.endless_mode = false
 	GameData.gym_sandbox_mode = false
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn" if endless_mode else "res://scenes/ginastica/mode_select.tscn")

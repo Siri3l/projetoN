@@ -59,7 +59,7 @@ func _build_menu() -> void:
 	character_button.name = "PlayerCustom"
 	character_button.position = Vector2(192, 280)
 	character_button.size = Vector2(268, 328)
-	character_button.tooltip_text = "KEY_PERSONALIZE"
+	character_button.set_meta("spoken_label", "KEY_PERSONALIZE")
 	for state in ["normal", "hover", "pressed"]:
 		character_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	character_button.pressed.connect(_on_player_custom_pressed)
@@ -91,7 +91,7 @@ func _action(parent: Control, holder_name: String, button_name: String, rect: Re
 	var button := Button.new()
 	button.name = button_name
 	button.size = rect.size
-	button.tooltip_text = tooltip
+	button.set_meta("spoken_label", tooltip)
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	LOOK.button(button, color, radius)
 	holder.add_child(button)
@@ -130,7 +130,7 @@ func _build_languages() -> void:
 		button.name = "Language_" + LOCALES[i]
 		button.position = Vector2(24 + i * 58, 16)
 		button.size = Vector2(48, 48)
-		button.tooltip_text = names[i]
+		button.set_meta("spoken_label", names[i])
 		button.icon = load("res://assets/ui/flags/%s.svg" % flags[i])
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -219,7 +219,13 @@ GYM_MODE_INFINITE,Infinite,Infinito,Infini,Infinito
 GYM_MODE_FREE,Free play,Juego libre,Jeu libre,Brincar livre
 GYM_MODE_TAP,Tap and watch,Toca y mira,Touche et regarde,Toque e veja
 GYM_MODE_MENU,Menu,Menú,Menu,Menu
-GYM_MODE_INFINITE_HELP,"Continue with %d cards, up to 10. New sequences keep coming.","Sigue con %d cartas, hasta 10. Después continúan nuevas secuencias.","Continue avec %d cartes, jusqu’à 10. Puis les séquences continuent.","Continue com %d cartas até 10. Depois, novas sequências continuam."
+GYM_MODE_INFINITE_HELP,Play sequences of 10 movements with 3 lives.,Juega secuencias de 10 movimientos con 3 vidas.,Joue des séquences de 10 mouvements avec 3 vies.,Jogue sequências de 10 movimentos com 3 vidas.
+GYM_CONTINUE_QUESTION,Keep playing?,¿Quieres seguir jugando?,Tu veux continuer à jouer ?,Quer continuar jogando?
+GYM_MEMORY,Memory game,Juego de memoria,Jeu de mémoire,Jogo da memória
+GYM_MEMORY_TURN,Turn the card,Voltear la carta,Retourner la carte,Virar a carta
+GYM_MEMORY_AGAIN,Play again,Jugar otra vez,Rejouer,Jogar de novo
+COMBAT_HELP_PICK,Which card will they play?,¿Qué carta jugará?,Quelle carte va-t-il jouer ?,Qual carta o adversário vai jogar?
+COMBAT_HELP_WINNERS,These cards win,Estas cartas ganan,Ces cartes gagnent,Estas cartas vencem
 GYM_MODE_FREE_HELP,Choose a card to see its movement. Play as many times as you want.,Elige una carta para ver el movimiento. Repite cuando quieras.,Choisis une carte pour voir le geste. Rejoue autant que tu veux.,Escolha uma carta para ver o movimento. Repita quantas vezes quiser.
 A11Y_OPEN,Accessibility · F2,Accesibilidad · F2,Accessibilité · F2,Acessibilidade · F2
 A11Y_TITLE,Accessibility,Accesibilidad,Accessibilité,Acessibilidade
@@ -242,7 +248,7 @@ A11Y_CLOSE,Save and return to game,Guardar y volver al juego,Enregistrer et reve
 A11Y_NO_VOICE,No voice is available in this language. Install one in your system settings.,No hay voz para este idioma. Instala una en los ajustes del sistema.,Aucune voix pour cette langue. Installe une voix dans les réglages du système.,Nenhuma voz disponível neste idioma. Instale uma voz nas configurações do sistema.
 
 GYM_MODE_NORMAL,Normal,Normal,Normal,Normal
-GYM_MODE_NORMAL_HELP,"Learn sequences from 2 to 6 cards, then celebrate on the podium.",Aprende secuencias de 2 a 6 cartas y celebra en el podio.,"Apprends des séquences de 2 à 6 cartes, puis fête sur le podium.",Aprenda sequências de 2 a 6 cartas e comemore no pódio.
+GYM_MODE_NORMAL_HELP,"Learn sequences from 2 to 10 cards, then celebrate on the podium.",Aprende secuencias de 2 a 10 cartas y celebra en el podio.,"Apprends des séquences de 2 à 10 cartes, puis fête sur le podium.",Aprenda sequências de 2 a 10 cartas e comemore no pódio.
 GYM_AWARD_TITLE,"Well done, athlete!","¡Muy bien, atleta!","Bravo, athlète !","Parabéns, atleta!"
 GYM_AWARD_FINISHED,You completed gymnastics!,¡Completaste la gimnasia!,Tu as terminé la gymnastique !,Você completou a ginástica!
 KEY_CREDITS,Credits,Créditos,Crédits,Créditos
@@ -296,7 +302,6 @@ COMBAT_BELT_LEVEL,Level %d,Nivel %d,Niveau %d,Nível %d
 COMBAT_AWARD_TITLE,Your champion's medal!,¡Tu medalla de campeón!,Ta médaille de champion !,Sua medalha de campeão!
 COMBAT_POWER_VARIETY,Varied movements,Movimientos variados,Gestes variés,Movimentos variados
 COMBAT_POWER_ONE_MOVE,Only this move,Solo este golpe,Un seul geste,Só usa este golpe
-COMBAT_BONUS_HINT,"Select the bonus, then choose a move. Your next attempt deals 2 damage only if it hits.",Selecciona el bono y luego un golpe. El próximo intento causa 2 de daño solo si acierta.,Sélectionne le bonus puis un geste. La prochaine tentative inflige 2 dégâts seulement si elle touche.,Selecione o bônus e escolha um golpe. A próxima tentativa causa 2 de dano somente se acertar.
 COMBAT_RANK_JIUJITSU_0,White,Blanco,Blanche,Branca
 COMBAT_RANK_JIUJITSU_1,Blue,Azul,Bleue,Azul
 COMBAT_RANK_JIUJITSU_2,Purple,Morado,Violette,Roxa
@@ -311,7 +316,6 @@ COMBAT_RANK_CAPOEIRA_5,Orange / blue,Naranja / azul,Orange / bleue,Laranja / azu
 COMBAT_RANK_CAPOEIRA_6,Blue,Azul,Bleue,Azul
 COMBAT_RANK_CAPOEIRA_7,Blue / green,Azul / verde,Bleue / verte,Azul / verde
 COMBAT_RANK_CAPOEIRA_8,Green,Verde,Verte,Verde
-COMBAT_BONUS_DAMAGE,2 damage,2 de daño,2 dégâts,2 de dano
 COMBAT_PICK_FIGHTER,Choose your fighter,Elige tu luchador,Choisis ton combattant,Escolha seu lutador
 COMBAT_CUSTOM_FIGHTER,Your character,Tu personaje,Ton personnage,Seu personagem
 COMBAT_FIGHT,Fight!,¡A luchar!,Au combat !,Lutar!
@@ -321,7 +325,9 @@ ARCADE_POINTS,Points,Puntos,Points,Pontos
 ARCADE_TIME,Time,Tiempo,Temps,Tempo
 ARCADE_CONTINUE,Continue,Continuar,Continuer,Continuar
 ARCADE_RESULT,%d points  ·  %s,%d puntos  ·  %s,%d points  ·  %s,%d pontos  ·  %s
-ARCADE_ENTER_INITIALS,Enter 3 letters,Escribe 3 letras,Tape 3 lettres,Digite 3 letras
+ARCADE_ENTER_INITIALS,Tap three letters,Toca tres letras,Touche trois lettres,Toque em três letras
+ARCADE_ERASE,Erase last letter,Borrar la última letra,Effacer la dernière lettre,Apagar a última letra
+ARCADE_SKIP,Continue without saving,Continuar sin guardar,Continuer sans enregistrer,Continuar sem salvar
 ARCADE_SAVE,Save score,Guardar récord,Enregistrer le score,Salvar pontuação
 ARCADE_SAVE_ERROR,Could not save the score,No se pudo guardar el récord,Impossible d’enregistrer le score,Não foi possível salvar a pontuação
 ARCADE_SAVED,Score saved!,¡Récord guardado!,Score enregistré !,Pontuação salva!

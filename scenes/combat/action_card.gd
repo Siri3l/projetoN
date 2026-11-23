@@ -79,7 +79,7 @@ func set_hint(recommended: bool, safe_draw := false) -> void:
 	hint_badge.visible = recommended or safe_draw
 	if hint_badge.visible:
 		hint_badge.texture = load("res://assets/combat/icons/result_win.svg" if recommended else "res://assets/combat/icons/result_draw.svg")
-	tooltip_text = tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text))
+	set_meta("spoken_label", tr("COMBAT_STAR_HINT") if recommended else (tr("COMBAT_DRAW_SAFE") if safe_draw else tr(caption.text)))
 
 
 func configure(id: String, use_roster := false) -> void:

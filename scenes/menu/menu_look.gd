@@ -38,7 +38,7 @@ static func button(node: Button, color: Color, radius: int = 20) -> void:
 
 static func close_button(button_: Button, key: String) -> void:
 	button_.text = ""
-	button_.tooltip_text = key
+	button_.set_meta("spoken_label", key)
 	button_.icon = null
 	button_.custom_minimum_size = Vector2(64, 64)
 	button_.size = Vector2(64, 64)
@@ -54,12 +54,23 @@ static func close_button(button_: Button, key: String) -> void:
 
 static func exit_button(button_: Button, key := "KEY_BACK") -> void:
 	button_.text = key
-	button_.tooltip_text = key
+	button_.set_meta("spoken_label", key)
 	button_.icon = preload("res://assets/ui/mode_back.svg")
 	button_.expand_icon = true
 	button_.add_theme_constant_override("icon_max_width", 34)
 	button(button_, Color("#e4edf1"))
 	button_.add_theme_font_size_override("font_size", 21)
+
+static func icon_button(button_: Button, picture: Texture2D, narration: String, minimum: Vector2, fill := Color("#e4edf1")) -> void:
+	button_.text = ""
+	button_.set_meta("spoken_label", narration)
+	button_.icon = picture
+	button_.expand_icon = true
+	button_.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button_.add_theme_constant_override("icon_max_width", int(minimum.y - 22))
+	button_.custom_minimum_size = minimum
+	button_.size = minimum
+	button(button_, fill)
 
 static func label(parent: Node, text: String, rect: Rect2, font_size: int = 28) -> Label:
 	var node := Label.new()

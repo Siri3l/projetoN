@@ -4,7 +4,7 @@ extends Control
 func _ready():
 	var back := find_child("BackButton") as Button
 	if back:
-		preload("res://scenes/menu/menu_look.gd").exit_button(back)
+		preload("res://scenes/menu/menu_look.gd").icon_button(back, preload("res://assets/ui/mode_home.svg"), "KEY_BACK_TO_MENU", Vector2(172, 92))
 	UISounds.connect_buttons(self)
 	BackgroundMusic.stop_music()
 	print("[Minigames] Tela de seleção carregada.")

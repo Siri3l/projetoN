@@ -44,7 +44,7 @@ func _ready() -> void:
 	hide()
 
 
-func present(sequence: Array[String], movements: Dictionary) -> void:
+func present(sequence: Array[String], movements: Dictionary, speak_movement: Callable) -> void:
 	played_movements.clear()
 	CharacterData.apply_to_player(athlete)
 	modulate.a = 0
@@ -57,12 +57,15 @@ func present(sequence: Array[String], movements: Dictionary) -> void:
 		movement_label.text = str(movements[movement_id]["name"])
 		progress_label.text = "%d / %d" % [i + 1, sequence.size()]
 		played_movements.append(movement_id)
+		var voice_end := get_tree().create_timer(float(speak_movement.call(movement_id)) + .08)
 		movement_presented.emit(movement_id)
 		if Accessibility.options.reduced_motion:
 			await get_tree().create_timer(1.4).timeout
 		else:
 			await athlete.play_movement(movement_id)
 			await get_tree().create_timer(.25).timeout
+		if voice_end.time_left > 0.0:
+			await voice_end.timeout
 	await get_tree().create_timer(.35).timeout
 	fade = create_tween()
 	fade.tween_property(self, "modulate:a", 0.0, .01 if Accessibility.options.reduced_motion else .25)

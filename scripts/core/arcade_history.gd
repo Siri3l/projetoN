@@ -3,20 +3,19 @@ extends Node
 const SAVE_PATH := "user://arcade_history.cfg"
 const MODES := {
 	"gym_normal": "GYM_MODE_NORMAL",
+	"gym_endless": "GYM_MODE_INFINITE",
 	"combat_jiujitsu": "COMBAT_STYLE_JIUJITSU",
 	"combat_capoeira": "COMBAT_STYLE_CAPOEIRA",
 }
 const MAX_ENTRIES := 30
 
 var pending: Dictionary = {}
-var last_initials := ""
 var records: Dictionary = {}
 
 func _ready() -> void:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) != OK:
 		return
-	last_initials = clean_initials(str(config.get_value("player", "initials", "")))
 	for mode in MODES:
 		var rows: Variant = config.get_value("scores", mode, [])
 		if rows is Array:
@@ -55,13 +54,11 @@ func save_result(result: Dictionary, initials: String) -> Error:
 		rows.resize(MAX_ENTRIES)
 	updated[mode] = rows
 	var config := ConfigFile.new()
-	config.set_value("player", "initials", clean_initials(initials))
 	for key in updated:
 		config.set_value("scores", key, updated[key])
 	var error := config.save(SAVE_PATH)
 	if error == OK:
 		records = updated
-		last_initials = clean_initials(initials)
 	return error
 
 func _ranks_before(a: Dictionary, b: Dictionary) -> bool:

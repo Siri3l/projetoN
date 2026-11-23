@@ -50,7 +50,7 @@ func _ready() -> void:
 	focus.name = "PointToSlot"
 	focus.position = Vector2(340, 8)
 	focus.size = Vector2(252, 112)
-	focus.tooltip_text = "GYM_HINT_TAP"
+	focus.set_meta("spoken_label", "GYM_HINT_TAP")
 	for state in ["normal", "hover", "pressed"]:
 		focus.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	focus.pressed.connect(_point_to_slot)
@@ -61,7 +61,7 @@ func give_hint(position_index: int, attempt: int, movement: Dictionary) -> void:
 	hint_count += 1
 	hint_position = position_index
 	var person := (hint_count - 1) % 3
-	name_label.text = ["Wellington", "Gabriel", "Garra Rosa"][person]
+	name_label.text = ["Wellington", "Gabriel", "Garra Negra"][person]
 	avatar.change_skin([1, 3, 5][person])
 	avatar.change_hair([2, 3, 4][person])
 	advice.text = str(position_index + 1)

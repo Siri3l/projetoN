@@ -177,7 +177,7 @@ func _apply_control(node: Control) -> void:
 	if node is BaseButton and not node.has_meta("a11y_focus"):
 		node.set_meta("a11y_focus", true)
 		node.focus_mode = Control.FOCUS_ALL
-		node.focus_entered.connect(func(): speak(tr(node.text) if not node.text.is_empty() else tr(node.tooltip_text)))
+		node.focus_entered.connect(func(): speak(tr(node.text) if not node.text.is_empty() else tr(str(node.get_meta("spoken_label", "")))))
 	if node is BaseButton and not node.has_meta("a11y_surface_focus"):
 		var normal_style := node.get_theme_stylebox("normal") as SVG_STYLE
 		var radius := normal_style.radius if normal_style != null else 18
@@ -206,7 +206,7 @@ func read_screen() -> void:
 		if node.is_visible_in_tree() and (node is Label or node is RichTextLabel or node is BaseButton):
 			var text := str(node.text)
 			if text.is_empty() and node is BaseButton:
-				text = node.tooltip_text
+				text = str(node.get_meta("spoken_label", ""))
 			text = tr(text)
 			if not text.is_empty() and not texts.has(text):
 				texts.append(text)

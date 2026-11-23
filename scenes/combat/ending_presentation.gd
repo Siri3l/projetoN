@@ -41,7 +41,7 @@ func build(screen: Control, _won: bool) -> void:
 	place(retry, Rect2(620, 242, 250, 250))
 	retry.text = ""
 	retry.icon = null
-	retry.tooltip_text = "COMBAT_DEFEAT_RETRY"
+	retry.set_meta("spoken_label", "COMBAT_DEFEAT_RETRY")
 	look.button(retry, Color("#91c8ab"), 125)
 	var restart := TextureRect.new()
 	restart.name = "RestartPicture"
@@ -59,7 +59,7 @@ func build(screen: Control, _won: bool) -> void:
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var menu := screen.get_node("MenuButton") as Button
 	place(menu, Rect2(565, 540, 360, 76))
-	look.exit_button(menu, "KEY_BACK_TO_MENU")
+	look.icon_button(menu, preload("res://assets/ui/mode_home.svg"), "KEY_BACK_TO_MENU", Vector2(360, 96))
 	retry.grab_focus()
 	UISounds.connect_buttons(screen)
 

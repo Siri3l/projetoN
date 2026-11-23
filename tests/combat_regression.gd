@@ -82,10 +82,13 @@ func play_round(scene: Node, action: String, name := "") -> void:
 	var result: String = frozen["result"]
 	require(not scene.presentation.status_detail.visible, "Feedback must contain only the result picture and title")
 	require(scene.presentation.result_picture.visible, "Result must have a large picture")
+	require(scene.presentation.comparison_cards[0].get_node("WinnerStar").visible == (result == "vitoria"), "Only a winning player card gets a star")
+	require(scene.presentation.comparison_cards[1].get_node("WinnerStar").visible == (result == "derrota"), "Only a winning opponent card gets a star")
 	require(scene.presentation.guidance.last_spoken_key == {"vitoria": "win", "empate": "draw", "derrota": "lose"}[result], "Spoken result does not match the round")
 	require(scene.presentation.guidance.voice.stream != null and scene.presentation.guidance.voice.stream.resource_path.ends_with("/%s.wav" % scene.presentation.guidance.last_spoken_key), "Result must use the recorded spoken clip")
 	if result == "empate":
 		require(scene.presentation.last_result_sound == scene.presentation.DRAW_SOUND, "Draw must have its own sound")
+		require(scene.presentation.result_picture.texture.resource_path.ends_with("result_draw.svg"), "Draw must show the equals symbol")
 	require(scene.player_health == before_player - (1 if result == "derrota" else 0), "Wrong player damage")
 	require(scene.enemy_health == before_enemy - (1 if result == "vitoria" else 0), "Wrong opponent damage")
 	require(scene.last_round["result"] == result and scene.last_round["applied"], "Outcome changed during animation")
