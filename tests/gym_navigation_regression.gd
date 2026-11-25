@@ -83,7 +83,7 @@ func run() -> void:
 	var expected_font: Font = access.readable_font if access.options.readable_font else access.interface_font
 	require(board.letter_keys[0].get_theme_font("font") == expected_font, "Keyboard letters must use the active interface font")
 	require(board.register_button.disabled and board.letter_slots.size() == 3, "An empty record must require three letters")
-	require(board.get_node("PromptVoice").stream.resource_path.ends_with("/pt_BR/arcade_initials.wav"), "The keyboard instruction must play in Portuguese")
+	require(not board.has_node("PromptVoice") and board.message.text == "ARCADE_ENTER_INITIALS", "Initials entry must show the instruction without an automatic voice prompt")
 	await snapshot("record_keyboard")
 	for index in [0, 1, 2]:
 		board.letter_keys[index].pressed.emit()

@@ -118,7 +118,6 @@ func _build_entry() -> void:
 	close_button.pressed.connect(_close)
 	_refresh_initials()
 	letter_keys[0].grab_focus()
-	UISounds.play_prompt(self, "arcade_initials")
 
 func _key_bounds(index: int) -> Rect2:
 	return Rect2(114 + (index % 9) * 104, 324 + floori(index / 9.0) * 86, 92, 72)

@@ -3,6 +3,9 @@ extends RefCounted
 const INK := Color("#30465a")
 const PAPER := Color("#fffaf0")
 
+static func uses_touch_layout() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("touch_layout") or DisplayServer.is_touchscreen_available()
+
 static func load_audio() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://menu_settings.cfg") != OK:

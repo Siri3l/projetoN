@@ -37,7 +37,7 @@ func _ready() -> void:
 
 	var heading := LOOK.label(canvas, "PLAYGROUND_TITLE", Rect2(156, 24, 840, 68), 52)
 	heading.name = "Title"
-	var instructions := LOOK.label(canvas, "PLAYGROUND_CONTROLS", Rect2(132, 96, 888, 42), 25)
+	var instructions := LOOK.label(canvas, "PLAYGROUND_TOUCH" if LOOK.uses_touch_layout() else "PLAYGROUND_CONTROLS", Rect2(132, 96, 888, 42), 25)
 	instructions.name = "Controls"
 	hint = LOOK.label(canvas, "PLAYGROUND_FIND_STAR", Rect2(132, 141, 888, 42), 25)
 	hint.name = "Hint"
@@ -46,7 +46,41 @@ func _ready() -> void:
 	LOOK.close_button(back, "KEY_BACK_TO_MENU")
 	back.pressed.connect(_return_to_menu)
 	canvas.add_child(back)
+	if LOOK.uses_touch_layout():
+		_add_touch_button(canvas, Vector2(22, 626), 0, "ui_left")
+		_add_touch_button(canvas, Vector2(140, 626), 180, "ui_right")
+		var jump := _add_touch_button(canvas, Vector2(1024, 626), 90, "")
+		jump.pressed.connect(func(): jump_requested = true)
 	UISounds.connect_buttons(self)
+
+func _add_touch_button(canvas: Control, at: Vector2, angle: float, action: String) -> TouchScreenButton:
+	var button := TouchScreenButton.new()
+	button.position = at
+	button.action = action
+	var hit := RectangleShape2D.new()
+	hit.size = Vector2(104, 88)
+	button.shape = hit
+	button.shape_centered = false
+	button.position += hit.size / 2
+	canvas.add_child(button)
+	var plate := Panel.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.position = -hit.size / 2
+	plate.size = hit.size
+	plate.add_theme_stylebox_override("panel", LOOK.box(LOOK.PAPER))
+	button.add_child(plate)
+	var arrow := TextureRect.new()
+	arrow.texture = preload("res://assets/ui/mode_back.svg")
+	arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	arrow.size = Vector2(56, 56)
+	arrow.pivot_offset = arrow.size / 2
+	arrow.position = (plate.size - arrow.size) / 2
+	arrow.rotation_degrees = angle
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(arrow)
+	button.pressed.connect(func(): plate.modulate = Color("#f5ce71"))
+	button.released.connect(func(): plate.modulate = Color.WHITE)
+	return button
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo():

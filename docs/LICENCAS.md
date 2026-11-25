@@ -8,7 +8,7 @@ O [arquivo LICENSE](../LICENSE) preserva o aviso MIT que já acompanha o código
 | --- | --- |
 | Godot Engine | O motor usa MIT. Os créditos do jogo trazem a página oficial da licença. Ao empacotar um executável, acompanhe a distribuição com os avisos do motor e o `COPYRIGHT.txt` da versão dos modelos de exportação. [Licença do Godot](https://godotengine.org/license/) · [Guia de distribuição](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html) |
 | `audio/music/background.ogg` e faixas `Interior Birdecorator` | Os metadados identificam Abstraction (Benjamin Burnes) e o álbum Interior Birdecorator OST. O arquivo ativo é `Menu_LOOP`. O autor oferece o pacote sob CC0 e pede o nome Abstraction caso seja creditado. [Página do pacote](https://tallbeard.itch.io/music-loop-bundle) |
-| Vozes sintetizadas | Os resultados do combate e as falas ativas da ginástica foram gerados com eSpeak NG e são distribuídos como WAV. O jogo lê esses arquivos sem carregar o sintetizador. |
+| Vozes sintetizadas | Os resultados do combate e as falas ativas da ginástica em português foram gerados com Microsoft Maria. Os demais idiomas usam eSpeak NG e são distribuídos como WAV. O jogo lê esses arquivos sem carregar o sintetizador. |
 
 ## Pendências de publicação
 

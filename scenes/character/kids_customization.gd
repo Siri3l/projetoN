@@ -28,15 +28,18 @@ func _ready() -> void:
 	player.position = Vector2(54, 154)
 	player.scale = Vector2(.43, .43)
 	CharacterData.apply_to_player(player)
+	if player.hair_accessory_index == 0:
+		player.change_hair_accessory(1)
 	var editor := _panel(canvas, Rect2(414, 24, 714, SECTION_HEIGHT), Color("#fffaf0"))
 	editor.clip_contents = true
 	sections = Control.new()
 	editor.add_child(sections)
 	var body := _section("CUSTOM_BODY")
-	_palette(body, player.skin_colors, "skin", 8)
+	_palette(_group(body), player.skin_colors, "skin", 8)
 	var suits := HBoxContainer.new()
 	suits.add_theme_constant_override("separation", 10)
-	body.add_child(suits)
+	_group(body).add_child(suits)
+	suits.alignment = BoxContainer.ALIGNMENT_CENTER
 	var outfit_names := ["CUSTOM_GYM_SUIT", "CUSTOM_KIMONO", "CUSTOM_BALLET", "CUSTOM_SPORTS", "CUSTOM_CASUAL"]
 	for index in [3, 4, 0, 1, 2]:
 		var button := _button("", Vector2(112, 112), Color("#e6e0f6"))
@@ -46,19 +49,21 @@ func _ready() -> void:
 		_preview_picture(button, _path("pants", [7, 8, 9, 2, 1][index]), Rect2(28, 50, 56, 62))
 		button.pressed.connect(_outfit.bind(index))
 	var hair := _section("KEY_HAIR")
-	_gallery(hair, "hair", player.HAIR_STYLE_COUNT)
-	_palette(hair, player.hair_colors, "hair", 10, 47)
-	_selector(hair, "CUSTOM_HAIR_ACCESSORY", "hair_accessory", player.HAIR_ACCESSORY_COUNT)
-	_palette(hair, player.CLOTHING_COLORS, "accessory", 9, 38)
+	var hairstyles := _group(hair)
+	_gallery(hairstyles, "hair", player.HAIR_STYLE_COUNT)
+	_palette(hairstyles, player.hair_colors, "hair", 10, 47)
+	var accessories := _group(hair, "CUSTOM_HAIR_ACCESSORY")
+	_selector(accessories, "CUSTOM_HAIR_ACCESSORY", "hair_accessory", player.HAIR_ACCESSORY_COUNT)
+	_palette(accessories, player.CLOTHING_COLORS, "accessory", 9, 38)
 	var face := _section("CUSTOM_FACE")
-	_selector(face, "KEY_EYES", "eyes", player.EYES_COUNT)
-	_selector(face, "KEY_MOUTH", "mouth", player.MOUTH_COUNT)
-	_selector(face, "KEY_NOSE", "nose", player.NOSE_COUNT)
-	_gallery(face, "face_accessory", player.FACE_ACCESSORY_COUNT, true)
+	_selector(_group(face, "KEY_EYES"), "KEY_EYES", "eyes", player.EYES_COUNT)
+	_selector(_group(face, "KEY_MOUTH"), "KEY_MOUTH", "mouth", player.MOUTH_COUNT)
+	_selector(_group(face, "KEY_NOSE"), "KEY_NOSE", "nose", player.NOSE_COUNT)
+	_gallery(_group(face, "CUSTOM_GLASSES"), "face_accessory", player.FACE_ACCESSORY_COUNT, true)
 	var outfit := _section("CUSTOM_OUTFIT")
-	_selector(outfit, "CUSTOM_TOP", "shirt", player.SHIRT_STYLE_COUNT, true)
-	_selector(outfit, "CUSTOM_BOTTOM", "pants", player.PANTS_STYLE_COUNT, true)
-	_selector(outfit, "CUSTOM_SHOES", "shoe", player.SHOE_STYLE_COUNT, true)
+	_selector(_group(outfit), "CUSTOM_TOP", "shirt", player.SHIRT_STYLE_COUNT, true)
+	_selector(_group(outfit), "CUSTOM_BOTTOM", "pants", player.PANTS_STYLE_COUNT, true)
+	_selector(_group(outfit), "CUSTOM_SHOES", "shoe", player.SHOE_STYLE_COUNT, true)
 	_action(canvas, "BackButton", preload("res://assets/ui/mode_back.svg"), "KEY_BACK", Vector2(24, 596), Color("#e4edf1"), save_character)
 	_action(canvas, "SurpriseButton", preload("res://assets/ui/surprise.svg"), "CUSTOM_SURPRISE", Vector2(207, 596), Color("#ffe1a2"), randomize_character)
 	previous_step = _action(canvas, "PreviousStep", preload("res://assets/ui/chevron_up.svg"), "CUSTOM_PREVIOUS", Vector2(440, 596), Color("#e4edf1"), func(): _step(-1))
@@ -71,12 +76,22 @@ func _ready() -> void:
 func _section(title: String) -> VBoxContainer:
 	var section := VBoxContainer.new()
 	section.position = Vector2(18, 14 + pages.size() * SECTION_HEIGHT)
-	section.size.x = 678
+	section.size = Vector2(678, SECTION_HEIGHT - 28)
 	section.add_theme_constant_override("separation", 8)
 	sections.add_child(section)
 	pages.append(section)
 	_label(section, title, Rect2(), 26)
 	return section
+
+func _group(section: VBoxContainer, title := "") -> VBoxContainer:
+	var group := VBoxContainer.new()
+	section.add_child(group)
+	group.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	group.alignment = BoxContainer.ALIGNMENT_CENTER
+	group.add_theme_constant_override("separation", 4)
+	if title != "":
+		_label(group, title, Rect2(), 20)
+	return group
 
 func _action(parent: Control, button_name: String, icon: Texture2D, key: String, at: Vector2, fill: Color, action: Callable) -> Button:
 	var button := Button.new()
@@ -135,12 +150,14 @@ func _label(parent: Node, key: String, rect: Rect2, font_size: int) -> Label:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if parent is Container:
-		label.custom_minimum_size = Vector2(580, 44)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.custom_minimum_size.y = font_size + 6
 	return label
 
 func _palette(parent: Node, colors: Array, part: String, columns: int, swatch_size := 58) -> void:
 	var grid := GridContainer.new()
 	parent.add_child(grid)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	grid.columns = columns
 	grid.add_theme_constant_override("h_separation", 7)
 	grid.add_theme_constant_override("v_separation", 6)
@@ -182,6 +199,7 @@ func _path(part: String, index: int) -> String:
 func _gallery(parent: Node, part: String, count: int, include_none := false) -> void:
 	var grid := GridContainer.new()
 	parent.add_child(grid)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	grid.columns = 6
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 6)
@@ -215,6 +233,7 @@ func _gallery(parent: Node, part: String, count: int, include_none := false) -> 
 func _selector(parent: Node, title: String, part: String, count: int, with_colors := false) -> void:
 	var row := HBoxContainer.new()
 	parent.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 8)
 	var previous := _arrow_button(Vector2(74, 60), false)
 	row.add_child(previous)
@@ -304,7 +323,7 @@ func randomize_character() -> void:
 	player.change_pants(randi_range(1, player.PANTS_STYLE_COUNT))
 	player.change_shoe(randi_range(0, player.SHOE_STYLE_COUNT))
 	player.change_face_accessory(randi_range(0, player.FACE_ACCESSORY_COUNT))
-	player.change_hair_accessory(randi_range(0, player.HAIR_ACCESSORY_COUNT))
+	player.change_hair_accessory(randi_range(1, player.HAIR_ACCESSORY_COUNT))
 	player.set_accessory_color(randi_range(0, player.CLOTHING_COLORS.size() - 1))
 	for part in ["shirt", "pants", "shoe"]:
 		player.set_clothing_color(part, randi_range(0, player.CLOTHING_COLORS.size() - 1))

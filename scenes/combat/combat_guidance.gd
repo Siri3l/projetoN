@@ -98,7 +98,7 @@ func _stage_changed(stage: String) -> void:
 		Accessibility.caption.text = ""
 
 func speak(key: String) -> float:
-	if key not in ["win", "lose", "draw"]:
+	if key not in ["win", "lose", "draw", "inicio_combate", "troca_de_cartas", "pedra_papel_tesoura"]:
 		return 0.0
 	last_spoken_key = key
 	for bus_name in ["Master", "SFX"]:
@@ -110,9 +110,7 @@ func speak(key: String) -> float:
 	var path := "res://audio/combat/%s/%s.wav" % [folder, key]
 	if ResourceLoader.exists(path):
 		DisplayServer.tts_stop()
-		voice.stream = load(path)
-		voice.play()
-		return voice.stream.get_length()
+		return Accessibility.play_voice_clip(voice, path)
 	return 0.0
 
 func play_result(result: String) -> float:

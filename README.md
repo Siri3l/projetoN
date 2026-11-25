@@ -10,6 +10,18 @@ Recurso educacional aberto com atividades de ginástica e combate em cartas. O p
 
 O projeto usa o renderizador Compatibility. As falas dos movimentos e dos resultados já vêm com o jogo e funcionam offline. A leitura de tela por **F3** usa a voz instalada no sistema. **F2** abre as opções de acessibilidade, incluindo ritmo lento, contraste, legendas, texto ampliado e redução de movimento.
 
+## Projeto compartilhado
+
+Windows, Android e Web Mobile usam este mesmo `project.godot`. Edite as cenas, os scripts, os áudios e as artes uma vez e exporte os destinos desejados. O executável, o APK e o pacote Web são produtos de distribuição. Os controles por toque são ativados conforme a plataforma ou a tela disponível.
+
+| Perfil no Godot | Saída |
+|---|---|
+| ProjetoN | `build/windows/projetoN.exe` |
+| Android | `mobile/android/ProjetoN.apk` |
+| Web Mobile | `mobile/web/jogo.html`, carregado por `mobile/web/index.html` |
+
+Com o Godot 4.7.2 e os modelos do destino instalados, abra **Projeto → Exportar**. O perfil Android também precisa do SDK e da chave de assinatura da instalação que receberá a atualização. Veja as [instruções para celular](mobile/README.md) e o [guia dos minigames e da revisão](docs/GUIA_DO_JOGO.md).
+
 ## Usar em sala de aula
 
 | Atividade | Proposta |

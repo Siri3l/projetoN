@@ -87,7 +87,10 @@ func quit_game() -> void:
 	UISounds.stop_all()
 	# Let the audio thread release its playback resources before shutting down.
 	await get_tree().create_timer(.1).timeout
-	get_tree().quit()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("if (parent !== window) { parent.postMessage('ndc-quit', location.origin); } else { location.reload(); }", true)
+	else:
+		get_tree().quit()
 
 
 func _exit_tree() -> void:

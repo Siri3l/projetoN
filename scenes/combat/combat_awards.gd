@@ -108,6 +108,12 @@ func build(screen: Control) -> void:
 	_present.call_deferred()
 
 func _present() -> void:
+	if TranslationServer.get_locale().left(2) == "pt":
+		var voice := AudioStreamPlayer.new()
+		voice.name = "VictoryVoice"
+		voice.bus = "SFX"
+		add_child(voice)
+		Accessibility.play_voice_clip(voice, "res://audio/combat/pt_BR/vitoria_campanha.wav")
 	if not Accessibility.options.reduced_motion:
 		avatar.modulate.a = 0
 		var entrance := create_tween()

@@ -23,7 +23,7 @@ var shirt_color_index: int = 0
 var pants_color_index: int = 1
 var shoe_color_index: int = 2
 var face_accessory_index := 0
-var hair_accessory_index := 0
+var hair_accessory_index := 1
 var accessory_color_index := 6
 
 func _ready() -> void:

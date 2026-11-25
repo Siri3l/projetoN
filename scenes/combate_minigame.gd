@@ -234,7 +234,6 @@ func advance_enemy():
 		presentation.stage("complete")
 		presentation.guidance.stop_speech()
 		_record_combat_time()
-		GameData.offer_combat_score()
 		campaign_completed.emit()
 		get_tree().change_scene_to_file(
 			"res://scenes/combate_victory_screen.tscn"

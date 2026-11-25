@@ -39,8 +39,7 @@ func _ready() -> void:
 			options[key] = config.get_value("accessibility", key, options[key])
 	voices = DisplayServer.tts_get_voices_for_language(TranslationServer.get_locale().left(2))
 	caption = Label.new()
-	caption.position = Vector2(280, 658)
-	caption.size = Vector2(580, 60)
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -50,6 +49,11 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_shadow_color", Color.BLACK)
 	caption.add_theme_constant_override("shadow_outline_size", 3)
 	add_child(caption)
+	caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	caption.offset_left = 24
+	caption.offset_right = -24
+	caption.offset_top = -68
+	caption.offset_bottom = -8
 	shade = ART.background(self)
 	shade.self_modulate = Color(0, 0, 0, .65)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -232,6 +236,14 @@ func speak(text: String, force: bool = false) -> void:
 			caption.text = "A11Y_NO_VOICE"
 		return
 	DisplayServer.tts_speak(text, voices[0], 80, 1.0, 1.0, 0, true)
+
+func play_voice_clip(player: AudioStreamPlayer, path: String) -> float:
+	var clip := load(path) as AudioStream
+	if clip == null:
+		return 0.0
+	player.stream = clip
+	player.play()
+	return clip.get_length()
 
 func _exit_tree() -> void:
 	if DisplayServer.get_name() != "headless":

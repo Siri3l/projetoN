@@ -301,8 +301,8 @@ func set_cards_locked(locked: bool, selected_action := "") -> void:
 		card.set_locked(locked, not selected_action.is_empty())
 
 
-func set_status(title_key: String, detail: String, color: Color) -> void:
-	if current_stage != "feedback":
+func set_status(title_key: String, detail: String, color: Color, narrate := true) -> void:
+	if narrate and current_stage != "feedback":
 		Accessibility.announce(tr(title_key) + (". " + tr(detail) if not detail.is_empty() else ""))
 	status_panel.position = Vector2(360, 242)
 	status_panel.size.x = 432
@@ -359,12 +359,15 @@ func shuffle_cards() -> void:
 	stage("shuffle")
 
 	set_cards_locked(true)
-	set_status("COMBAT_BAT_SHUFFLE", "COMBAT_BAT_REMEMBER", Color("#8b6db3"))
+	var duration: float = guidance.speak("troca_de_cartas")
+	set_status("COMBAT_BAT_SHUFFLE", "COMBAT_BAT_REMEMBER", Color("#8b6db3"), duration == 0.0)
 	var order := card_order.duplicate()
 	order.shuffle()
 	if order == card_order:
 		order.append(order.pop_front())
 	await set_card_order(order)
+	if duration > 0 and guidance.voice.playing:
+		await guidance.voice.finished
 
 
 func enemy_intro(index: int) -> void:
@@ -373,12 +376,15 @@ func enemy_intro(index: int) -> void:
 	if index == game.BOSS_INDEX:
 		await _boss_intro()
 		return
+	var opening_duration: float = guidance.speak("inicio_combate") if index == 0 else 0.0
 	enemy.modulate.a = 0
 	enemy.position = enemy_home + Vector2(70, -35 if index == 3 else 0)
 	var entry := create_tween().set_parallel()
 	entry.tween_property(enemy, "modulate:a", 1.0, .35)
 	entry.tween_property(enemy, "position", enemy_home, .5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await entry.finished
+	if opening_duration > 0 and guidance.voice.playing:
+		await guidance.voice.finished
 	if index == 3:
 		await shuffle_cards()
 
@@ -423,8 +429,9 @@ func _boss_intro() -> void:
 		calm.tween_property(self, "vortex_strength", 0.0, .22)
 		await calm.finished
 	enemy.texture = resting_texture
-	set_status("COMBAT_THREE_CARDS", "COMBAT_HINT_MUFASA", Color("#bb833b"))
-	await get_tree().create_timer(.5).timeout
+	var duration: float = guidance.speak("pedra_papel_tesoura")
+	set_status("COMBAT_THREE_CARDS", "COMBAT_HINT_MUFASA", Color("#bb833b"), duration == 0.0)
+	await get_tree().create_timer(maxf(.5, duration)).timeout
 
 
 func _move_vortex_hand(inward: bool) -> void:

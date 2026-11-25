@@ -77,7 +77,7 @@ var shirt_color_index := 0
 var pants_color_index := 1
 var shoe_color_index := 2
 var face_accessory_index := 0
-var hair_accessory_index := 0
+var hair_accessory_index := 1
 var accessory_color_index := 6
 var face_accessory: Sprite2D
 var hair_accessory: Sprite2D
@@ -244,14 +244,17 @@ func change_hair(index: int):
 	if texture != null:
 		hair_index = index
 		hair.texture = texture
-		# The attachment point is the forehead, not the center of the texture.
-		var widths: Array[float] = [370.0, 320.0, 320.0, 330.0, 330.0, 330.0, 330.0, 330.0, 360.0, 340.0, 320.0, 330.0]
-		var hairlines: Array[float] = [.88, .60, .60, .56, .50, .40, .40, .50, .40, .40, .60, .60]
-		var profile := clampi(index - 1, 0, widths.size() - 1)
-		var factor := widths[profile] / texture.get_width()
-		hair.scale = Vector2(factor, factor)
-		var anchor := texture.get_size() * Vector2(.5, hairlines[profile])
-		hair.position = head_skin.position + Vector2(0, -72) - (anchor - texture.get_size() / 2.0) * factor
+		# Align each drawing by its forehead. The side ponytail has an asymmetric canvas.
+		var foreheads: Array[Vector2] = [
+			Vector2(185, 155), Vector2(160, 114), Vector2(160, 118),
+			Vector2(165, 119), Vector2(160, 155), Vector2(160, 155),
+			Vector2(160, 155), Vector2(160, 155), Vector2(160, 155),
+			Vector2(169, 158), Vector2(160, 112), Vector2(165, 124),
+		]
+		var scales: Array[float] = [.80, .86, .86, 1.0, 1.02, 1.02, 1.02, 1.02, 1.02, .98, .94, .84]
+		var factor := scales[index - 1]
+		hair.scale = Vector2.ONE * factor
+		hair.position = head_skin.position + Vector2(0, -58) + (texture.get_size() / 2.0 - foreheads[index - 1]) * factor
 		if hair.material == null:
 			var tint := ShaderMaterial.new()
 			tint.shader = preload("res://assets/characters/avatar/hair/hair_tint.gdshader")

@@ -132,7 +132,7 @@ COMBAT_PROGRESS_FEEDBACK,Opponents beaten: %d / %d,Oponentes vencidos: %d / %d,A
 COMBAT_PLAY_AGAIN,Play again,Jugar de nuevo,Rejouer,Jogar de novo
 
 CUSTOM_PICK_HAIR,Pick your hairstyle,Elige tu peinado,Choisis ta coiffure,Escolha seu cabelo
-CUSTOM_HAIR_ACCESSORY,Bows and decorations,Lazos y adornos,Nœuds et décorations,Laços e enfeites
+CUSTOM_HAIR_ACCESSORY,Head accessories,Accesorios para la cabeza,Accessoires de tête,Acessórios de cabeça
 CUSTOM_ACCESSORY_COLOR,Decoration color,Color del adorno,Couleur du décor,Cor do enfeite
 CUSTOM_GLASSES,Glasses,Gafas,Lunettes,Óculos
 CUSTOM_READY_OUTFITS,Ready to play!,¡Listo para jugar!,Prêt à jouer !,Conjuntos prontos!
@@ -340,3 +340,4 @@ PLAYGROUND_CONTROLS,Move: ← → or A D   •   Jump: Space or ↑,Mover: ← �
 PLAYGROUND_FIND_STAR,Grab the star to grow and jump higher.,Toma la estrella para crecer y saltar más alto.,Prends l’étoile pour grandir et sauter plus haut.,Pegue a estrela para crescer e pular mais alto.
 PLAYGROUND_REACH_SLIDE,Now jump up to the slide!,¡Ahora salta hasta el tobogán!,Maintenant saute jusqu’au toboggan !,Agora pule até o escorregador!
 PLAYGROUND_SLIDING,Wheee!,¡Yuju!,Youpi !,Uhuu!
+PLAYGROUND_TOUCH,Hold a side arrow to walk. Tap the up arrow to jump.,Mantén una flecha lateral para caminar. Toca la flecha hacia arriba para saltar.,Maintiens une flèche latérale pour avancer. Touche la flèche du haut pour sauter.,Segure uma seta lateral para andar. Toque na seta para cima para pular.

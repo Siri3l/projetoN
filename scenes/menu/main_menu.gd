@@ -73,10 +73,11 @@ func _build_menu() -> void:
 	play_icon.position = Vector2(86, 39)
 	play_icon.size = Vector2(96, 96)
 	LOOK.label(start_button, "MENU_PLAY", Rect2(20, 146, 228, 70), 48)
-	settings_button = _action(menu, "Control3", "Settings", Rect2(280, 623, 64, 64), LOOK.PAPER, "KEY_SETTINGS", "res://assets/ui/menu_gear.svg", _on_settings_pressed, 32)
-	_action(menu, "CreditsControl", "Credits", Rect2(456, 623, 64, 64), Color("#aedbd4"), "KEY_CREDITS", "res://assets/ui/help.svg", _on_credits_pressed, 32)
-	_action(menu, "Control4", "Quit", Rect2(808, 623, 64, 64), LOOK.PAPER, "KEY_QUIT", "res://assets/ui/menu_close.svg", _on_quit_pressed, 32)
-	_action(menu, "HistoryControl", "History", Rect2(632, 623, 64, 64), Color("#f5ce71"), "ARCADE_TITLE", "res://assets/combat/icons/trophy.svg", _open_history, 32)
+	var icon_size := 80 if LOOK.uses_touch_layout() else 64
+	settings_button = _action(menu, "Control3", "Settings", Rect2(280, 687 - icon_size, icon_size, icon_size), LOOK.PAPER, "KEY_SETTINGS", "res://assets/ui/menu_gear.svg", _on_settings_pressed, 32)
+	_action(menu, "CreditsControl", "Credits", Rect2(456, 687 - icon_size, icon_size, icon_size), Color("#aedbd4"), "KEY_CREDITS", "res://assets/ui/help.svg", _on_credits_pressed, 32)
+	_action(menu, "Control4", "Quit", Rect2(808, 687 - icon_size, icon_size, icon_size), LOOK.PAPER, "KEY_QUIT", "res://assets/ui/menu_close.svg", _on_quit_pressed, 32)
+	_action(menu, "HistoryControl", "History", Rect2(632, 687 - icon_size, icon_size, icon_size), Color("#f5ce71"), "ARCADE_TITLE", "res://assets/combat/icons/trophy.svg", _open_history, 32)
 	LOOK.label(canvas, "ARCADE_TITLE", Rect2(584, 690, 160, 28), 18)
 	LOOK.label(canvas, "KEY_SETTINGS", Rect2(202, 690, 220, 28), 18)
 	LOOK.label(canvas, "KEY_CREDITS", Rect2(434, 690, 108, 28), 18)
@@ -128,8 +129,8 @@ func _build_languages() -> void:
 	for i in range(4):
 		var button := Button.new()
 		button.name = "Language_" + LOCALES[i]
-		button.position = Vector2(24 + i * 58, 16)
-		button.size = Vector2(48, 48)
+		button.position = Vector2(16 + i * 76, 16) if LOOK.uses_touch_layout() else Vector2(24 + i * 58, 16)
+		button.size = Vector2(72, 72) if LOOK.uses_touch_layout() else Vector2(48, 48)
 		button.set_meta("spoken_label", names[i])
 		button.icon = load("res://assets/ui/flags/%s.svg" % flags[i])
 		button.expand_icon = true

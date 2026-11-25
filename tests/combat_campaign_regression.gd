@@ -89,7 +89,7 @@ func run() -> void:
 	require(current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss must open the awards screen")
 	var awards = current_scene.get_node("CombatAwards")
 	require(await wait_until(func(): return awards.finished), "Medal animation must finish")
-	require(current_scene.has_node("ArcadeBoard"), "Beating the final boss must offer a score")
+	require(not current_scene.has_node("ArcadeBoard") and root.get_node("ArcadeHistory").pending.is_empty(), "Victory must wait for the exit decision before offering the score")
 	require(awards.medal.visible and not awards.flying_medal.visible, "Medal must attach to the winner after its presentation")
 	require(awards.defeated_characters.size() == 8, "All defeated characters must appear with their normal SVGs behind the medalist")
 	data.record_combat_victory("lion_king")
@@ -101,6 +101,15 @@ func run() -> void:
 		var title: Label = current_scene.get_node("Title")
 		require(title.get_global_rect().end.y < 180, "Awards title must remain above the characters")
 	TranslationServer.set_locale("pt_BR")
+	current_scene.get_node("MenuButton").pressed.emit()
+	await process_frame
+	await process_frame
+	require(current_scene.scene_file_path == "res://scenes/menu/main_menu.tscn" and current_scene.has_node("ArcadeBoard"), "Closing victory must show the record on the main menu")
+	var board = current_scene.get_node("ArcadeBoard")
+	require(board.result.mode == "combat_" + data.combat_style, "Record must belong to the completed campaign")
+	board.close_button.pressed.emit()
+	await process_frame
+	require(not current_scene.has_node("ArcadeBoard"), "Dismissing the record must reveal the main menu")
 	var reduced: bool = access.options.reduced_motion
 	access.update_option("reduced_motion", true)
 	change_scene_to_file("res://scenes/combate_victory_screen.tscn")

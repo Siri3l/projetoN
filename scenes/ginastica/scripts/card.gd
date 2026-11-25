@@ -63,7 +63,8 @@ func setup_card_contents():
 	card_texture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	card_texture.texture = content_viewport.get_texture()
 	# Render background, artwork and text together before applying perspective.
-	render_density = clampf(get_viewport().get_stretch_transform().get_scale().abs().x * 2.0, 2.0, 4.0)
+	var density_factor := 1.0 if preload("res://scenes/menu/menu_look.gd").uses_touch_layout() else 2.0
+	render_density = density_factor * clampf(get_viewport().get_stretch_transform().get_scale().abs().x, 1.0, 2.0)
 	content_viewport.size = Vector2i((size * render_density).round())
 	$ContentViewport/Contents.size = size
 	$ContentViewport/Contents.scale = Vector2.ONE * render_density
@@ -177,7 +178,7 @@ func _on_gui_input(event: InputEvent) -> void:
 	if locked or dragging:
 		return
 
-	if not event is InputEventMouseMotion:
+	if preload("res://scenes/menu/menu_look.gd").uses_touch_layout() or not event is InputEventMouseMotion:
 		return
 
 	var mouse_pos: Vector2 = get_local_mouse_position()
@@ -198,6 +199,8 @@ func _on_gui_input(event: InputEvent) -> void:
 	card_texture.material.set_shader_parameter("y_rot", rot_x)
 
 func _on_mouse_entered() -> void:
+	if preload("res://scenes/menu/menu_look.gd").uses_touch_layout():
+		return
 	focus_border.show()
 	if Accessibility.options.reduced_motion or locked or dragging or not get_tree().current_scene.can_play:
 		return

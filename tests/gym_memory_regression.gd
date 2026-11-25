@@ -10,6 +10,14 @@ func require(condition: bool, message: String) -> void:
 		failures += 1
 		push_error(message)
 
+func wait_for_state(check: Callable) -> void:
+	var deadline := Time.get_ticks_msec() + 5000
+	while not check.call() and Time.get_ticks_msec() < deadline:
+		await process_frame
+	if not check.call():
+		push_error("Memory game timed out waiting for the expected state")
+		quit(1)
+
 func run() -> void:
 	root.content_scale_size = Vector2i(1152, 720)
 	root.size = Vector2i(1152, 720)
@@ -36,11 +44,11 @@ func run() -> void:
 	await create_timer(.08).timeout
 	require(first.scale.x < 1.0 and first.scale.x > 0.0, "The card must fold horizontally during the flip")
 	Engine.time_scale = 8
-	await create_timer(.3).timeout
+	await wait_for_state(func(): return not game.locked)
 	require(not game.locked and first.scale.x == 1.0 and first.icon != game.CARD_BACK, "The first card must open fully after the flip")
 	other.pressed.emit()
 	require(game.locked and game.matched == 0, "Different cards must remain visible briefly")
-	await create_timer(1.8).timeout
+	await wait_for_state(func(): return not game.locked)
 	require(not game.locked and first.icon == game.CARD_BACK and other.icon == game.CARD_BACK, "Different cards must turn back over")
 	for count in range(3, 11):
 		require(game.board.get_child_count() == count * 2, "Every round must have exactly twice as many cards as pairs")
@@ -54,11 +62,11 @@ func run() -> void:
 			var cards: Array = pairs[move]
 			require(cards.size() == 2, "Each movement must have two matching cards")
 			cards[0].pressed.emit()
-			await create_timer(.4).timeout
+			await wait_for_state(func(): return not game.locked)
 			cards[1].pressed.emit()
-			await create_timer(.4).timeout
+			await wait_for_state(func(): return cards[1].disabled)
 			require(cards[0].disabled and cards[1].disabled, "Matched cards must stay open and disable further clicks")
-		await create_timer(1.1).timeout
+		await wait_for_state(func(): return game.pair_count != count or game.board.get_child_count() == 2)
 	require(game.board.get_child_count() == 2 and game.matched == 10, "Matching ten pairs must show the medal and restart choice")
 	game.board.get_child(1).pressed.emit()
 	require(game.pair_count == 3 and game.board.get_child_count() == 6, "Restart must reset the challenge to three pairs")

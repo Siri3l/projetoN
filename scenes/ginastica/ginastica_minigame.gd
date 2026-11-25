@@ -22,6 +22,7 @@ var presentation: Control
 var judges: Control
 var replay_button: Button
 var lesson: Control
+var movement_card: Panel
 var lesson_picture: TextureRect
 var lesson_name: Label
 
@@ -30,7 +31,6 @@ var movements: Dictionary = preload("res://scenes/ginastica/movements.gd").CARDS
 var card_scene = preload("res://scenes/ginastica/card.tscn")
 var sandbox_mode := false
 var sandbox_athlete: Node2D
-var sandbox_picture: TextureRect
 var sandbox_played_movements: Array[String] = []
 var instruction: Label
 var hand_hint: Label
@@ -63,14 +63,20 @@ func _ready() -> void:
 	add_child(lesson)
 	lesson.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lesson.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	movement_card = Panel.new()
+	movement_card.position = Vector2(376, 154)
+	movement_card.size = Vector2(400, 340)
+	movement_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	movement_card.add_theme_stylebox_override("panel", SVG_STYLE.new(Color("#e8f4ef"), Color("#1e5c6c"), 3, 20))
+	lesson.add_child(movement_card)
 	lesson_picture = TextureRect.new()
 	lesson_picture.name = "MovementPicture"
-	lesson_picture.position = Vector2(376, 154)
-	lesson_picture.size = Vector2(400, 340)
+	lesson_picture.position = Vector2(20, 20)
+	lesson_picture.size = movement_card.size - 2 * lesson_picture.position
 	lesson_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	lesson_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	lesson_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lesson.add_child(lesson_picture)
+	movement_card.add_child(lesson_picture)
 	lesson_name = _text("", Vector2(300, 12), Vector2(552, 72), 40)
 	lesson_name.name = "MovementName"
 	lesson_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -304,6 +310,8 @@ func check_sequence() -> void:
 	judges.dismiss()
 	Accessibility.announce("GYM_SEQUENCE_CORRECT")
 	await get_tree().create_timer(.85).timeout
+	if Accessibility.caption.text == tr("GYM_SEQUENCE_CORRECT"):
+		Accessibility.caption.text = ""
 	_set_phase(Phase.PERFORMING)
 	_set_editing_visible(false)
 	await presentation.present(sequence, movements, _speak_movement)
@@ -435,12 +443,7 @@ func _speak_movement(movement_id: String) -> float:
 		audio_path = "res://audio/professora/%s/%s.wav" % [language, movement_id]
 	if not ResourceLoader.exists(audio_path, "AudioStream"):
 		return 0.0
-	var clip := load(audio_path) as AudioStream
-	if clip == null:
-		return 0.0
-	movement_voice.stream = clip
-	movement_voice.play()
-	return clip.get_length()
+	return Accessibility.play_voice_clip(movement_voice, audio_path)
 
 func setup_hand() -> void:
 	for card in $Timeline/Hand.get_children():
@@ -504,13 +507,10 @@ func _start_sandbox() -> void:
 	sandbox_athlete.position = Vector2(496, 166)
 	sandbox_athlete.scale = Vector2(.30, .30)
 	CharacterData.apply_to_player(sandbox_athlete)
-	sandbox_picture = TextureRect.new()
-	sandbox_picture.position = Vector2(800, 180)
-	sandbox_picture.size = Vector2(170, 130)
-	sandbox_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	sandbox_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	add_child(sandbox_picture)
-	sandbox_picture.hide()
+	movement_card.reparent(self, false)
+	movement_card.position = Vector2(785, 160)
+	movement_card.scale = Vector2(0.5, 0.5)
+	movement_card.hide()
 	sequence.assign(movements.keys())
 	await setup_hand()
 	_set_phase(Phase.ARRANGING)
@@ -521,8 +521,8 @@ func _play_sandbox_movement(card) -> void:
 		item.disabled = true
 		item.modulate.a = 1.0 if item == card else .6
 	var movement_id: String = card.movement_id
-	sandbox_picture.texture = load(str(movements[movement_id].image))
-	sandbox_picture.show()
+	lesson_picture.texture = load(str(movements[movement_id].image))
+	movement_card.show()
 	sandbox_played_movements.append(movement_id)
 	var voice_end := get_tree().create_timer(_speak_movement(movement_id) + 0.08)
 	UISounds.play_click()

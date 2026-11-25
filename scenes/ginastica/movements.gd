@@ -10,7 +10,7 @@ const CARDS := {
 	"estrela": {
 		"name": "MOVEMENT_ESTRELA",
 		"audio": "res://audio/professora/pt_BR/estrela.wav",
-		"image": "res://assets/gymnastics/movements/estrelinha.png"
+		"image": "res://assets/gymnastics/movements/estrelinha.svg"
 	},
 
 	"equilibrio": {
@@ -40,13 +40,13 @@ const CARDS := {
 	"ponte": {
 		"name": "MOVEMENT_PONTE",
 		"audio": "res://audio/professora/pt_BR/ponte.wav",
-		"image": "res://assets/gymnastics/movements/ponte.png"
+		"image": "res://assets/gymnastics/movements/ponte.svg"
 	},
 
 	"parada_tres_apoios": {
 		"name": "MOVEMENT_PARADA_TRES_APOIOS",
 		"audio": "res://audio/professora/pt_BR/parada_tres_apoios.wav",
-		"image": "res://assets/gymnastics/movements/paratresapoio.png"
+		"image": "res://assets/gymnastics/movements/para3apoio.svg"
 	},
 
 	"rolamento_lateral": {
