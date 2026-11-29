@@ -4,7 +4,7 @@ const CARDS := {
 	"cambalhota": {
 		"name": "MOVEMENT_CAMBALHOTA",
 		"audio": "res://audio/professora/pt_BR/cambalhota.wav",
-		"image": "res://assets/gymnastics/movements/cambalhota.jpg"
+		"image": "res://assets/gymnastics/movements/cambalhota.svg"
 	},
 
 	"estrela": {
@@ -16,25 +16,25 @@ const CARDS := {
 	"equilibrio": {
 		"name": "MOVEMENT_EQUILIBRIO",
 		"audio": "res://audio/professora/pt_BR/equilibrio.wav",
-		"image": "res://assets/gymnastics/movements/equilibrio.png"
+		"image": "res://assets/gymnastics/movements/equilibrio.svg"
 	},
 
 	"giro": {
 		"name": "MOVEMENT_GIRO",
 		"audio": "res://audio/professora/pt_BR/giro.wav",
-		"image": "res://assets/gymnastics/movements/giro.png"
+		"image": "res://assets/gymnastics/movements/giro.svg"
 	},
 
 	"salto_dois_pes": {
 		"name": "MOVEMENT_SALTO_DOIS_PES",
 		"audio": "res://audio/professora/pt_BR/salto_dois_pes.wav",
-		"image": "res://assets/gymnastics/movements/doispe.jpeg"
+		"image": "res://assets/gymnastics/movements/doispe.svg"
 	},
 
 	"salto_um_pe": {
 		"name": "MOVEMENT_SALTO_UM_PE",
 		"audio": "res://audio/professora/pt_BR/salto_um_pe.wav",
-		"image": "res://assets/gymnastics/movements/saltoumpe.jpg"
+		"image": "res://assets/gymnastics/movements/saltoumpe.svg"
 	},
 
 	"ponte": {
@@ -52,12 +52,12 @@ const CARDS := {
 	"rolamento_lateral": {
 		"name": "MOVEMENT_ROLAMENTO_LATERAL",
 		"audio": "res://audio/professora/pt_BR/rolamento_lateral.wav",
-		"image": "res://assets/gymnastics/movements/rolamentolateral.png"
+		"image": "res://assets/gymnastics/movements/rolamentolateral.svg"
 	},
 
 	"corrida_salto": {
 		"name": "MOVEMENT_CORRIDA_SALTO",
 		"audio": "res://audio/professora/pt_BR/corrida_salto.wav",
-		"image": "res://assets/gymnastics/movements/corrida_salto.png"
+		"image": "res://assets/gymnastics/movements/corrida_salto.svg"
 	}
 }

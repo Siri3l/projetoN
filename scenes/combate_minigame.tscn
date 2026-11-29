@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cvib7y725b6mj"]
 
-[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combate_minigame.gd" id="1_5n2ay"]
 [ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://scenes/character/player.tscn" id="2_x0qw3"]
 [ext_resource type="Texture2D" uid="uid://bc7s2e2xn3f13" path="res://assets/combat/icons/heart.svg" id="3_crt0y"]
 [ext_resource type="Texture2D" uid="uid://dki74f41pwucs" path="res://assets/combat/enemies/jellyfish.svg" id="4_crt0y"]
+[ext_resource type="Texture2D" uid="uid://d4m17vgiul2wk" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 
 [node name="CombateMinigame" type="Control" unique_id=753386513]
 layout_mode = 3
@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_5n2ay")
 
 [node name="Background" type="TextureRect" parent="." unique_id=428929118]
+self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +26,6 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("solid_svg")
 expand_mode = 1
-self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=2115118987]
 custom_minimum_size = Vector2(0, 76)
@@ -51,6 +51,7 @@ text = "KEY_COMBAT_QUIT"
 
 [node name="Arena" type="Control" parent="." unique_id=1877563596]
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_left = 24.0
 offset_top = 96.0
@@ -62,6 +63,7 @@ grow_vertical = 2
 [node name="PlayerArea" type="Control" parent="Arena" unique_id=323038896]
 custom_minimum_size = Vector2(540, 340)
 layout_mode = 1
+anchors_preset = 0
 offset_right = 540.0
 offset_bottom = 320.0
 
@@ -122,6 +124,7 @@ stretch_mode = 5
 [node name="EnemyArea" type="Control" parent="Arena" unique_id=2043903898]
 custom_minimum_size = Vector2(540, 340)
 layout_mode = 1
+anchors_preset = 0
 offset_left = 564.0
 offset_right = 1104.0
 offset_bottom = 320.0

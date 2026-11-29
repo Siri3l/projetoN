@@ -71,4 +71,3 @@ func present(sequence: Array[String], movements: Dictionary, speak_movement: Cal
 	fade.tween_property(self, "modulate:a", 0.0, .01 if Accessibility.options.reduced_motion else .25)
 	await fade.finished
 	hide()
-

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfm3idixbir26"
-path="res://.godot/imported/giro.png-91654cfc9228abd07814266272a11f07.ctex"
+uid="uid://74vioo3f5vof"
+path="res://.godot/imported/equilibrio.svg-3b4b5ae09c88628c5b394a9bcf9ed9c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gymnastics/movements/giro.png"
-dest_files=["res://.godot/imported/giro.png-91654cfc9228abd07814266272a11f07.ctex"]
+source_file="res://assets/gymnastics/movements/equilibrio.svg"
+dest_files=["res://.godot/imported/equilibrio.svg-3b4b5ae09c88628c5b394a9bcf9ed9c6.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5tmd2atqta7n"
-path="res://.godot/imported/doispe.jpeg-a5e462f1aa69770802efac09f6e9825d.ctex"
+uid="uid://olf3v2ue85ev"
+path="res://.godot/imported/cambalhota.svg-ccb6fab0cda855b395c1cb6d4bc73593.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gymnastics/movements/doispe.jpeg"
-dest_files=["res://.godot/imported/doispe.jpeg-a5e462f1aa69770802efac09f6e9825d.ctex"]
+source_file="res://assets/gymnastics/movements/cambalhota.svg"
+dest_files=["res://.godot/imported/cambalhota.svg-ccb6fab0cda855b395c1cb6d4bc73593.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

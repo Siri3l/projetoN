@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyr23rtttfuia"
-path="res://.godot/imported/saltoumpe.jpg-522b0cfdd3c64030bc9c99beeb17e96a.ctex"
+uid="uid://cegklcqsl5t10"
+path="res://.godot/imported/giro.svg-51c52cdc6bc2c25ba2a808941319ec55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gymnastics/movements/saltoumpe.jpg"
-dest_files=["res://.godot/imported/saltoumpe.jpg-522b0cfdd3c64030bc9c99beeb17e96a.ctex"]
+source_file="res://assets/gymnastics/movements/giro.svg"
+dest_files=["res://.godot/imported/giro.svg-51c52cdc6bc2c25ba2a808941319ec55.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

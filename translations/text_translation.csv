@@ -212,7 +212,7 @@ GYM_CARD_PARADA_TRES_APOIOS,3 supports,3 apoyos,3 appuis,3 apoios
 GYM_CARD_ROLAMENTO_LATERAL,Side roll,Giro lateral,Roulade côté,Rolamento
 GYM_CARD_CORRIDA_SALTO,Run + jump,Correr + saltar,Course + saut,Corrida + salto
 
-KEY_GAME_TITLE,NDC GAME,JUEGO NDC,JEU NDC,JOGO NDC
+KEY_GAME_TITLE,NDeCê,NDeCê,NDeCê,NDeCê 
 KEY_PRESENTED_BY,PRESENTED BY,REALIZACIÓN,RÉALISATION,REALIZAÇÃO
 GYM_MODE_PICK,Let’s play!,¡Vamos a jugar!,On joue ?,Vamos brincar?
 GYM_MODE_INFINITE,Infinite,Infinito,Infini,Infinito
@@ -272,7 +272,7 @@ CREDITS_CONTROLS,Space: pause · Esc: back,Espacio: pausa · Esc: volver,Espace 
 GYM_AWARD_CONTINUE,Continue,Continuar,Continuer,Continuar
 MENU_PLAY,PLAY,JUGAR,JOUER,JOGAR
 MENU_CLICK_ME,CLICK ME,HAZ CLIC EN MÍ,CLIQUE SUR MOI,CLICA EM MIM
-MENU_INVITE,Choose your look. Let's play!,¡Elige tu estilo y juega!,Choisis ton style et joue !,Escolha seu estilo e venha brincar!
+MENU_INVITE,"Created with children, made for play!","¡Creado con niños, hecho para jugar!","Créé avec les enfants, fait pour jouer !","Criado com crianças, feito para brincar!"
 MENU_VOLUME,Volume,Volumen,Volume,Volume
 MENU_MOTION,Less animation,Menos animación,Moins d’animations,Menos animação
 COMBAT_PICK_STYLE,Choose your martial art,Elige tu arte marcial,Choisis ton art martial,Escolha sua luta

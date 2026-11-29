@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmlpkmmq6y8tp"
-path="res://.godot/imported/corrida_salto.png-834d796b77a7eb7737df5f3f490887db.ctex"
+uid="uid://besf8nkc4bnur"
+path="res://.godot/imported/corrida_salto.svg-9c931ef446b9dea3ee3614deec6f1865.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gymnastics/movements/corrida_salto.png"
-dest_files=["res://.godot/imported/corrida_salto.png-834d796b77a7eb7737df5f3f490887db.ctex"]
+source_file="res://assets/gymnastics/movements/corrida_salto.svg"
+dest_files=["res://.godot/imported/corrida_salto.svg-9c931ef446b9dea3ee3614deec6f1865.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

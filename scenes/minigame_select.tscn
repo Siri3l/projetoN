@@ -1,23 +1,35 @@
 [gd_scene format=3 uid="uid://bwqm46lctj5m5"]
 
-[ext_resource type="Script" path="res://scripts/svg_style.gd" id="svg_style"]
-[ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
 [ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
-[ext_resource type="Texture2D" path="res://assets/ui/minigame_gymnastics.svg" id="2_s2cye"]
-[ext_resource type="Texture2D" path="res://assets/ui/minigame_combat.svg" id="3_7pgo1"]
+[ext_resource type="Texture2D" uid="uid://dnvpsxelehmsc" path="res://assets/ui/minigame_gymnastics.svg" id="2_s2cye"]
+[ext_resource type="Texture2D" uid="uid://ckh7b0uxor0ob" path="res://assets/ui/minigame_combat.svg" id="3_7pgo1"]
+[ext_resource type="Texture2D" uid="uid://d4m17vgiul2wk" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
+[ext_resource type="Script" uid="uid://c7rr6ltr7vlut" path="res://scripts/svg_style.gd" id="svg_style"]
 
 [sub_resource type="StyleBox" id="StyleBoxSvg_ncchc"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 script = ExtResource("svg_style")
+radius = 24
 fill_color = Color(0.85, 0.94, 0.9, 1)
 border_color = Color(0.2039, 0.2667, 0.3569, 1)
-radius = 24
 border_width = 4
 
 [sub_resource type="StyleBox" id="StyleBoxSvg_l6c5d"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 script = ExtResource("svg_style")
+radius = 24
 fill_color = Color(0.92, 0.88, 0.98, 1)
 border_color = Color(0.2039, 0.2667, 0.3569, 1)
-radius = 24
 border_width = 4
 
 [node name="MinigameSelect" type="Control" unique_id=919400678]
@@ -30,6 +42,7 @@ grow_vertical = 2
 script = ExtResource("1_hpxve")
 
 [node name="Background" type="TextureRect" parent="." unique_id=550898415]
+self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +52,6 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("solid_svg")
 expand_mode = 1
-self_modulate = Color(1, 0.9607843, 0.8745098, 1)
 
 [node name="MainLayout" type="VBoxContainer" parent="." unique_id=40055371]
 layout_mode = 1
@@ -48,9 +60,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 30
 alignment = 1
-mouse_filter = 2
 
 [node name="Title" type="Label" parent="MainLayout" unique_id=717862819]
 custom_minimum_size = Vector2(0, 70)
@@ -61,13 +73,12 @@ theme_override_font_sizes/font_size = 48
 text = "KEY_CHOOSE"
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
 [node name="GamesContainer" type="HBoxContainer" parent="MainLayout" unique_id=706855703]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 40
 alignment = 1
-mouse_filter = 2
 
 [node name="GinasticaButton" type="Button" parent="MainLayout/GamesContainer" unique_id=1904813321]
 custom_minimum_size = Vector2(420, 320)
@@ -81,18 +92,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
-mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="MainLayout/GamesContainer/GinasticaButton/VBoxContainer" unique_id=385378730]
 custom_minimum_size = Vector2(360, 220)
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 texture = ExtResource("2_s2cye")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
 [node name="Label" type="Label" parent="MainLayout/GamesContainer/GinasticaButton/VBoxContainer" unique_id=1076535345]
 custom_minimum_size = Vector2(0, 50)
@@ -101,7 +112,6 @@ theme_override_colors/font_color = Color(0.188, 0.275, 0.353, 1)
 theme_override_font_sizes/font_size = 30
 text = "KEY_GYMNASTICS"
 horizontal_alignment = 1
-mouse_filter = 2
 
 [node name="CombateButton" type="Button" parent="MainLayout/GamesContainer" unique_id=378466483]
 custom_minimum_size = Vector2(420, 320)
@@ -115,18 +125,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
-mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="MainLayout/GamesContainer/CombateButton/VBoxContainer" unique_id=998725624]
 custom_minimum_size = Vector2(360, 220)
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 texture = ExtResource("3_7pgo1")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
 [node name="Label" type="Label" parent="MainLayout/GamesContainer/CombateButton/VBoxContainer" unique_id=1002669579]
 custom_minimum_size = Vector2(0, 50)
@@ -135,7 +145,6 @@ theme_override_colors/font_color = Color(0.188, 0.275, 0.353, 1)
 theme_override_font_sizes/font_size = 30
 text = "KEY_COMBAT"
 horizontal_alignment = 1
-mouse_filter = 2
 
 [node name="BackButton" type="Button" parent="MainLayout" unique_id=381084523]
 custom_minimum_size = Vector2(180, 60)

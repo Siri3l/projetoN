@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2ia2tciu5xei"
-path="res://.godot/imported/cambalhota.jpg-6cc51d8016211b10a70119ea8479633b.ctex"
+uid="uid://cepwydbythxnv"
+path="res://.godot/imported/rolamentolateral.svg-6863eb5ce7953700b830686ef268469d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gymnastics/movements/cambalhota.jpg"
-dest_files=["res://.godot/imported/cambalhota.jpg-6cc51d8016211b10a70119ea8479633b.ctex"]
+source_file="res://assets/gymnastics/movements/rolamentolateral.svg"
+dest_files=["res://.godot/imported/rolamentolateral.svg-6863eb5ce7953700b830686ef268469d.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
