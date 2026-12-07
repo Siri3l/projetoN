@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="projetoN"
+config/name="NDeCê"
 run/main_scene="res://scenes/intro/intro_ndc.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://assets/branding/icon.svg"
-config/name.android="Projeto N Mobile"
-config/name.web="Projeto N Mobile"
+config/name.android="NDeCê"
+config/name.web="NDeCê"
 
 [audio]
 
@@ -53,3 +53,4 @@ locale/translations=PackedStringArray("res://translations/text_translation.en.tr
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
