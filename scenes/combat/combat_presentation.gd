@@ -128,7 +128,7 @@ func build(controller: Control) -> void:
 	cue.hide()
 	audio = AudioStreamPlayer.new()
 	audio.bus = "SFX"
-	audio.volume_db = -12
+	audio.volume_db = UISounds.FEEDBACK_VOLUME_DB
 	add_child(audio)
 	guidance = preload("res://scenes/combat/combat_guidance.gd").new()
 	guidance.name = "PictureGuidance"
@@ -334,6 +334,7 @@ func set_status(title_key: String, detail: String, color: Color, narrate := true
 func play_sound(stream: AudioStream, pitch := 1.0) -> void:
 	audio.stream = stream
 	audio.pitch_scale = pitch
+	audio.volume_db = -18.0 if stream == LION_ROAR else UISounds.FEEDBACK_VOLUME_DB
 	audio.play()
 
 

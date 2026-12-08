@@ -1,7 +1,8 @@
 extends Node
 
 const ROSTER = preload("res://scenes/combat/enemy_roster.gd")
-const FIGHTER_SAVE := "user://combat_fighters.cfg"
+# Earn fighters again in the release, even on devices used for pre-release testing.
+const FIGHTER_SAVE := "user://combat_fighters_v2.cfg"
 const UNLOCK_CODE := "UNLOCKEDALL"
 const ADVANCE_CODE := "ENEMYADVANCE"
 const BOSS_CODE := "BOSSFINAL"

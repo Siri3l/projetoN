@@ -222,6 +222,7 @@ GYM_MODE_MENU,Menu,Menú,Menu,Menu
 GYM_MODE_INFINITE_HELP,Play sequences of 10 movements with 3 lives.,Juega secuencias de 10 movimientos con 3 vidas.,Joue des séquences de 10 mouvements avec 3 vies.,Jogue sequências de 10 movimentos com 3 vidas.
 GYM_CONTINUE_QUESTION,Keep playing?,¿Quieres seguir jugando?,Tu veux continuer à jouer ?,Quer continuar jogando?
 GYM_MEMORY,Memory game,Juego de memoria,Jeu de mémoire,Jogo da memória
+GYM_MEMORY_PROGRESS,Round %d · %d / %d,Ronda %d · %d / %d,Manche %d · %d / %d,Rodada %d · %d / %d
 GYM_MEMORY_TURN,Turn the card,Voltear la carta,Retourner la carte,Virar a carta
 GYM_MEMORY_AGAIN,Play again,Jugar otra vez,Rejouer,Jogar de novo
 COMBAT_HELP_PICK,Which card will they play?,¿Qué carta jugará?,Quelle carte va-t-il jouer ?,Qual carta o adversário vai jogar?

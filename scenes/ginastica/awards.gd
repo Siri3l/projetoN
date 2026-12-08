@@ -21,7 +21,7 @@ func _ready() -> void:
 	var medal := Sprite2D.new()
 	medal.texture = load("res://assets/ui/medal.svg")
 	medal.position = Vector2(14, 86)
-	medal.scale = Vector2(.72, .72)
+	medal.scale = Vector2.ONE * (86.4 / medal.texture.get_width())
 	avatar.get_node("Skeleton2D/Body").add_child(medal)
 	var left := _athlete(Vector2(250, 337), .29)
 	left.change_skin(3)
@@ -43,7 +43,7 @@ func _ready() -> void:
 	sound = AudioStreamPlayer.new()
 	sound.stream = preload("res://audio/ui/level_up.ogg")
 	sound.bus = "SFX"
-	sound.volume_db = -8
+	sound.volume_db = UISounds.FEEDBACK_VOLUME_DB
 	add_child(sound)
 	sound.play()
 	var rng := RandomNumberGenerator.new()

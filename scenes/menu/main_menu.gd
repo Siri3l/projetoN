@@ -1,10 +1,11 @@
 extends Control
 
 const LOOK = preload("res://scenes/menu/menu_look.gd")
+const ART := preload("res://scripts/svg_art.gd")
 var player: Node2D
 var start_button: Button
 var settings_button: Button
-var title: Label
+var title: TextureRect
 var elapsed := 0.0
 var canvas: Control
 var language_buttons: Array[Button] = []
@@ -34,8 +35,9 @@ func _ready() -> void:
 
 func _build_menu() -> void:
 	_build_languages()
-	title = LOOK.label(canvas, "KEY_GAME_TITLE", Rect2(256, 58, 640, 100), 68)
+	title = ART.place(canvas, preload("res://assets/branding/game_logo.svg"), Rect2(256, 24, 640, 132))
 	title.name = "GameTitle"
+	title.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	title.pivot_offset = title.size / 2.0
 	title.mouse_filter = Control.MOUSE_FILTER_STOP
 	title.gui_input.connect(_on_title_input)

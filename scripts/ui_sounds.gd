@@ -3,6 +3,7 @@ extends Node
 
 const CLICK_SOUND: AudioStream = preload("res://audio/ui/click.ogg")
 const SLIDER_SOUND: AudioStream = preload("res://audio/ui/slider.ogg")
+const FEEDBACK_VOLUME_DB := -12.0
 
 var click_player: AudioStreamPlayer
 var slider_player: AudioStreamPlayer
@@ -12,12 +13,14 @@ var feedback_player: AudioStreamPlayer
 func _ready() -> void:
 	feedback_player = AudioStreamPlayer.new()
 	feedback_player.bus = "SFX"
+	feedback_player.volume_db = FEEDBACK_VOLUME_DB
 	add_child(feedback_player)
 	# Som dos botões
 	click_player = AudioStreamPlayer.new()
 	click_player.name = "ClickPlayer"
 	click_player.stream = CLICK_SOUND
 	click_player.bus = "SFX"
+	click_player.volume_db = -18.0
 	add_child(click_player)
 
 	# Som dos sliders
@@ -25,6 +28,7 @@ func _ready() -> void:
 	slider_player.name = "SliderPlayer"
 	slider_player.stream = SLIDER_SOUND
 	slider_player.bus = "SFX"
+	slider_player.volume_db = -20.0
 	add_child(slider_player)
 
 
@@ -90,6 +94,7 @@ func play_prompt(parent: Node, prompt: String) -> void:
 	var player := AudioStreamPlayer.new()
 	player.name = "PromptVoice"
 	player.bus = "SFX"
+	player.volume_db = -2.0
 	player.stream = load("res://audio/ui/prompts/%s/%s.wav" % [locale, prompt])
 	parent.add_child(player)
 	player.finished.connect(player.queue_free)

@@ -1,6 +1,7 @@
 extends Node
 
-const SAVE_PATH := "user://arcade_history.cfg"
+# Start the release with a clean leaderboard and keep pre-release records archived.
+const SAVE_PATH := "user://arcade_history_v2.cfg"
 const MODES := {
 	"gym_normal": "GYM_MODE_NORMAL",
 	"gym_endless": "GYM_MODE_INFINITE",

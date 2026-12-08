@@ -100,6 +100,8 @@ const HAIR_ACCESSORY_COUNT := 3
 const SHIRT_STYLE_COUNT := 10
 const PANTS_STYLE_COUNT := 10
 const SHOE_STYLE_COUNT := 6
+const MOVEMENT_POSE_TIME := .42
+const RETURN_POSE_TIME := .35
 var waistband: Sprite2D
 var foot_l: Sprite2D
 var foot_r: Sprite2D
@@ -401,7 +403,13 @@ func play_movement(movement_id: String) -> void:
 		"ponte":
 			poses = [[-.4, 2.7, -2.7, -.5, .5, 0, 20], [-1.35, 2.8, -2.8, -1, .8, 0, 90], [-1.35, 2.8, -2.8, -1, .8, 0, 90], [-.4, 2.7, -2.7, -.5, .5, 0, 20]]
 		"parada_tres_apoios":
-			poses = [[-.7, 2.8, -2.8, -.6, .6, 0, 20], [-PI, 2.9, -2.9, -.15, .15, 0, -140], [-PI, 2.9, -2.9, -.15, .15, 0, -140], [-TAU, 0, 0, 0, 0, 0, 0]]
+			poses = [
+				[-.7, 2.8, -2.8, -.6, .6, 0, 20],
+				[-PI, 2.9, -2.9, -.15, .15, 0, -140],
+				[-PI, 2.9, -2.9, -.15, .15, 0, -140],
+				[-1.9, 2.4, -2.4, -1.1, .9, 65, -60],
+				[-.4, .9, -.9, -.7, .7, 30, 30],
+			]
 		"rolamento_lateral":
 			poses = [[.5, 1, -1, -.9, .9, 0, 40], [PI / 2, 1.8, -1.8, -1.1, 1.1, 90, 30], [PI, 1.8, -1.8, -1.1, 1.1, 160, -40], [TAU, 0, 0, 0, 0, 240, 0]]
 		"corrida_salto":
@@ -411,17 +419,21 @@ func play_movement(movement_id: String) -> void:
 		_:
 			poses = [[0, 1.5, -1.5, 0, 0, 0, 0]]
 	var from: Array = [0, 0, 0, 0, 0, 0, 0]
+	var turn_duration := poses.size() * MOVEMENT_POSE_TIME if movement_id == "giro" else 0.0
 	movement_tween = create_tween()
 	for target in poses:
-		movement_tween.tween_method(_blend_pose.bind(from.duplicate(), target.duplicate(), movement_id), 0.0, 1.0, .42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		movement_tween.tween_method(_blend_pose.bind(from, target, movement_id, turn_duration), 0.0, 1.0, MOVEMENT_POSE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		from = target
-	movement_tween.tween_method(_blend_pose.bind(from.duplicate(), [0, 0, 0, 0, 0, 0, 0], movement_id), 0.0, 1.0, .35)
+	var landing := from.duplicate()
+	# A complete turn is already upright when the recovery begins.
+	landing[0] = wrapf(float(landing[0]), -PI, PI)
+	movement_tween.tween_method(_blend_pose.bind(landing, [0, 0, 0, 0, 0, 0, 0], movement_id), 0.0, 1.0, RETURN_POSE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await movement_tween.finished
 	reset_pose()
 	movement_finished.emit(movement_id)
 
 
-func _blend_pose(weight: float, from: Array, target: Array, movement_id: String) -> void:
+func _blend_pose(weight: float, from: Array, target: Array, movement_id: String, turn_duration := 0.0) -> void:
 	var values: Array[float] = []
 	for i in range(7):
 		values.append(lerpf(float(from[i]), float(target[i]), weight))
@@ -434,9 +446,9 @@ func _blend_pose(weight: float, from: Array, target: Array, movement_id: String)
 	var body := get_node("Skeleton2D/Body") as Node2D
 	var pivot := Vector2(0, 120)
 	body.position += Vector2(values[5], values[6]) + pivot - pivot.rotated(values[0])
-	if movement_id == "giro":
-		var angle := movement_tween.get_total_elapsed_time() * TAU / 1.7
-		body.scale.x = cos(angle)
+	if movement_id == "giro" and turn_duration > 0.0:
+		var turn_progress := clampf(movement_tween.get_total_elapsed_time() / turn_duration, 0.0, 1.0)
+		body.scale.x *= cos(turn_progress * TAU)
 
 
 func reset_pose() -> void:

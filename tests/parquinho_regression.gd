@@ -14,7 +14,7 @@ func require(condition: bool, message: String) -> void:
 		failures += 1
 		push_error(message)
 
-func click_title(title: Label) -> void:
+func click_title(title: Control) -> void:
 	var center := title.get_global_transform_with_canvas() * (title.size / 2.0)
 	var motion := InputEventMouseMotion.new()
 	motion.position = center
@@ -64,7 +64,7 @@ func run() -> void:
 	change_scene_to_file(MENU)
 	await process_frame
 	await process_frame
-	var title: Label = current_scene.title
+	var title: Control = current_scene.title
 	for i in range(2):
 		await click_title(title)
 		require(current_scene.scene_file_path == MENU, "The secret must stay closed before the third click")

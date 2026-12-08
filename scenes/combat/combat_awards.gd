@@ -61,7 +61,7 @@ func build(screen: Control) -> void:
 	medal.name = "AwardMedal"
 	medal.texture = load("res://assets/ui/medal.svg")
 	medal.position = Vector2(14, 85)
-	medal.scale = Vector2(.75, .75)
+	medal.scale = Vector2.ONE * (90.0 / medal.texture.get_width())
 	medal.z_index = 14
 	medal.hide()
 	if fighter:
@@ -102,7 +102,7 @@ func build(screen: Control) -> void:
 		button.z_index = 5
 	sound = AudioStreamPlayer.new()
 	sound.bus = "SFX"
-	sound.volume_db = -10
+	sound.volume_db = UISounds.FEEDBACK_VOLUME_DB
 	sound.stream = preload("res://audio/ui/level_up.ogg")
 	add_child(sound)
 	_present.call_deferred()
@@ -112,6 +112,7 @@ func _present() -> void:
 		var voice := AudioStreamPlayer.new()
 		voice.name = "VictoryVoice"
 		voice.bus = "SFX"
+		voice.volume_db = -2.0
 		add_child(voice)
 		Accessibility.play_voice_clip(voice, "res://audio/combat/pt_BR/vitoria_campanha.wav")
 	if not Accessibility.options.reduced_motion:

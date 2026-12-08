@@ -33,15 +33,24 @@ func run() -> void:
 		quit(1)
 		return
 	var first: Button = game.board.get_child(0)
+	for card: Button in game.board.get_children():
+		var move: String = card.get_meta("movement_id")
+		require(card.icon == load(game.MOVEMENTS[move].image), "All movement images must be visible when the game opens")
 	var other: Button
 	for card in game.board.get_children():
 		if card.get_meta("movement_id") != first.get_meta("movement_id"):
 			other = card
 			break
 	first.pressed.emit()
+	require(game.locked and game.first_card == null and game.matched == 0, "Cards cannot be selected during the preview")
+	Engine.time_scale = 8
+	await wait_for_state(func(): return not game.locked)
+	require(first.icon == game.CARD_BACK, "The preview must turn the cards face down automatically")
+	Engine.time_scale = .25
+	first.pressed.emit()
 	first.pressed.emit()
 	require(game.first_card == first and game.locked and game.matched == 0, "The same card must not count twice during a flip")
-	await create_timer(.08).timeout
+	await wait_for_state(func(): return first.scale.x < 1.0)
 	require(first.scale.x < 1.0 and first.scale.x > 0.0, "The card must fold horizontally during the flip")
 	Engine.time_scale = 8
 	await wait_for_state(func(): return not game.locked)
@@ -57,7 +66,12 @@ func run() -> void:
 			var move: String = card.get_meta("movement_id")
 			pairs.get_or_add(move, []).append(card)
 			require(Rect2(0, 0, 1152, 720).encloses(card.get_global_rect()), "Cards must fit at every stage")
+			if count > 3:
+				require(game.locked and card.icon == load(game.MOVEMENTS[move].image), "Every new round must begin with all movement images visible")
 		require(pairs.size() == count, "Each pair must represent a different movement")
+		await wait_for_state(func(): return not game.locked)
+		for card: Button in game.board.get_children():
+			require(card.icon == game.CARD_BACK, "All cards must turn face down before play")
 		for move in pairs:
 			var cards: Array = pairs[move]
 			require(cards.size() == 2, "Each movement must have two matching cards")
@@ -66,9 +80,18 @@ func run() -> void:
 			cards[1].pressed.emit()
 			await wait_for_state(func(): return cards[1].disabled)
 			require(cards[0].disabled and cards[1].disabled, "Matched cards must stay open and disable further clicks")
-		await wait_for_state(func(): return game.pair_count != count or game.board.get_child_count() == 2)
-	require(game.board.get_child_count() == 2 and game.matched == 10, "Matching ten pairs must show the medal and restart choice")
-	game.board.get_child(1).pressed.emit()
+		if count == 7:
+			await wait_for_state(func(): return game.board.has_node("ContinueButton"))
+			require(game.board.has_node("Medal") and game.matched == 7, "Completing round five must show the medal")
+			require(game.board.has_node("LeaveButton") and game.pair_count == 7 and game.locked, "The medal screen must wait for the player to leave or continue")
+			game.board.get_node("ContinueButton").pressed.emit()
+			require(game.pair_count == 8, "Continuing must start round six with eight pairs")
+		elif count < 10:
+			await wait_for_state(func(): return game.pair_count != count)
+		else:
+			await wait_for_state(func(): return game.board.has_node("ReplayButton"))
+	require(game.board.has_node("Medal") and game.matched == 10, "Matching ten pairs must show the medal and restart choice")
+	game.board.get_node("ReplayButton").pressed.emit()
 	require(game.pair_count == 3 and game.board.get_child_count() == 6, "Restart must reset the challenge to three pairs")
 	Engine.time_scale = 1
 	game.find_child("BackButton", true, false).pressed.emit()

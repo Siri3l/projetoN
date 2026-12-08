@@ -184,6 +184,7 @@ func run() -> void:
 		await wait_ready(sandbox)
 		require(not card.locked and card.get_parent() == sandbox.get_node("Timeline/Hand"), "Free-play cards must remain reusable")
 	require(sandbox.sandbox_played_movements.size() == 3 and sandbox.sandbox_played_movements[0] == sandbox.sandbox_played_movements[1], "Same free-play card must work repeatedly")
+	check_movement_landings(sandbox.sandbox_athlete)
 	sandbox._on_back_button_pressed()
 	await process_frame
 	await process_frame
@@ -197,3 +198,37 @@ func run() -> void:
 	await create_timer(.3).timeout
 	print("GYM_MODES_REGRESSION: %d failure(s)" % failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+
+func check_movement_landings(athlete) -> void:
+	var body: Node2D = athlete.get_node("Skeleton2D/Body")
+	var rest := body.transform
+	var pose_time: float = athlete.MOVEMENT_POSE_TIME
+	var pose_counts := {"cambalhota": 4, "estrela": 5, "rolamento_lateral": 4}
+	for movement_id in pose_counts:
+		athlete.play_movement(movement_id)
+		var tween: Tween = athlete.movement_tween
+		tween.pause()
+		tween.custom_step(pose_counts[movement_id] * pose_time)
+		for frame in range(7):
+			tween.custom_step(.04)
+			require(absf(angle_difference(rest.get_rotation(), body.rotation)) < .02, "Landing must remain upright after " + movement_id)
+		tween.custom_step(.12)
+		require(body.transform.is_equal_approx(rest), "Landing must restore the resting pose after " + movement_id)
+
+	athlete.play_movement("parada_tres_apoios")
+	var balance: Tween = athlete.movement_tween
+	balance.pause()
+	balance.custom_step(3 * pose_time)
+	var inverted_angle := body.rotation
+	balance.custom_step(pose_time / 2.0)
+	require(angle_difference(inverted_angle, body.rotation) > 0, "The balance must lower back down without rolling forward")
+	balance.custom_step(2.0)
+	require(body.transform.is_equal_approx(rest), "The balance must finish upright")
+
+	athlete.play_movement("giro")
+	var turn: Tween = athlete.movement_tween
+	turn.pause()
+	turn.custom_step(4 * pose_time + .25)
+	require(is_equal_approx(body.scale.x, rest.get_scale().x), "The turn must stop before the recovery begins")
+	turn.custom_step(.2)
