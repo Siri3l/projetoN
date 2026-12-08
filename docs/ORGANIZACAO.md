@@ -24,7 +24,7 @@
 
 ## Artes e arquivos de edição
 
-Os SVGs dos cenários ficam em `assets/environments/` e as molduras da interface em `assets/ui/theme/`. As animações usam as artes desses arquivos. As imagens dos movimentos e o retrato da professora ficam em `assets/gymnastics/`. A planilha de tradução, as versões alternativas de áudio e as gravações originais foram preservadas. Recursos como roupas, faixas de graduação, adversários e vozes são carregados por caminhos montados no código.
+Os SVGs dos cenários ficam em `assets/environments/` e as molduras da interface em `assets/ui/theme/`. As imagens dos movimentos ficam em `assets/gymnastics/movements/`. Recursos como roupas, faixas de graduação, adversários e vozes são carregados por caminhos montados no código. Planilhas, artes e gravações fora do jogo e exportações antigas ficam no arquivo local `private/archive/`. O [guia de distribuição](../distribution/README.md) descreve como gerar o pacote público.
 
 As próximas artes SVG dos movimentos de ginástica usam a imagem de ponte como referência de tamanho e enquadramento. A página padrão mede 920 × 709, com `viewBox="0 0 920 709"`. As imagens são exibidas proporcionalmente e centralizadas nas áreas da apresentação e das cartas. As demais artes serão substituídas futuramente.
 

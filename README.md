@@ -12,15 +12,17 @@ O projeto usa o renderizador Compatibility. As falas dos movimentos e dos result
 
 ## Projeto compartilhado
 
-Windows, Android e Web Mobile usam este mesmo `project.godot`. Edite as cenas, os scripts, os áudios e as artes uma vez e exporte os destinos desejados. O executável, o APK e o pacote Web são produtos de distribuição. Os controles por toque são ativados conforme a plataforma ou a tela disponível.
+Windows, Linux, macOS, Android e Web Mobile usam o mesmo `project.godot`. Edite as cenas, os scripts, os áudios e as artes uma vez e exporte os destinos desejados. Os controles por toque são ativados conforme a plataforma ou a tela disponível.
 
 | Perfil no Godot | Saída |
 |---|---|
-| ProjetoN | `build/windows/projetoN.exe` |
-| Android | `mobile/android/ProjetoN.apk` |
+| NDeCê (Windows) | `build/windows/NDeCê.exe` |
+| Linux x86_64 | `build/NDeCe.x86_64` |
+| macOS Universal | `build/release/NDeCe-macOS.zip` |
+| Android | Defina o destino do APK ao exportar |
 | Web Mobile | `mobile/web/jogo.html`, carregado por `mobile/web/index.html` |
 
-Com o Godot 4.7.2 e os modelos do destino instalados, abra **Projeto → Exportar**. O perfil Android também precisa do SDK e da chave de assinatura da instalação que receberá a atualização. Veja as [instruções para celular](mobile/README.md) e o [guia dos minigames e da revisão](docs/GUIA_DO_JOGO.md).
+Com o Godot 4.7.2 e os modelos do destino instalados, abra **Projeto → Exportar**. Veja as [instruções para celular](mobile/README.md), o [guia dos minigames](docs/GUIA_DO_JOGO.md) e o [fluxo de distribuição no GitHub](distribution/README.md).
 
 ## Usar em sala de aula
 
@@ -43,7 +45,7 @@ O tempo do recorde inclui demonstrações e pausas. Para acompanhar a aprendizag
 - **Artes do personagem** em [`assets/characters/avatar/`](assets/characters/avatar/) e no [guia de vestuário](docs/VESTUARIO.md).
 - **Textos dos quatro idiomas** em [`translations/text_translation.csv`](translations/text_translation.csv). O Godot atualiza os arquivos de tradução ao importar.
 
-Consulte o [mapa do projeto e a auditoria](docs/ORGANIZACAO.md) e as [verificações](tests/README.md). Para exportar no Windows, instale os modelos de exportação da mesma versão do Godot e escolha a pasta de destino no editor. O preset aponta para `build/windows/projetoN.exe`.
+Consulte o [mapa do projeto e a auditoria](docs/ORGANIZACAO.md) e as [verificações](tests/README.md).
 
 ## Licenças
 

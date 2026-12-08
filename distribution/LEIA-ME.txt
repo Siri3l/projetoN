@@ -1,0 +1,10 @@
+NDeCê — Versão de teste para Windows
+
+1. Extraia todos os arquivos do pacote para uma pasta.
+2. Na pasta extraída, abra NDeCe-Windows.exe.
+3. Escolha o idioma e clique em Jogar. A engrenagem abre os ajustes de som.
+
+Se o Controle Inteligente de Aplicativos bloquear a abertura, procure uma
+versão assinada com quem distribuiu o jogo.
+
+Os avisos de licença estão em LICENSE.txt, LICENCAS.md e Godot-COPYRIGHT.txt.

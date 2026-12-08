@@ -1,6 +1,18 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-/tmp/review/
 /tmp/
 /build/
+/private/
+/mobile/android/
+/mobile/web/jogo.*
+*.log
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+!.env.example
