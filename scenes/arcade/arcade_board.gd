@@ -12,8 +12,7 @@ var initials := ""
 var letter_slots: Array[Label] = []
 var letter_keys: Array[Button] = []
 var erase_key: Button
-var saved := false
-var register_button: Button
+var entering_record := false
 var message: Label
 var close_button: Button
 var saved_focus_modes: Dictionary = {}
@@ -45,9 +44,13 @@ func _ready() -> void:
 	canvas = LOOK.canvas(self)
 	if not result.is_empty():
 		mode = result.mode
+		entering_record = true
 		_build_entry()
 		UISounds.connect_buttons(self)
 		return
+	_build_records()
+
+func _build_records() -> void:
 	LOOK.label(canvas, "ARCADE_TITLE", Rect2(70, 52, 1012, 68), 48)
 	var x := (1152 - (ArcadeHistory.MODES.size() * 210 - 12)) / 2.0
 	for key in ArcadeHistory.MODES:
@@ -106,15 +109,8 @@ func _build_entry() -> void:
 		letter_keys.append(key)
 	erase_key = _icon_button(preload("res://assets/ui/erase.svg"), _key_bounds(26), Color("#e4edf1"))
 	erase_key.set_meta("spoken_label", "ARCADE_ERASE")
-	erase_key.pressed.connect(func():
-		initials = initials.left(-1)
-		_refresh_initials()
-	)
-	register_button = _icon_button(preload("res://assets/ui/theme/confirm.svg"), Rect2(271, 606, 286, 66), Color("#378365"))
-	register_button.set_meta("spoken_label", "ARCADE_SAVE")
-	register_button.pressed.connect(_register)
-	close_button = _icon_button(preload("res://assets/ui/menu_play.svg"), Rect2(595, 606, 286, 66), Color("#e4edf1"))
-	close_button.set_meta("spoken_label", "ARCADE_SKIP")
+	erase_key.pressed.connect(_erase_letter)
+	close_button = _button("ARCADE_SKIP", Rect2(400, 606, 352, 66), Color("#e4edf1"))
 	close_button.pressed.connect(_close)
 	_refresh_initials()
 	letter_keys[0].grab_focus()
@@ -131,35 +127,45 @@ func _icon_button(texture: Texture2D, bounds: Rect2, color: Color) -> Button:
 	return button
 
 func _add_letter(letter: String) -> void:
-	if not saved and initials.length() < 3:
-		initials += letter
+	if not entering_record or initials.length() >= 3:
+		return
+	initials += letter
+	if initials.length() == 3:
+		_register()
+	else:
 		_refresh_initials()
-		if initials.length() == 3:
-			register_button.grab_focus()
+
+func _erase_letter() -> void:
+	if not entering_record or initials.is_empty():
+		return
+	initials = initials.left(-1)
+	message.text = "ARCADE_ENTER_INITIALS"
+	_refresh_initials()
 
 func _refresh_initials() -> void:
 	for i in letter_slots.size():
 		var slot := letter_slots[i].get_parent() as Panel
 		letter_slots[i].text = initials[i] if i < initials.length() else ""
-		var fill := Color("#ffe6a6") if i == initials.length() and not saved else LOOK.PAPER
+		var fill := Color("#ffe6a6") if i == initials.length() else LOOK.PAPER
 		slot.add_theme_stylebox_override("panel", LOOK.box(fill, 12))
 	for key in letter_keys:
-		key.disabled = saved or initials.length() == 3
-	erase_key.disabled = saved or initials.is_empty()
-	register_button.disabled = saved or initials.length() != 3
+		key.disabled = initials.length() == 3
+	erase_key.disabled = initials.is_empty()
 
 func _register() -> void:
-	if register_button.disabled:
-		return
 	if ArcadeHistory.save_result(result, initials) != OK:
 		message.text = "ARCADE_SAVE_ERROR"
+		_refresh_initials()
+		erase_key.grab_focus()
 		return
-	saved = true
-	message.text = "ARCADE_SAVED"
-	_refresh_initials()
-	close_button.set_meta("spoken_label", "ARCADE_CONTINUE")
+	entering_record = false
 	UISounds.play_feedback(true)
-	close_button.grab_focus()
+	for child in canvas.get_children():
+		canvas.remove_child(child)
+		child.queue_free()
+	letter_keys.clear()
+	letter_slots.clear()
+	_build_records()
 
 func _show_mode(key: String) -> void:
 	mode = key
@@ -217,6 +223,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_close()
+	elif entering_record and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_BACKSPACE:
+			_erase_letter()
+			get_viewport().set_input_as_handled()
+		elif event.unicode > 0:
+			var letter := ArcadeHistory.clean_initials(String.chr(event.unicode))
+			if letter.length() == 1:
+				_add_letter(letter)
+				get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
 	for node in saved_focus_modes:

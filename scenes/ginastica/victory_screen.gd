@@ -3,8 +3,11 @@ extends Control
 const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const LOOK := preload("res://scenes/menu/menu_look.gd")
 
+signal normal_continued
+
 @export var entry_mode := false
 
+var normal_checkpoint_cards := 0
 var count_label: Label
 var mode_tooltips: Dictionary = {}
 
@@ -13,8 +16,9 @@ func _ready() -> void:
 	$CenterContainer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var box = $CenterContainer/VBoxContainer
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var normal_checkpoint := normal_checkpoint_cards > 0
 	var title = box.get_node("VictoryTitle")
-	title.text = "GYM_MODE_PICK" if entry_mode else "GYM_CONTINUE_QUESTION"
+	title.text = "GYM_MODE_PICK" if entry_mode else ("GYM_NORMAL_CHECKPOINT" if normal_checkpoint else "GYM_CONTINUE_QUESTION")
 	title.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	title.position = Vector2(72, 84)
 	title.size = Vector2(1008, 64)
@@ -23,10 +27,10 @@ func _ready() -> void:
 	var endless: Button = box.get_node("EndlessButton")
 	var card_size := Vector2(324, 310) if entry_mode else Vector2(440, 350)
 	_mode_card(endless, Vector2(54, 192) if entry_mode else Vector2(104, 196), card_size, "GYM_MODE_NORMAL" if entry_mode else "ARCADE_CONTINUE", "mode_normal" if entry_mode else "menu_play", Color("#e1f3e9"), Color("#317e77"))
-	endless.set_meta("start_count", 2 if entry_mode else 10)
+	endless.set_meta("start_count", 2 if entry_mode else (normal_checkpoint_cards if normal_checkpoint else 10))
 	count_label = _label(endless, "", Rect2(18, 254, 404, 62), 34)
 	count_label.name = "Count"
-	count_label.text = "" if entry_mode else "GYM_MODE_INFINITE"
+	count_label.text = "" if entry_mode else ("GYM_MODE_NORMAL" if normal_checkpoint else "GYM_MODE_INFINITE")
 	count_label.visible = not entry_mode
 	var menu: Button = box.get_node("MenuButton")
 	if entry_mode:
@@ -47,7 +51,7 @@ func _ready() -> void:
 		mode_tooltips[free_play] = "GYM_MODE_FREE_HELP"
 	else:
 		_mode_card(menu, Vector2(608, 196), card_size, "GYM_MODE_MENU", "mode_home", Color("#e4e9ec"), Color("#617786"))
-		mode_tooltips[endless] = "GYM_MODE_INFINITE_HELP"
+		mode_tooltips[endless] = "ARCADE_CONTINUE" if normal_checkpoint else "GYM_MODE_INFINITE_HELP"
 		mode_tooltips[menu] = "KEY_BACK_TO_MENU"
 	_refresh_language()
 	UISounds.connect_buttons(self)
@@ -113,6 +117,9 @@ func _refresh_language() -> void:
 		button.set_meta("spoken_label", tr(key))
 
 func _on_endless_button_pressed() -> void:
+	if normal_checkpoint_cards > 0:
+		normal_continued.emit()
+		return
 	GameData.endless_mode = not entry_mode
 	GameData.gym_sandbox_mode = false
 	get_tree().change_scene_to_file("res://scenes/ginastica/GinasticaMinigame.tscn")

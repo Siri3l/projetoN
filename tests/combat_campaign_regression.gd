@@ -107,6 +107,9 @@ func run() -> void:
 	require(current_scene.scene_file_path == "res://scenes/menu/main_menu.tscn" and current_scene.has_node("ArcadeBoard"), "Closing victory must show the record on the main menu")
 	var board = current_scene.get_node("ArcadeBoard")
 	require(board.result.mode == "combat_" + data.combat_style, "Record must belong to the completed campaign")
+	for index in [0, 1, 2]:
+		board.letter_keys[index].pressed.emit()
+	require(not board.entering_record and board.mode == "combat_" + data.combat_style and board.rows != null, "Three initials must open the leaderboard for the completed combat style")
 	board.close_button.pressed.emit()
 	await process_frame
 	require(not current_scene.has_node("ArcadeBoard"), "Dismissing the record must reveal the main menu")

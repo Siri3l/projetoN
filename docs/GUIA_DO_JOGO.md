@@ -8,14 +8,14 @@ Após a abertura, o menu mostra o personagem. A criança pode tocar nele para mu
 
 | Atividade | O que a criança faz | Progressão e retorno do jogo |
 |---|---|---|
-| Ginástica · Sequência normal | Observa os movimentos da professora e monta a mesma ordem clicando, tocando ou arrastando as cartas. Pode pedir para rever a demonstração. | Começa com dois movimentos e chega a dez. O jogo indica quando é preciso tentar outra posição. Ao acertar, o personagem executa a sequência. A última etapa leva ao pódio. |
+| Ginástica · Sequência normal | Observa os movimentos da professora e monta a mesma ordem clicando, tocando ou arrastando as cartas. Pode pedir para rever a demonstração. | A quinta rodada dá uma pontuação e permite encerrar ou continuar. Quem continua pode chegar a dez movimentos e ao pódio. |
 | Ginástica · Brincar livre | Escolhe qualquer uma das dez cartas. Ouve o nome e vê o personagem executar o movimento, com a imagem de referência ao lado. | Pode repetir e comparar movimentos na ordem que quiser. É um espaço de exploração sem pontuação. |
 | Ginástica · Infinito | Depois da sequência normal, pode continuar montando novas sequências de dez movimentos. | Começa com três vidas. Uma sequência incorreta custa uma vida. Ao esgotá-las, o jogo oferece o registro do resultado. |
 | Ginástica · Memória | Memoriza as cartas abertas no início de cada rodada e depois vira duas por vez para procurar movimentos iguais. | A atividade cresce de três a dez pares. Ao concluir a quinta rodada, a criança recebe uma medalha e pode parar ou continuar. |
 | Combate · Jiu-jitsu e Capoeira | Escolhe a modalidade e o lutador, observa a carta do adversário e decide qual carta jogar. O botão **?** permite explorar quais cartas vencem uma escolha. | A campanha tem oito adversários. O empate preserva os corações, e quem perde a rodada perde um coração. Cada adversário derrotado faz avançar a faixa ou corda. O Gato Morcego embaralha a mão e inverte vitórias e derrotas. O sétimo adversário varia por modalidade. No chefe final, a mão passa a pedra, papel e tesoura. O X do pódio abre o registro de pontuação. |
 | Parquinho | Toca ou clica três vezes no título do menu, anda e pula pelas plataformas. No celular, pode segurar uma seta e tocar em pular com outro dedo. | Ao pegar a estrela, o personagem cresce e pula mais alto. A criança alcança o escorregador, desliza e volta ao menu. |
 
-Os recordes são locais, separados por ginástica normal, infinito, jiu-jitsu e capoeira. O jogador pode gravar três iniciais ou pular o registro. O jogo oferece português, inglês, espanhol e francês. No computador, F2 abre a acessibilidade e F3 lê a tela pela voz do sistema.
+Os recordes são locais, separados por ginástica normal, infinito, jiu-jitsu e capoeira. Ao inserir a terceira letra, o jogo salva a pontuação e abre os recordes daquele modo. O jogador também pode pular o registro. O jogo oferece português, inglês, espanhol e francês. No computador, F2 abre a acessibilidade e F3 lê a tela pela voz do sistema.
 
 ## Como o projeto está organizado
 

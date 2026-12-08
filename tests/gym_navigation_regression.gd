@@ -24,6 +24,14 @@ func snapshot(name: String) -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tmp/review/navigation_" + name + ".png")
 
+func play_round(gym, count: int) -> void:
+	require(await until(func(): return gym.can_play and gym.sequence.size() == count), "Each correct round must unlock the next movement count")
+	for id in gym.sequence:
+		for card in gym.get_node("Timeline/Hand").get_children():
+			if card.movement_id == id:
+				gym.select_card(card)
+				break
+
 func run() -> void:
 	root.content_scale_size = Vector2i(1152, 720)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -56,14 +64,33 @@ func run() -> void:
 	Engine.time_scale = 40.0
 	require(await until(func(): return gym.can_play), "Normal round did not unlock")
 	require(gym.tutorial_hand.visible, "First round must use a visual prompt")
-	for count in range(2, 11):
-		require(await until(func(): return gym.can_play and gym.sequence.size() == count), "Each correct round must unlock the next movement count")
-		require(root.get_node("ArcadeHistory").pending.is_empty(), "Only the final round offers a record")
-		for id in gym.sequence:
-			for card in gym.get_node("Timeline/Hand").get_children():
-				if card.movement_id == id:
-					gym.select_card(card)
-					break
+	for count in range(2, 7):
+		await play_round(gym, count)
+	require(await until(func(): return gym.has_node("NormalCheckpoint/ArcadeBoard")), "Normal round five must offer a score before continuing")
+	var checkpoint = gym.get_node("NormalCheckpoint")
+	var board = checkpoint.get_node("ArcadeBoard")
+	require(gym.phase == gym.Phase.COMPLETE and gym.arcade_sequences == 5, "The fifth round must pause normal play")
+	require(board.result.mode == "gym_normal" and board.result.points > 0, "Round five must award points to the normal leaderboard")
+	require(board.letter_keys.size() == 26 and board.letter_slots.size() == 3, "The initials screen must offer an A-Z keyboard")
+	var expected_font: Font = access.readable_font if access.options.readable_font else access.interface_font
+	require(board.letter_keys[0].get_theme_font("font") == expected_font, "Keyboard letters must use the active interface font")
+	require(not board.has_node("PromptVoice") and board.message.text == "ARCADE_ENTER_INITIALS", "Initials entry must show the instruction without an automatic voice prompt")
+	await snapshot("record_keyboard")
+	board.letter_keys[0].pressed.emit()
+	board.letter_keys[2].pressed.emit()
+	board.erase_key.pressed.emit()
+	board.letter_keys[1].pressed.emit()
+	require(board.entering_record and board.initials == "AB", "Two initials must leave the record entry open")
+	board.letter_keys[3].pressed.emit()
+	require(not board.entering_record and board.mode == "gym_normal" and board.rows != null, "The third initial must immediately open the current leaderboard")
+	require(board.letter_keys.is_empty(), "The record keyboard must disappear after saving")
+	require(root.get_node("ArcadeHistory").entries("gym_normal").any(func(entry: Dictionary): return entry.initials == "ABD"), "The record must be written to the normal leaderboard")
+	board.close_button.pressed.emit()
+	await process_frame
+	require(not checkpoint.has_node("ArcadeBoard") and checkpoint.has_node("PromptVoice"), "Closing the records must reveal the continue choice")
+	checkpoint.get_node("CenterContainer/VBoxContainer/EndlessButton").pressed.emit()
+	for count in range(7, 11):
+		await play_round(gym, count)
 	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/ginastica/awards.tscn"), "Normal completion must open the award ceremony")
 	Engine.time_scale = 1.0
 	var awards = current_scene
@@ -78,22 +105,8 @@ func run() -> void:
 	require(current_scene.scene_file_path == "res://scenes/ginastica/victory_screen.tscn" and not current_scene.entry_mode, "Ceremony must lead to post-normal choices")
 	choices = current_scene.get_node("CenterContainer/VBoxContainer")
 	require(not choices.has_node("SandboxButton") and choices.get_node("EndlessButton").get_meta("start_count") == 10, "After normal mode offer infinite from ten or menu")
-	var board = current_scene.get_node("ArcadeBoard")
-	require(board.result.mode == "gym_normal" and board.letter_keys.size() == 26, "Offer the normal record with an A-Z keyboard before continuing")
-	var expected_font: Font = access.readable_font if access.options.readable_font else access.interface_font
-	require(board.letter_keys[0].get_theme_font("font") == expected_font, "Keyboard letters must use the active interface font")
-	require(board.register_button.disabled and board.letter_slots.size() == 3, "An empty record must require three letters")
-	require(not board.has_node("PromptVoice") and board.message.text == "ARCADE_ENTER_INITIALS", "Initials entry must show the instruction without an automatic voice prompt")
-	await snapshot("record_keyboard")
-	for index in [0, 1, 2]:
-		board.letter_keys[index].pressed.emit()
-	require(board.initials == "ABC" and not board.register_button.disabled, "Three virtual keys must populate the record and enable saving")
-	board.erase_key.pressed.emit()
-	require(board.initials == "AB" and board.register_button.disabled, "Deleting a letter must disable saving")
-	board.letter_keys[3].pressed.emit()
-	board.register_button.pressed.emit()
-	require(board.saved and board.initials == "ABD", "Saving must use the corrected letters")
-	require(root.get_node("ArcadeHistory").entries("gym_normal").any(func(entry: Dictionary): return entry.initials == "ABD"), "The record must be written to the normal leaderboard")
+	board = current_scene.get_node("ArcadeBoard")
+	require(board.result.mode == "gym_normal", "Finishing the normal course must still offer its final score")
 	board.close_button.pressed.emit()
 	await process_frame
 	require(not current_scene.has_node("ArcadeBoard"), "Closing the record must reveal the continue choice")

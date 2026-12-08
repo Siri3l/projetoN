@@ -200,6 +200,13 @@ func run_checks() -> void:
 		Engine.time_scale = 30.0
 		var finish_deadline := Time.get_ticks_msec() + 20000
 		while is_instance_valid(gym) and Time.get_ticks_msec() < finish_deadline:
+			var checkpoint := gym.get_node_or_null("NormalCheckpoint") as Control
+			if checkpoint != null:
+				var checkpoint_record = checkpoint.get_node_or_null("ArcadeBoard")
+				if checkpoint_record != null:
+					checkpoint_record.close_button.pressed.emit()
+				else:
+					checkpoint.get_node("CenterContainer/VBoxContainer/EndlessButton").pressed.emit()
 			if gym.can_play:
 				for movement_id in gym.sequence:
 					for candidate in gym.get_node("Timeline/Hand").get_children():

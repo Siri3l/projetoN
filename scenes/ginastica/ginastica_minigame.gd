@@ -4,6 +4,7 @@ const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const FULL_HEART := preload("res://assets/combat/icons/heart.svg")
 const EMPTY_HEART := preload("res://assets/combat/icons/heart_empty.svg")
 const ENDLESS_MAX_LIVES := 3
+const NORMAL_CHECKPOINT_ROUND := 5
 
 var sequence: Array[String] = []
 var endless_mode := false
@@ -320,7 +321,9 @@ func check_sequence() -> void:
 	_set_editing_visible(true)
 	_set_phase(Phase.COMPLETE)
 	clear_slots()
-	if current_level < challenge_levels.size() - 1:
+	if not endless_mode and arcade_sequences == NORMAL_CHECKPOINT_ROUND:
+		_show_normal_checkpoint()
+	elif current_level < challenge_levels.size() - 1:
 		current_level += 1
 		generate_new_sequence()
 	elif endless_mode:
@@ -328,6 +331,25 @@ func check_sequence() -> void:
 	else:
 		_queue_arcade_result()
 		get_tree().change_scene_to_file("res://scenes/ginastica/awards.tscn")
+
+func _show_normal_checkpoint() -> void:
+	_queue_arcade_result()
+	var paused_at := Time.get_ticks_msec()
+	_set_editing_visible(false)
+	$BackButton.hide()
+	var checkpoint = preload("res://scenes/ginastica/victory_screen.tscn").instantiate()
+	checkpoint.name = "NormalCheckpoint"
+	checkpoint.normal_checkpoint_cards = challenge_levels[current_level + 1]
+	checkpoint.normal_continued.connect(func():
+		checkpoint.hide()
+		checkpoint.queue_free()
+		arcade_started += Time.get_ticks_msec() - paused_at
+		current_level += 1
+		$BackButton.show()
+		_set_editing_visible(true)
+		generate_new_sequence()
+	, CONNECT_ONE_SHOT)
+	add_child(checkpoint)
 
 func _set_phase(next_phase: Phase) -> void:
 	phase = next_phase
