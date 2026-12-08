@@ -49,4 +49,10 @@ Consulte o [mapa do projeto e a auditoria](docs/ORGANIZACAO.md) e as [verificaç
 
 ## Licenças
 
-O repositório já contém a [licença MIT](LICENSE) do código. Preserve o aviso original ao copiar ou distribuir o código. Imagens, fontes, músicas e gravações podem ter condições próprias. Veja o [inventário e as pendências de redistribuição](docs/LICENCAS.md) antes de disponibilizar uma cópia pública com os recursos.
+O código e os materiais originais autorizados do NDeCê usam a [licença MIT](LICENSE). Preserve os avisos originais ao distribuir esses arquivos. As condições dos recursos de terceiros estão no [inventário de licenças](docs/LICENCAS.md).
+
+## Code signing policy
+
+O executável de teste do Windows é gerado no [GitHub Actions](https://github.com/Siri3l/projetoN/actions/workflows/windows-build.yml) a partir do código deste repositório. As [versões de teste](https://github.com/Siri3l/projetoN/releases) informam o estado da assinatura. A manutenção do repositório, identificada por [Siri3l](https://github.com/Siri3l), revisa as alterações e aprova as versões e os pedidos de assinatura.
+
+O jogo mantém os recordes e as preferências no dispositivo. O executável de teste não envia esses dados ao projeto.
