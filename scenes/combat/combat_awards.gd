@@ -1,7 +1,7 @@
 extends Control
 
-const ART := preload("res://scripts/svg_art.gd")
-const SHAPES = preload("res://scripts/ui_shapes.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SHAPES = preload("res://scripts/ui/ui_shapes.gd")
 
 signal award_finished
 const LOOK = preload("res://scenes/menu/menu_look.gd")
@@ -95,7 +95,7 @@ func build(screen: Control) -> void:
 	screen.add_child(replay)
 	replay.pressed.connect(func():
 		GameData.reset_combat_run()
-		get_tree().change_scene_to_file("res://scenes/combate_minigame.tscn"))
+		get_tree().change_scene_to_file("res://scenes/combat/combate_minigame.tscn"))
 	for button in [back, replay]:
 		button.disabled = true
 		button.modulate.a = 0

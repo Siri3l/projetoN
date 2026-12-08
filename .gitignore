@@ -4,8 +4,7 @@
 /tmp/
 /build/
 /private/
-/mobile/android/
-/mobile/web/jogo.*
+/mobile/
 *.log
 *.keystore
 *.jks

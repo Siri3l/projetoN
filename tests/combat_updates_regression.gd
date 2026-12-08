@@ -19,11 +19,11 @@ func until(predicate: Callable) -> void:
 	require(predicate.call(), "Timed out waiting for combat")
 
 func ready() -> bool:
-	return current_scene.scene_file_path != "res://scenes/combate_minigame.tscn" or not current_scene.round_processing
+	return current_scene.scene_file_path != "res://scenes/combat/combate_minigame.tscn" or not current_scene.round_processing
 
 func open_enemy(index: int) -> Node:
 	root.get_node("GameData").combat_current_enemy_index = index
-	change_scene_to_file("res://scenes/combate_minigame.tscn")
+	change_scene_to_file("res://scenes/combat/combate_minigame.tscn")
 	await process_frame
 	await process_frame
 	await until(ready)
@@ -51,7 +51,7 @@ func run() -> void:
 	for attempt in range(2):
 		game.player_health = 1
 		game.choose_action("agarre")
-		await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combate_defeat_screen.tscn")
+		await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combat/combate_defeat_screen.tscn")
 		await process_frame
 		require(data.combat_help_active(0) == (attempt == 1), "Help should start only after two losses")
 		var retry = current_scene.get_node("RetryButton")

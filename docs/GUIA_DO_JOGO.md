@@ -11,7 +11,7 @@ Após a abertura, o menu mostra o personagem. A criança pode tocar nele para mu
 | Ginástica · Sequência normal | Observa os movimentos da professora e monta a mesma ordem clicando, tocando ou arrastando as cartas. Pode pedir para rever a demonstração. | Começa com dois movimentos e chega a dez. O jogo indica quando é preciso tentar outra posição. Ao acertar, o personagem executa a sequência. A última etapa leva ao pódio. |
 | Ginástica · Brincar livre | Escolhe qualquer uma das dez cartas. Ouve o nome e vê o personagem executar o movimento, com a imagem de referência ao lado. | Pode repetir e comparar movimentos na ordem que quiser. É um espaço de exploração sem pontuação. |
 | Ginástica · Infinito | Depois da sequência normal, pode continuar montando novas sequências de dez movimentos. | Começa com três vidas. Uma sequência incorreta custa uma vida. Ao esgotá-las, o jogo oferece o registro do resultado. |
-| Ginástica · Memória | Vira duas cartas e observa se mostram o mesmo movimento. | Os pares certos permanecem abertos. Os diferentes voltam a ficar escondidos. A atividade cresce de três a dez pares e termina com uma medalha e a opção de recomeçar. |
+| Ginástica · Memória | Memoriza as cartas abertas no início de cada rodada e depois vira duas por vez para procurar movimentos iguais. | A atividade cresce de três a dez pares. Ao concluir a quinta rodada, a criança recebe uma medalha e pode parar ou continuar. |
 | Combate · Jiu-jitsu e Capoeira | Escolhe a modalidade e o lutador, observa a carta do adversário e decide qual carta jogar. O botão **?** permite explorar quais cartas vencem uma escolha. | A campanha tem oito adversários. O empate preserva os corações, e quem perde a rodada perde um coração. Cada adversário derrotado faz avançar a faixa ou corda. O Gato Morcego embaralha a mão e inverte vitórias e derrotas. O sétimo adversário varia por modalidade. No chefe final, a mão passa a pedra, papel e tesoura. O X do pódio abre o registro de pontuação. |
 | Parquinho | Toca ou clica três vezes no título do menu, anda e pula pelas plataformas. No celular, pode segurar uma seta e tocar em pular com outro dedo. | Ao pegar a estrela, o personagem cresce e pula mais alto. A criança alcança o escorregador, desliza e volta ao menu. |
 
@@ -21,12 +21,12 @@ Os recordes são locais, separados por ginástica normal, infinito, jiu-jitsu e 
 
 | Parte | Responsabilidade |
 |---|---|
-| `project.godot` e `export_presets.cfg` | Iniciam o mesmo jogo e definem os destinos Windows, Android e Web. Uma alteração chega ao dispositivo na próxima exportação e instalação ou publicação. |
+| `project.godot` e `export_presets.cfg` | Iniciam o jogo e definem os destinos Windows, Linux, macOS, Android e Web. |
 | `scenes/ginastica/` | Catálogo dos dez movimentos, demonstração, organização das cartas, jogo da memória e premiação. Os modos compartilham os identificadores e imagens de cada movimento. |
-| `scenes/combate_minigame.gd` e `scenes/combat/` | Regras das rodadas, adversários e progressão. A apresentação cuida das animações, cartas, dublagens e medalha. |
+| `scenes/combat/combate_minigame.gd` e `scenes/combat/` | Regras das rodadas, adversários e progressão. A apresentação cuida das animações, cartas, dublagens e medalha. |
 | `scenes/character/` e `scenes/parquinho/` | Aparência, animação do personagem e exploração das plataformas. |
-| `scripts/core/`, `scripts/accessibility.gd`, `assets/`, `audio/` e `translations/` | Progresso da campanha, recordes, opções de acessibilidade e recursos comuns às plataformas. |
-| `mobile/` | Instalador Android, versão Web e página para entrar no jogo pelo navegador. O código editável fica na raiz. |
+| `scripts/core/`, `scripts/ui/accessibility.gd`, `assets/`, `audio/` e `translations/` | Progresso da campanha, recordes, opções de acessibilidade e recursos comuns às plataformas. |
+| `distribution/` e `build/` | Guias, arquivos de distribuição e saídas geradas pelo Godot. Veja o [mapa das pastas](ORGANIZACAO.md). |
 
 ## Resultado do checkup
 
@@ -42,6 +42,6 @@ As exportações Windows, Android e Web foram geradas da mesma fonte. No pacote 
 | Acessibilidade no celular | Contraste, texto ampliado, redução de movimento e outras preferências existem. O painel é aberto por F2 e a leitura por F3. Falta oferecer um acesso por toque para quem joga sem teclado. |
 | Validação em aparelho real | Conferir instalação sobre a versão anterior, preservação do personagem e recordes, legibilidade em tela pequena, arraste de cartas, áudio e desempenho. Para a Web, conferir também carregamento e retomada no navegador do celular. |
 | Validação com crianças | Observar se a criança consegue prever o resultado de uma carta, explicar por gesto ou exemplo uma escolha e usar a regra com outro adversário. Registrar quando ela precisa de mediação, sobretudo no Gato Morcego e no chefe final. |
-| Distribuição pública | O inventário do projeto aponta lacunas de autoria ou permissão para a fonte, parte das artes, efeitos e personagens reconhecíveis. Rever esses itens antes de publicar. O APK entregue usa a chave de testes. |
+| Distribuição pública | A [prévia para Windows](https://github.com/Siri3l/projetoN/releases) está no GitHub. O [inventário de licenças](LICENCAS.md) registra os recursos originais e de terceiros. |
 
 Consulte também o [roteiro de dublagem](ROTEIRO_DUBLAGEM_PC.md), o [inventário de recursos](LICENCAS.md) e os [testes do projeto](../tests/README.md).

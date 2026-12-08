@@ -33,7 +33,7 @@ func snapshot(label: String) -> void:
 		Engine.time_scale = speed
 
 func battle_ready() -> bool:
-	return current_scene == null or current_scene.scene_file_path != "res://scenes/combate_minigame.tscn" or not current_scene.round_processing
+	return current_scene == null or current_scene.scene_file_path != "res://scenes/combat/combate_minigame.tscn" or not current_scene.round_processing
 
 func run() -> void:
 	root.content_scale_size = Vector2i(1152, 720)
@@ -46,7 +46,7 @@ func run() -> void:
 	var narration: bool = access.options.narration
 	access.update_option("narration", true)
 	data.reset_combat_run()
-	change_scene_to_file("res://scenes/combate_minigame.tscn")
+	change_scene_to_file("res://scenes/combat/combate_minigame.tscn")
 	await process_frame
 	await process_frame
 	var game = current_scene
@@ -86,7 +86,7 @@ func run() -> void:
 	require(visited == [0, 1, 2, 3, 4, 5, 6, 7], "All eight challengers must appear in campaign order")
 	require(final_events == 1 and boss_announcements == 0 and speech_stopped, "Final victory must stop speech and enter awards once without overlapping announcements")
 	require(data.combat_belt_level == 8 and data.combat_defeated_ids.size() == 8, "Final victory must award the black belt exactly once")
-	require(current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss must open the awards screen")
+	require(current_scene.scene_file_path == "res://scenes/combat/combate_victory_screen.tscn", "Final boss must open the awards screen")
 	var awards = current_scene.get_node("CombatAwards")
 	require(await wait_until(func(): return awards.finished), "Medal animation must finish")
 	require(not current_scene.has_node("ArcadeBoard") and root.get_node("ArcadeHistory").pending.is_empty(), "Victory must wait for the exit decision before offering the score")
@@ -112,7 +112,7 @@ func run() -> void:
 	require(not current_scene.has_node("ArcadeBoard"), "Dismissing the record must reveal the main menu")
 	var reduced: bool = access.options.reduced_motion
 	access.update_option("reduced_motion", true)
-	change_scene_to_file("res://scenes/combate_victory_screen.tscn")
+	change_scene_to_file("res://scenes/combat/combate_victory_screen.tscn")
 	await process_frame
 	await process_frame
 	var static_awards = current_scene.get_node("CombatAwards")

@@ -1,6 +1,6 @@
 extends Button
 
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
 
 var action_id := "soco"

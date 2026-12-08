@@ -83,7 +83,7 @@ func run() -> void:
 	TranslationServer.set_locale("pt_BR")
 	if capture:
 		DirAccess.make_dir_recursive_absolute("res://tmp/review")
-	change_scene_to_file("res://scenes/victory_screen.tscn")
+	change_scene_to_file("res://scenes/ginastica/victory_screen.tscn")
 	await process_frame
 	await process_frame
 	var options = current_scene.get_node("CenterContainer/VBoxContainer")

@@ -32,9 +32,9 @@ general/text_to_speech=true
 CharacterData="*res://scenes/character/character_data.gd"
 GameData="*res://scripts/core/GameData.gd"
 ArcadeHistory="*res://scripts/core/arcade_history.gd"
-UISounds="*res://scripts/ui_sounds.gd"
-BackgroundMusic="*res://scripts/background_music.gd"
-Accessibility="*res://scripts/accessibility.gd"
+UISounds="*res://scripts/audio/ui_sounds.gd"
+BackgroundMusic="*res://scripts/audio/background_music.gd"
+Accessibility="*res://scripts/ui/accessibility.gd"
 
 [display]
 

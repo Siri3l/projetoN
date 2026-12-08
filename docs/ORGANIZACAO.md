@@ -1,35 +1,36 @@
-# Mapa do projeto e auditoria
+# Mapa do Projeto N
 
-## Pontos de entrada
+## Jogo
 
-| Tarefa | Onde editar |
+| Caminho | Responsabilidade |
 | --- | --- |
-| Navegação inicial | `scenes/menu/main_menu.gd` e `scenes/minigame_select.tscn` |
-| Movimentos, durações e sequências | `scenes/ginastica/ginastica_minigame.gd`. O dicionário `movements` associa cada identificador ao nome, à imagem e à voz em português. As demais vozes seguem o mesmo identificador em `audio/professora/<idioma>/`. |
-| Apresentação da ginástica e dicas | `scenes/ginastica/gym_presentation.gd` e `scenes/ginastica/gym_judges.gd` |
-| Seleção de lutador e lista de adversários | `scenes/combat/fighter_select.gd` e `scenes/combat/enemy_roster.gd`. O identificador `id` é usado no progresso salvo. Preserve-o ao trocar apenas a arte ou o nome. |
-| Regras de combate e animações | `scenes/combate_minigame.gd` resolve a rodada. `scenes/combat/combat_presentation.gd` anima o resultado. `scenes/combat/card_theme.gd` associa a arte marcial aos nomes das cartas. |
-| Personalização | `scenes/character/kids_customization.gd` organiza as quatro abas. `scenes/character/player.gd` aplica as peças de `assets/characters/avatar/` e executa os movimentos. `scenes/character/character_data.gd` salva a aparência entre sessões. |
-| Progresso, recordes e opções | `scripts/core/GameData.gd`, `scripts/core/arcade_history.gd` e `scripts/accessibility.gd`. Os dados locais ficam em `user://`. |
-| Idiomas, créditos e desenhos | `translations/text_translation.csv`, `scenes/credits/credits_data.gd` e `assets/`. As variantes coloríveis das formas estão em `assets/ui/shapes/`. |
+| [`scenes/intro/`](../scenes/intro/) · [`scenes/menu/`](../scenes/menu/) | Abertura, menu, configurações e seleção de minigames. |
+| [`scenes/ginastica/`](../scenes/ginastica/) | Sequências, demonstrações, memória, brincadeira livre e premiação da ginástica. |
+| [`scenes/combat/`](../scenes/combat/) | Seleção de modalidade e lutador, campanha, cartas e telas de resultado. |
+| [`scenes/character/`](../scenes/character/) · [`scenes/parquinho/`](../scenes/parquinho/) | Personalização, animações do personagem e exploração das plataformas. |
+| [`scenes/arcade/`](../scenes/arcade/) · [`scenes/credits/`](../scenes/credits/) | Interface de recordes e créditos. |
+| [`scripts/core/`](../scripts/core/) | Progresso da campanha e persistência dos recordes em `user://`. |
+| [`scripts/audio/`](../scripts/audio/) · [`scripts/ui/`](../scripts/ui/) | Música, efeitos, acessibilidade e desenho da interface. |
 
-## O que foi revisado
+## Recursos
 
-- As configurações usam a tela única do menu e as bandeiras. As quatro cenas antigas foram retiradas, e o teste de idiomas agora aciona as bandeiras que o jogador vê.
-- A cena de criação abre somente o editor atual. A versão antiga criava uma segunda prévia, montava os botões e conectava sinais para depois esconder tudo.
-- O combate passou a consultar o catálogo para obter os nomes dos inimigos. Foram retirados os botões antigos, a área oculta de confronto e os áudios de poderes de um fluxo que já havia sido substituído.
-- As cartas de ginástica ligam a textura do SubViewport pelo script. A ligação duplicada no arquivo da cena produzia um erro de caminho na importação.
-- Foram removidos um ícone antigo de saída, ícones Icons8 sem referência e três imagens de interface que não eram mais usadas.
-- O executável de distribuição usa um destino dentro de `build/`. Testes, capturas locais e a planilha de edição ficam fora do pacote. A fonte dos textos é o CSV.
+As artes de personagens, combate, ginástica, cenários e interface ficam em [`assets/`](../assets/). As vozes, músicas e efeitos ficam em [`audio/`](../audio/), agrupados pelo uso. Movimentos, lutadores, roupas e vozes também podem ser carregados por caminhos montados em tempo de execução. Atualize o catálogo correspondente se mover esses arquivos.
 
-## Artes e arquivos de edição
+Edite os textos em [`translations/text_translation.csv`](../translations/text_translation.csv). O Godot importa as traduções para os quatro idiomas. O [guia de vestuário](VESTUARIO.md) explica os encaixes das peças, e o [inventário de licenças](LICENCAS.md) documenta a procedência dos recursos.
 
-Os SVGs dos cenários ficam em `assets/environments/` e as molduras da interface em `assets/ui/theme/`. As imagens dos movimentos ficam em `assets/gymnastics/movements/`. Recursos como roupas, faixas de graduação, adversários e vozes são carregados por caminhos montados no código. Planilhas, artes e gravações fora do jogo e exportações antigas ficam no arquivo local `private/archive/`. O [guia de distribuição](../distribution/README.md) descreve como gerar o pacote público.
+## Distribuição
 
-As próximas artes SVG dos movimentos de ginástica usam a imagem de ponte como referência de tamanho e enquadramento. A página padrão mede 920 × 709, com `viewBox="0 0 920 709"`. As imagens são exibidas proporcionalmente e centralizadas nas áreas da apresentação e das cartas. As demais artes serão substituídas futuramente.
+| Caminho | Conteúdo |
+| --- | --- |
+| [`distribution/`](../distribution/) | Compilação para Windows, guia para famílias e entrada da versão Web. |
+| [`.github/workflows/`](../.github/workflows/) | Compilação e testes automatizados do Windows. |
+| [`tests/`](../tests/) | Testes headless de navegação, interface e modos de jogo. |
+| `build/` | Pacotes exportados e saídas da compilação. |
+| `private/` | Planilhas, originais, exportações antigas e chaves de assinatura locais. |
+| `.godot/` · `tmp/` | Cache do editor, registros temporários e saídas de testes. |
 
-As pendências de autoria e redistribuição estão no [inventário de licenças](LICENCAS.md).
+O Git ignora as quatro pastas locais `build/`, `private/`, `.godot/` e `tmp/`. Os modelos de exportação são instalados pelo gerenciador do Godot. As configurações do projeto e dos destinos ficam na raiz, em [`project.godot`](../project.godot) e [`export_presets.cfg`](../export_presets.cfg).
 
-## Verificar depois de modificar
+## Antes de enviar alterações
 
-Abra o projeto no Godot para reimportar os recursos. Passe pelo menu, pela criação e pelo modo alterado. Para mudanças nas cartas, teste também o teclado, uma janela menor e a opção de texto ampliado em F2. Os testes e os comandos estão em [`tests/README.md`](../tests/README.md).
+Reimporte os recursos no Godot, abra o menu e passe pelo modo alterado. Ao mover uma cena ou um script, preserve seu UID e atualize as referências `res://`, inclusive nos testes. Consulte os [comandos dos testes](../tests/README.md) e o [guia de distribuição](../distribution/README.md).

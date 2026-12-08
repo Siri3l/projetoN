@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buryyum747ync"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
-[ext_resource type="Script" uid="uid://bsssaymhouj2m" path="res://scenes/victory_screen.gd" id="1_ujlt3"]
+[ext_resource type="Script" uid="uid://bsssaymhouj2m" path="res://scenes/ginastica/victory_screen.gd" id="1_ujlt3"]
 
 [node name="VictoryScreen" type="Control" unique_id=2045584022]
 layout_mode = 3

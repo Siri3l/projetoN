@@ -97,7 +97,7 @@ func run() -> void:
 	current_scene.start_button.pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene.scene_file_path == "res://scenes/minigame_select.tscn", "Play must open the games")
+	require(current_scene.scene_file_path == "res://scenes/menu/minigame_select.tscn", "Play must open the games")
 	menu = await open_scene("res://scenes/menu/main_menu.tscn")
 	menu.get_node("CenterContainer/PlayerCustom").pressed.emit()
 	await process_frame

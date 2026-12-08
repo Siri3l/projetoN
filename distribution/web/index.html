@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projeto N • Jogo mobile</title>
+<title>NDeCê · Projeto N</title>
 <style>
 * { box-sizing: border-box }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #30465a }
@@ -17,7 +17,7 @@ button { padding: .8em 1.8em; font: inherit; color: inherit; background: #f5ce71
 }
 </style>
 <main>
-  <section id="welcome"><h1>Projeto N</h1><button id="play">▶ Jogar</button></section>
+  <section id="welcome"><h1>NDeCê</h1><button id="play">▶ Jogar</button></section>
   <section id="rotate"><svg aria-hidden="true" width="96" height="80" viewBox="0 0 96 80" fill="none" stroke="#30465a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="37" width="76" height="36" rx="8" fill="#aedbd4"/><path d="M28 27q15-27 40-9m-2-12 4 14-15 2"/></svg><p>Vire o celular para jogar.</p></section>
 </main>
 <script>
@@ -27,7 +27,7 @@ let game;
 document.querySelector('#play').onclick = () => {
   if (game) return;
   game = document.createElement('iframe');
-  game.title = 'Projeto N';
+  game.title = 'NDeCê';
   game.allow = 'autoplay; fullscreen';
   game.src = 'jogo.html';
   welcome.hidden = true;

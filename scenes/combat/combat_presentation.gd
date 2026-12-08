@@ -1,11 +1,11 @@
 extends Control
 
-const ART := preload("res://scripts/svg_art.gd")
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const INDOOR_MAT := preload("res://assets/environments/combat/indoor_mat.svg")
 const OUTDOOR_MAT := preload("res://assets/environments/combat/outdoor_mat.svg")
 
-const SHAPES = preload("res://scripts/ui_shapes.gd")
+const SHAPES = preload("res://scripts/ui/ui_shapes.gd")
 const CARD_THEME = preload("res://scenes/combat/card_theme.gd")
 const ACTION_CARD = preload("res://scenes/combat/action_card.gd")
 const ENEMY_MOTION = preload("res://scenes/combat/enemy_motion.gd")

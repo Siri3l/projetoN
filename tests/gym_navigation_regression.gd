@@ -35,7 +35,7 @@ func run() -> void:
 	var access = root.get_node("Accessibility")
 	var reduced: bool = access.options.reduced_motion
 	access.update_option("reduced_motion", false)
-	change_scene_to_file("res://scenes/minigame_select.tscn")
+	change_scene_to_file("res://scenes/menu/minigame_select.tscn")
 	await process_frame
 	await process_frame
 	current_scene._on_ginastica_button_pressed()
@@ -75,7 +75,7 @@ func run() -> void:
 	awards.get_node("ContinueButton").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene.scene_file_path == "res://scenes/victory_screen.tscn" and not current_scene.entry_mode, "Ceremony must lead to post-normal choices")
+	require(current_scene.scene_file_path == "res://scenes/ginastica/victory_screen.tscn" and not current_scene.entry_mode, "Ceremony must lead to post-normal choices")
 	choices = current_scene.get_node("CenterContainer/VBoxContainer")
 	require(not choices.has_node("SandboxButton") and choices.get_node("EndlessButton").get_meta("start_count") == 10, "After normal mode offer infinite from ten or menu")
 	var board = current_scene.get_node("ArcadeBoard")

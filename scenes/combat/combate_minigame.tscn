@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvib7y725b6mj"]
 
-[ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combate_minigame.gd" id="1_5n2ay"]
+[ext_resource type="Script" uid="uid://6c56le6k2gkq" path="res://scenes/combat/combate_minigame.gd" id="1_5n2ay"]
 [ext_resource type="PackedScene" uid="uid://4mbv6a2mp6n3" path="res://scenes/character/player.tscn" id="2_x0qw3"]
 [ext_resource type="Texture2D" uid="uid://bc7s2e2xn3f13" path="res://assets/combat/icons/heart.svg" id="3_crt0y"]
 [ext_resource type="Texture2D" uid="uid://dki74f41pwucs" path="res://assets/combat/enemies/jellyfish.svg" id="4_crt0y"]

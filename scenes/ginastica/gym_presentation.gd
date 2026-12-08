@@ -1,6 +1,6 @@
 extends Control
 
-const ART := preload("res://scripts/svg_art.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 
 signal movement_presented(movement_id: String)
 const PLAYER_SCENE := preload("res://scenes/character/player.tscn")

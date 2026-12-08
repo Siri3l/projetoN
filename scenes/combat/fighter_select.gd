@@ -98,7 +98,7 @@ func _start() -> void:
 		return
 	GameData.combat_fighter = selected
 	GameData.reset_combat_run()
-	get_tree().change_scene_to_file("res://scenes/combate_minigame.tscn")
+	get_tree().change_scene_to_file("res://scenes/combat/combate_minigame.tscn")
 
 func _picture(parent: Control, bounds: Rect2) -> TextureRect:
 	var picture := TextureRect.new()

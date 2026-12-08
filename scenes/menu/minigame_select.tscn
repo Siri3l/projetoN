@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bwqm46lctj5m5"]
 
-[ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/minigame_select.gd" id="1_hpxve"]
+[ext_resource type="Script" uid="uid://cuoeu7272e5ot" path="res://scenes/menu/minigame_select.gd" id="1_hpxve"]
 [ext_resource type="Texture2D" uid="uid://dnvpsxelehmsc" path="res://assets/ui/minigame_gymnastics.svg" id="2_s2cye"]
 [ext_resource type="Texture2D" uid="uid://ckh7b0uxor0ob" path="res://assets/ui/minigame_combat.svg" id="3_7pgo1"]
 [ext_resource type="Texture2D" uid="uid://d4m17vgiul2wk" path="res://assets/ui/theme/solid.svg" id="solid_svg"]
-[ext_resource type="Script" uid="uid://c7rr6ltr7vlut" path="res://scripts/svg_style.gd" id="svg_style"]
+[ext_resource type="Script" uid="uid://c7rr6ltr7vlut" path="res://scripts/ui/svg_style.gd" id="svg_style"]
 
 [sub_resource type="StyleBox" id="StyleBoxSvg_ncchc"]
 resource_local_to_scene = false

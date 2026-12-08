@@ -1,6 +1,6 @@
 extends Node2D
 
-const ART := preload("res://scripts/svg_art.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 const STAR = preload("res://assets/ui/star.svg")
 
 const LANDING := 620.0

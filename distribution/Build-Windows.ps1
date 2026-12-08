@@ -9,6 +9,7 @@ $project = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $output = Join-Path $project 'build/public-preview/windows'
 $work = (New-Item -ItemType Directory -Path (Join-Path $output 'work') -Force).FullName
 $package = (New-Item -ItemType Directory -Path (Join-Path $output 'package') -Force).FullName
+New-Item -ItemType File -Path (Join-Path $project 'build/.gdignore') -Force | Out-Null
 $release = 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable'
 $noticesUrl = 'https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt'
 $noticesHash = 'CB1980C88089573BCACD7221D777C689BB8BBD778799F24C27FCA0FE5F774D6D'

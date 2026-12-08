@@ -1,7 +1,7 @@
 extends Button
 
-const ART := preload("res://scripts/svg_art.gd")
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 
 @export var angle_x_max: float = 15.0
 @export var angle_y_max: float = 15.0

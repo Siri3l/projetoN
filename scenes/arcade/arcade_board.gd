@@ -26,7 +26,7 @@ var page_label: Label
 static func offer_result(screen: Control) -> Control:
 	if ArcadeHistory.pending.is_empty():
 		return null
-	var board = load("res://scenes/arcade_board.gd").new()
+	var board = load("res://scenes/arcade/arcade_board.gd").new()
 	board.result = ArcadeHistory.pending
 	ArcadeHistory.pending = {}
 	screen.add_child(board)

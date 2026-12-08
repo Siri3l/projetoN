@@ -1,6 +1,6 @@
 extends Control
 
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const LOOK := preload("res://scenes/menu/menu_look.gd")
 
 @export var entry_mode := false
@@ -52,7 +52,7 @@ func _ready() -> void:
 	_refresh_language()
 	UISounds.connect_buttons(self)
 	endless.grab_focus()
-	var board = preload("res://scenes/arcade_board.gd").offer_result(self)
+	var board = preload("res://scenes/arcade/arcade_board.gd").offer_result(self)
 	if not entry_mode:
 		if board:
 			board.dismissed.connect(_speak_continue_question)
@@ -123,4 +123,4 @@ func _on_sandbox_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ginastica/GinasticaMinigame.tscn")
 
 func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/minigame_select.tscn" if entry_mode else "res://scenes/menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu/minigame_select.tscn" if entry_mode else "res://scenes/menu/main_menu.tscn")

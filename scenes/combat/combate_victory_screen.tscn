@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bq136lwo47vj6"]
 
-[ext_resource type="Script" uid="uid://63u8v83i3vtt" path="res://scenes/combate_victory_screen.gd" id="1_r2ocm"]
+[ext_resource type="Script" uid="uid://63u8v83i3vtt" path="res://scenes/combat/combate_victory_screen.gd" id="1_r2ocm"]
 
 [node name="CombateVictoryScreen" type="Control" unique_id=790221169]
 layout_mode = 3

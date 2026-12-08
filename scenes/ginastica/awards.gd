@@ -1,7 +1,7 @@
 extends Control
 
-const ART := preload("res://scripts/svg_art.gd")
-const SHAPES = preload("res://scripts/ui_shapes.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SHAPES = preload("res://scripts/ui/ui_shapes.gd")
 
 var elapsed := 0.0
 var duration := 6.0
@@ -103,7 +103,7 @@ func finish() -> void:
 	if transitioning:
 		return
 	transitioning = true
-	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/ginastica/victory_screen.tscn")
 
 func _exit_tree() -> void:
 	if is_instance_valid(sound):

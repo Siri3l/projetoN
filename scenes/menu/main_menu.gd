@@ -1,7 +1,7 @@
 extends Control
 
 const LOOK = preload("res://scenes/menu/menu_look.gd")
-const ART := preload("res://scripts/svg_art.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 var player: Node2D
 var start_button: Button
 var settings_button: Button
@@ -31,7 +31,7 @@ func _ready() -> void:
 		CharacterData.apply_to_player(player)
 	UISounds.connect_buttons(self)
 	start_button.grab_focus()
-	preload("res://scenes/arcade_board.gd").offer_result(self)
+	preload("res://scenes/arcade/arcade_board.gd").offer_result(self)
 
 func _build_menu() -> void:
 	_build_languages()
@@ -111,7 +111,7 @@ func _action(parent: Control, holder_name: String, button_name: String, rect: Re
 	return button
 
 func _open_history() -> void:
-	var board := preload("res://scenes/arcade_board.gd").new()
+	var board := preload("res://scenes/arcade/arcade_board.gd").new()
 	add_child(board)
 
 func _process(delta: float) -> void:
@@ -269,7 +269,7 @@ func _on_quit_pressed() -> void:
 	BackgroundMusic.quit_game()
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/minigame_select.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu/minigame_select.tscn")
 
 func _on_player_custom_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/character/character_creator.tscn")

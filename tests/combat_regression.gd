@@ -28,7 +28,7 @@ func open_enemy(index: int) -> Node:
 	if current_scene:
 		current_scene.free()
 	root.get_node("GameData").combat_current_enemy_index = index
-	var scene = load("res://scenes/combate_minigame.tscn").instantiate()
+	var scene = load("res://scenes/combat/combate_minigame.tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
 	await process_frame
@@ -186,7 +186,7 @@ func run_checks() -> void:
 		require(boss.last_round["result"] == "vitoria", "The winning RPS action must keep the original rules")
 		await until(func(): return not is_instance_valid(boss) or not boss.round_processing or current_scene != boss)
 	await process_frame
-	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combate_victory_screen.tscn", "Final boss did not open the victory screen")
+	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combat/combate_victory_screen.tscn", "Final boss did not open the victory screen")
 	Engine.time_scale = 1.0
 	require(await until(func(): return current_scene.get_node("CombatAwards").finished), "Victory presentation did not finish before replay")
 	await snapshot("combat_final_victory")
@@ -201,7 +201,7 @@ func run_checks() -> void:
 	defeat.update_health()
 	Engine.time_scale = 20.0
 	defeat.choose_action("agarre")
-	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combate_defeat_screen.tscn"), "Defeat screen did not open")
+	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combat/combate_defeat_screen.tscn"), "Defeat screen did not open")
 	Engine.time_scale = 1.0
 	await create_timer(.45).timeout
 	await snapshot("combat_final_defeat")
@@ -211,7 +211,7 @@ func run_checks() -> void:
 	current_scene.get_node("RetryButton").pressed.emit()
 	await process_frame
 	await process_frame
-	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combate_minigame.tscn", "Retry did not reopen combat")
+	require(current_scene != null and current_scene.scene_file_path == "res://scenes/combat/combate_minigame.tscn", "Retry did not reopen combat")
 	var exit_test = current_scene
 	await ready(exit_test)
 	await play_round(exit_test, "chute")
@@ -226,7 +226,7 @@ func run_checks() -> void:
 	defeat.player_health = 1
 	Engine.time_scale = 20.0
 	defeat.choose_action("agarre")
-	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combate_defeat_screen.tscn"), "Second defeat screen did not open")
+	require(await until(func(): return current_scene != null and current_scene.scene_file_path == "res://scenes/combat/combate_defeat_screen.tscn"), "Second defeat screen did not open")
 	current_scene.get_node("MenuButton").pressed.emit()
 	await process_frame
 	await process_frame

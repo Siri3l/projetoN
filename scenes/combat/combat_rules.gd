@@ -1,7 +1,7 @@
 extends RefCounted
 
 const LOOK := preload("res://scenes/menu/menu_look.gd")
-const ART := preload("res://scripts/svg_art.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 const THEME := preload("res://scenes/combat/card_theme.gd")
 const CARD := preload("res://scenes/combat/action_card.gd")
 const WIDTH := 880

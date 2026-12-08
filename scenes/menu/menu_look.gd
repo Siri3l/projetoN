@@ -17,7 +17,7 @@ static func load_audio() -> void:
 		if value > 0:
 			AudioServer.set_bus_volume_db(bus, linear_to_db(value / 100.0))
 
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 
 static func box(color: Color, radius: int = 24, outline: Color = INK, width: int = 3) -> SVG_STYLE:
 	var style := SVG_STYLE.new(color, outline, width, radius)

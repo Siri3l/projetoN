@@ -1,7 +1,7 @@
 extends Control
 
 const LOOK := preload("res://scenes/menu/menu_look.gd")
-const ART := preload("res://scripts/svg_art.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 const MOVEMENTS := preload("res://scenes/ginastica/movements.gd").CARDS
 const BACK := preload("res://assets/ui/mode_back.svg")
 const CARD_BACK := preload("res://assets/ui/star.svg")

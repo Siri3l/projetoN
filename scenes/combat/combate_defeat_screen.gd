@@ -13,7 +13,7 @@ func _ready():
 func _on_retry_button_pressed():
 	print("[Combate] Reiniciando o combate.")
 	get_tree().change_scene_to_file(
-        "res://scenes/combate_minigame.tscn"
+        "res://scenes/combat/combate_minigame.tscn"
 	)
 
 func _on_menu_button_pressed():

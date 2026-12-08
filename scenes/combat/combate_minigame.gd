@@ -161,7 +161,7 @@ func _finish_battle_if_needed() -> bool:
 		_record_combat_time()
 		presentation.guidance.stop_speech()
 		get_tree().change_scene_to_file(
-			"res://scenes/combate_defeat_screen.tscn"
+			"res://scenes/combat/combate_defeat_screen.tscn"
 		)
 		return true
 
@@ -236,7 +236,7 @@ func advance_enemy():
 		_record_combat_time()
 		campaign_completed.emit()
 		get_tree().change_scene_to_file(
-			"res://scenes/combate_victory_screen.tscn"
+			"res://scenes/combat/combate_victory_screen.tscn"
 		)
 		return
 

@@ -28,7 +28,7 @@ func _ready() -> void:
 	back.position = Vector2(490, 586)
 	LOOK.icon_button(back, preload("res://assets/ui/mode_back.svg"), "KEY_BACK", Vector2(172, 92))
 	canvas.add_child(back)
-	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/minigame_select.tscn"))
+	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu/minigame_select.tscn"))
 	UISounds.connect_buttons(self)
 
 func _select(style: String) -> void:

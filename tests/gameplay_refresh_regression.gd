@@ -60,7 +60,7 @@ func run() -> void:
 	var settings = await open("res://scenes/menu/settings_menu.tscn")
 	require(settings.find_children("Language", "OptionButton", true, false).is_empty() and settings.find_children("ReducedMotion", "CheckButton", true, false).is_empty(), "Settings should contain neither language nor animation options")
 	await snapshot("settings")
-	var pick = await open("res://scenes/minigame_select.tscn")
+	var pick = await open("res://scenes/menu/minigame_select.tscn")
 	pick._on_combate_button_pressed()
 	await process_frame
 	await process_frame
@@ -102,7 +102,7 @@ func run() -> void:
 		await snapshot("combat_" + style)
 	data.combat_fighter = -1
 	data.combat_current_enemy_index = 7
-	var boss = await open("res://scenes/combate_minigame.tscn")
+	var boss = await open("res://scenes/combat/combate_minigame.tscn")
 	await until_ready(boss)
 	require(boss.presentation.enemy.texture.resource_path.ends_with("lion_king.svg"), "The final boss must use the crowned lion artwork")
 	var boss_name: Label = boss.get_node("Arena/EnemyArea/EnemyName")

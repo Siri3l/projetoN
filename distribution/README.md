@@ -8,6 +8,20 @@ No GitHub, abra **Actions → Windows build → Run workflow**. O fluxo usa o Go
 
 O envio do pacote como artefato do Actions está desmarcado por padrão. Marque **Upload the Windows package after reviewing its assets and licenses** quando os recursos do pacote estiverem autorizados para distribuição pública. Use somente a pasta `package/` para preparar o Release. A pasta `work/` guarda arquivos de compilação locais.
 
+## Exportar pelo editor
+
+Instale os modelos oficiais do Godot 4.7.2 e crie as pastas de destino antes de abrir **Projeto → Exportar**. Um arquivo vazio `build/.gdignore` mantém os resultados da exportação fora da árvore de recursos do editor.
+
+| Perfil | Saída padrão |
+| --- | --- |
+| NDeCê (Windows) | `build/release/NDeCe-Windows.exe` |
+| Linux x86_64 | `build/release/NDeCe-Linux.x86_64` |
+| macOS Universal | `build/release/NDeCe-macOS.zip` |
+| Android | `build/release/NDeCe-Android.apk` |
+| Web Mobile | `build/web/jogo.html` |
+
+O [guia para Android e navegador](MOBILE.md) explica a assinatura de atualizações do APK e a preparação da página inicial da Web.
+
 ## Separar materiais de trabalho
 
 Mantenha originais, planilhas, registros de exportação, arquivos de teste e materiais particulares em `private/`, que o Git ignora. Mantenha chaves de assinatura e senhas em local privado. As opções de exportação excluem testes, arquivos temporários, versões geradas e a pasta privada.

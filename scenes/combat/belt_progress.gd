@@ -1,7 +1,7 @@
 extends Control
 
-const SHAPES = preload("res://scripts/ui_shapes.gd")
-const ART := preload("res://scripts/svg_art.gd")
+const SHAPES = preload("res://scripts/ui/ui_shapes.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
 
 # Each victory advances within the selected art's initial ranks.
 # Jiu-jitsu uses intermediate degrees to fit white through black into 8 wins.

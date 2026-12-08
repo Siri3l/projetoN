@@ -1,7 +1,7 @@
 extends Control
 
-const ART := preload("res://scripts/svg_art.gd")
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const PLAYER_SCENE := preload("res://scenes/character/player.tscn")
 const CONFIRM := preload("res://assets/ui/theme/confirm.svg")
 const INK := Color("#26374b")

@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://g66ntf3jr5r1" path="res://assets/fonts/NDCFont.otf" id="1_afk8p"]
 [ext_resource type="Texture2D" uid="uid://cvebrokiadc88" path="res://assets/ui/theme/chevron.svg" id="chevron"]
-[ext_resource type="Script" uid="uid://c7rr6ltr7vlut" path="res://scripts/svg_style.gd" id="svg_style"]
+[ext_resource type="Script" uid="uid://c7rr6ltr7vlut" path="res://scripts/ui/svg_style.gd" id="svg_style"]
 [ext_resource type="Texture2D" uid="uid://biqou6ai6ewwg" path="res://assets/ui/fullscreen_off.svg" id="switch_off"]
 [ext_resource type="Texture2D" uid="uid://days65a873u2r" path="res://assets/ui/fullscreen_on.svg" id="switch_on"]
 

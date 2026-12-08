@@ -20,7 +20,7 @@ func run() -> void:
 				data.record_combat_victory(roster.ENEMIES[i].id)
 			# The counter must use actual victories, not the enemy index.
 			data.combat_current_enemy_index = 7
-			var screen = load("res://scenes/combate_defeat_screen.tscn").instantiate()
+			var screen = load("res://scenes/combat/combate_defeat_screen.tscn").instantiate()
 			root.add_child(screen)
 			await process_frame
 			var expected := TranslationServer.translate("COMBAT_PROGRESS_FEEDBACK") % [amount, 8]

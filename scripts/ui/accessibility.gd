@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-const ART := preload("res://scripts/svg_art.gd")
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const ART := preload("res://scripts/ui/svg_art.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 
 func system_locale(language: String) -> String:
 	return {"pt": "pt_BR", "en": "en", "es": "es", "fr": "fr"}.get(language.left(2).to_lower(), "en")

@@ -8,9 +8,9 @@ var paths := [
 	"res://scenes/menu/main_menu.tscn", "res://scenes/menu/settings_menu.tscn",
 	"res://scenes/character/character_creator.tscn", "res://scenes/combat/style_select.tscn",
 	"res://scenes/combat/fighter_select.tscn",
-	"res://scenes/minigame_select.tscn", "res://scenes/combate_minigame.tscn",
-	"res://scenes/victory_screen.tscn", "res://scenes/combate_defeat_screen.tscn",
-	"res://scenes/combate_victory_screen.tscn", "res://scenes/ginastica/mode_select.tscn",
+	"res://scenes/menu/minigame_select.tscn", "res://scenes/combat/combate_minigame.tscn",
+	"res://scenes/ginastica/victory_screen.tscn", "res://scenes/combat/combate_defeat_screen.tscn",
+	"res://scenes/combat/combate_victory_screen.tscn", "res://scenes/ginastica/mode_select.tscn",
 	"res://scenes/ginastica/awards.tscn", "res://scenes/credits/credits.tscn"
 ]
 
@@ -96,7 +96,7 @@ func run_checks() -> void:
 					if window_size == Vector2i(1280, 720) and locale == "pt_BR":
 						await save_preview(path.get_file().get_basename())
 	TranslationServer.set_locale("pt_BR")
-	var combat = await open_scene("res://scenes/combate_minigame.tscn")
+	var combat = await open_scene("res://scenes/combat/combate_minigame.tscn")
 	for a in combat.actions:
 		for b in combat.actions:
 			var ab: String = combat.check_result(a, b)
@@ -210,9 +210,9 @@ func run_checks() -> void:
 		await process_frame
 		require(current_scene != null and current_scene.scene_file_path == "res://scenes/ginastica/awards.tscn", "Completing normal mode must reach the podium ceremony")
 		var awards_deadline := Time.get_ticks_msec() + 3000
-		while (current_scene == null or current_scene.scene_file_path != "res://scenes/victory_screen.tscn") and Time.get_ticks_msec() < awards_deadline:
+		while (current_scene == null or current_scene.scene_file_path != "res://scenes/ginastica/victory_screen.tscn") and Time.get_ticks_msec() < awards_deadline:
 			await process_frame
-		require(current_scene.scene_file_path == "res://scenes/victory_screen.tscn", "Ceremony must lead to infinite or menu choices")
+		require(current_scene.scene_file_path == "res://scenes/ginastica/victory_screen.tscn", "Ceremony must lead to infinite or menu choices")
 		Engine.time_scale = 1.0
 	# Customization: every selector, garment and color reaches the live SVG avatar.
 	var creator = await open_scene("res://scenes/character/character_creator.tscn")

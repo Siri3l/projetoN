@@ -1,6 +1,6 @@
 extends Control
 
-const SVG_STYLE := preload("res://scripts/svg_style.gd")
+const SVG_STYLE := preload("res://scripts/ui/svg_style.gd")
 const FULL_HEART := preload("res://assets/combat/icons/heart.svg")
 const EMPTY_HEART := preload("res://assets/combat/icons/heart_empty.svg")
 const ENDLESS_MAX_LIVES := 3
@@ -124,10 +124,10 @@ func _ready() -> void:
 	challenge_levels.assign(range(movements.size() if endless_mode else 2, movements.size() + 1))
 	if endless_mode:
 		for i in ENDLESS_MAX_LIVES:
-			var heart := preload("res://scripts/svg_art.gd").place(self, FULL_HEART, Rect2(48 + i * 54, 90, 48, 48))
+			var heart := preload("res://scripts/ui/svg_art.gd").place(self, FULL_HEART, Rect2(48 + i * 54, 90, 48, 48))
 			life_icons.append(heart)
 	else:
-		tutorial_hand = preload("res://scripts/svg_art.gd").place(self, preload("res://assets/ui/tap_hand.svg"), Rect2(0, 0, 58, 58))
+		tutorial_hand = preload("res://scripts/ui/svg_art.gd").place(self, preload("res://assets/ui/tap_hand.svg"), Rect2(0, 0, 58, 58))
 		tutorial_hand.z_index = 22
 		tutorial_hand.hide()
 	UISounds.connect_buttons(self)
@@ -548,7 +548,7 @@ func _on_back_button_pressed() -> void:
 		return
 	GameData.endless_mode = false
 	GameData.gym_sandbox_mode = false
-	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn" if endless_mode else "res://scenes/ginastica/mode_select.tscn")
+	get_tree().change_scene_to_file("res://scenes/ginastica/victory_screen.tscn" if endless_mode else "res://scenes/ginastica/mode_select.tscn")
 
 func _apply_gym_accessibility() -> void:
 	# Every spoken movement and instruction already has its own visible label.
